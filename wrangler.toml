@@ -1,0 +1,13 @@
+name = "allyonogamestore"
+main = "src/index.js"
+compatibility_date = "2026-12-06"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "allyonogamestore-db"
+database_id = "abfed322-3a25-476b-a0c4-d8da67b70ac5"

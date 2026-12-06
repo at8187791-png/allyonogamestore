@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS games (
+ id INTEGER PRIMARY KEY AUTOINCREMENT,
+ name TEXT NOT NULL,
+ category TEXT NOT NULL,
+ version TEXT DEFAULT '',
+ image TEXT DEFAULT '',
+ description TEXT NOT NULL,
+ download_url TEXT NOT NULL,
+ created_at INTEGER NOT NULL
+);
