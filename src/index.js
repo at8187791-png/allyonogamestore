@@ -1,25 +1,139 @@
+const SESSION_SECONDS = 12 * 60 * 60;
+
+function json(data, status = 200, headers = {}) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...headers }
+  });
+}
+
+function getCookie(request, name) {
+  const raw = request.headers.get('Cookie') || '';
+  for (const part of raw.split(';')) {
+    const [key, ...value] = part.trim().split('=');
+    if (key === name) return value.join('=');
+  }
+  return '';
+}
+
+function toBase64Url(bytes) {
+  let binary = '';
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+}
+
+async function sign(value, secret) {
+  const key = await crypto.subtle.importKey(
+    'raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']
+  );
+  const signature = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(value));
+  return toBase64Url(new Uint8Array(signature));
+}
+
+async function makeSession(secret) {
+  const payload = toBase64Url(new TextEncoder().encode(JSON.stringify({ exp: Math.floor(Date.now() / 1000) + SESSION_SECONDS })));
+  return `${payload}.${await sign(payload, secret)}`;
+}
+
+async function isAuthenticated(request, env) {
+  if (!env.ADMIN_SECRET) return false;
+  const token = getCookie(request, 'allyono_admin');
+  const [payload, signature] = token.split('.');
+  if (!payload || !signature) return false;
+  const expected = await sign(payload, env.ADMIN_SECRET);
+  if (signature.length !== expected.length) return false;
+  let valid = true;
+  for (let i = 0; i < signature.length; i++) valid = valid && signature.charCodeAt(i) === expected.charCodeAt(i);
+  if (!valid) return false;
+  try {
+    const decoded = atob(payload.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - payload.length % 4) % 4));
+    return JSON.parse(decoded).exp > Math.floor(Date.now() / 1000);
+  } catch { return false; }
+}
+
+function sameOrigin(request, url) {
+  const origin = request.headers.get('Origin');
+  return !origin || origin === url.origin;
+}
+
+function validWebUrl(value) {
+  try { const url = new URL(value); return url.protocol === 'https:' || url.protocol === 'http:'; }
+  catch { return false; }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    const path = url.pathname;
 
-    if (url.pathname === "/api/games") {
-      if (request.method !== "GET") {
-        return new Response("Method not allowed", {
-          status: 405
-        });
-      }
-
+    if (path === '/api/games' && request.method === 'GET') {
       try {
         const { results } = await env.DB.prepare(
-          "SELECT * FROM games ORDER BY id DESC"
+          'SELECT id, name, category, version, image, description, download_url, created_at FROM games ORDER BY id DESC'
         ).all();
-
-        return Response.json(results);
-      } catch (error) {
-        return Response.json({
-          error: "Database error"
-        }, { status: 500 });
+        return json(results);
+      } catch {
+        return json({ error: 'Database is not ready. Apply schema.sql to the D1 database.' }, 500);
       }
+    }
+
+    if (path === '/api/admin/login' && request.method === 'POST') {
+      if (!sameOrigin(request, url)) return json({ error: 'Invalid origin' }, 403);
+      if (!env.ADMIN_PASSWORD || !env.ADMIN_SECRET) return json({ error: 'Admin secrets are not configured in Cloudflare.' }, 503);
+      let body;
+      try { body = await request.json(); } catch { return json({ error: 'Invalid request' }, 400); }
+      if (typeof body.password !== 'string' || body.password !== env.ADMIN_PASSWORD) {
+        return json({ error: 'Incorrect password' }, 401);
+      }
+      const token = await makeSession(env.ADMIN_SECRET);
+      return json({ ok: true }, 200, {
+        'Set-Cookie': `allyono_admin=${token}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=${SESSION_SECONDS}`
+      });
+    }
+
+    if (path.startsWith('/api/admin/')) {
+      if (!sameOrigin(request, url)) return json({ error: 'Invalid origin' }, 403);
+      if (!(await isAuthenticated(request, env))) return json({ error: 'Please log in again.' }, 401);
+
+      if (path === '/api/admin/me' && request.method === 'GET') return json({ ok: true });
+      if (path === '/api/admin/logout' && request.method === 'POST') {
+        return json({ ok: true }, 200, { 'Set-Cookie': 'allyono_admin=; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=0' });
+      }
+
+      if (path === '/api/admin/games' && request.method === 'POST') {
+        let game;
+        try { game = await request.json(); } catch { return json({ error: 'Invalid request' }, 400); }
+        const fields = ['name', 'category', 'description', 'download_url'];
+        if (fields.some(key => typeof game[key] !== 'string' || !game[key].trim())) return json({ error: 'Please fill in name, category, description and download link.' }, 400);
+        if (!validWebUrl(game.download_url) || (game.image && !validWebUrl(game.image))) return json({ error: 'Image and download links must be valid http or https URLs.' }, 400);
+        try {
+          const result = await env.DB.prepare(
+            'INSERT INTO games (name, category, version, image, description, download_url, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)'
+          ).bind(game.name.trim(), game.category.trim(), (game.version || '').trim(), (game.image || '').trim(), game.description.trim(), game.download_url.trim(), Math.floor(Date.now() / 1000)).run();
+          return json({ ok: true, id: result.meta.last_row_id }, 201);
+        } catch { return json({ error: 'Could not save game. Check that the D1 schema is installed.' }, 500); }
+      }
+
+      const match = path.match(/^\/api\/admin\/games\/(\d+)$/);
+      if (match && request.method === 'PUT') {
+        let game;
+        try { game = await request.json(); } catch { return json({ error: 'Invalid request' }, 400); }
+        const fields = ['name', 'category', 'description', 'download_url'];
+        if (fields.some(key => typeof game[key] !== 'string' || !game[key].trim())) return json({ error: 'Please fill in name, category, description and download link.' }, 400);
+        if (!validWebUrl(game.download_url) || (game.image && !validWebUrl(game.image))) return json({ error: 'Image and download links must be valid http or https URLs.' }, 400);
+        try {
+          await env.DB.prepare('UPDATE games SET name=?, category=?, version=?, image=?, description=?, download_url=? WHERE id=?')
+            .bind(game.name.trim(), game.category.trim(), (game.version || '').trim(), (game.image || '').trim(), game.description.trim(), game.download_url.trim(), Number(match[1])).run();
+          return json({ ok: true });
+        } catch { return json({ error: 'Could not update game.' }, 500); }
+      }
+      if (match && request.method === 'DELETE') {
+        try {
+          await env.DB.prepare('DELETE FROM games WHERE id=?').bind(Number(match[1])).run();
+          return json({ ok: true });
+        } catch { return json({ error: 'Could not delete game.' }, 500); }
+      }
+      return json({ error: 'Not found' }, 404);
     }
 
     return env.ASSETS.fetch(request);
