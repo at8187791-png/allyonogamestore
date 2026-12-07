@@ -17,7 +17,7 @@
 <form id="loginForm"><div class="field"><label for="password">Admin password</label><input id="password" type="password" autocomplete="current-password" required></div><button type="submit">Log in</button></form><p id="loginMessage" role="status"></p>
 </section>
 <section id="dashboard" class="hidden">
-<div class="panel"><div class="actions" style="justify-content:space-between;align-items:center"><h2>Manage Games</h2><button id="logout" class="secondary" type="button">Log out</button></div><p class="muted">Add game details and a direct download URL. Image URLs must be publicly accessible http/https links.</p></div>
+<div class="panel"><div class="actions" style="justify-content:space-between;align-items:center"><h2>Manage Games</h2><button id="logout" class="secondary" type="button">Log out</button></div><p class="muted">Add game details, verified bonus/withdrawal information and a direct download URL. Image URLs must be publicly accessible http/https links.</p></div>
 <section class="panel"><h2 id="formTitle">Add a Game</h2>
 <form id="gameForm">
 <input type="hidden" id="gameId">
@@ -25,6 +25,8 @@
 <div class="field"><label for="category">Category *</label><input id="category" required maxlength="80" placeholder="Old / New / Android"></div>
 <div class="field"><label for="version">Version</label><input id="version" maxlength="40"></div>
 <div class="field"><label for="image">Image URL</label><input id="image" type="url" placeholder="https://..."></div>
+<div class="field"><label for="bonus">Sign Up Bonus</label><input id="bonus" maxlength="100" placeholder="e.g. ₹500 (only if verified)"></div>
+<div class="field"><label for="withdrawal">Minimum Withdrawal</label><input id="withdrawal" maxlength="100" placeholder="e.g. ₹100 (only if verified)"></div>
 <div class="field"><label for="description">Description *</label><textarea id="description" required maxlength="2000"></textarea></div>
 <div class="field"><label for="download">Download URL *</label><input id="download" type="url" required placeholder="https://..."></div>
 <div class="actions"><button type="submit">Save Game</button><button id="cancelEdit" class="secondary hidden" type="button">Cancel edit</button></div>
@@ -45,10 +47,10 @@ $('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginMe
 $('logout').addEventListener('click',async()=>{try{await api('/api/admin/logout',{method:'POST',body:'{}'})}finally{$('dashboard').classList.add('hidden');$('loginPanel').classList.remove('hidden')}});
 function resetForm(){ $('gameForm').reset();$('gameId').value='';$('formTitle').textContent='Add a Game';$('cancelEdit').classList.add('hidden'); }
 $('cancelEdit').addEventListener('click',resetForm);
-$('gameForm').addEventListener('submit',async e=>{e.preventDefault();const id=$('gameId').value;const game={name:$('name').value,category:$('category').value,version:$('version').value,image:$('image').value,description:$('description').value,download_url:$('download').value};$('formMessage').textContent='Saving...';try{await api(id?`/api/admin/games/${id}`:'/api/admin/games',{method:id?'PUT':'POST',body:JSON.stringify(game)});$('formMessage').textContent='Saved successfully.';resetForm();await loadGames()}catch(err){$('formMessage').textContent=err.message}});
+$('gameForm').addEventListener('submit',async e=>{e.preventDefault();const id=$('gameId').value;const game={name:$('name').value,category:$('category').value,version:$('version').value,image:$('image').value,sign_up_bonus:$('bonus').value,min_withdrawal:$('withdrawal').value,description:$('description').value,download_url:$('download').value};$('formMessage').textContent='Saving...';try{await api(id?`/api/admin/games/${id}`:'/api/admin/games',{method:id?'PUT':'POST',body:JSON.stringify(game)});$('formMessage').textContent='Saved successfully.';resetForm();await loadGames()}catch(err){$('formMessage').textContent=err.message}});
 async function loadGames(){try{games=await api('/api/games');renderGames()}catch(err){$('gameList').textContent=err.message}}
 function renderGames(){if(!games.length){$('gameList').textContent='No games added yet.';return}$('gameList').innerHTML=games.map(g=>`<article class="game-row"><strong>${esc(g.name)}</strong><p class="muted">${esc(g.category)} · ${esc(g.version||'No version')}</p><div class="actions"><button type="button" data-edit="${g.id}" class="secondary">Edit</button><button type="button" data-delete="${g.id}" class="danger">Delete</button></div></article>`).join('');}
-$('gameList').addEventListener('click',async e=>{const edit=e.target.dataset.edit,del=e.target.dataset.delete;if(edit){const g=games.find(x=>String(x.id)===edit);if(!g)return;$('gameId').value=g.id;$('name').value=g.name;$('category').value=g.category;$('version').value=g.version||'';$('image').value=g.image||'';$('description').value=g.description;$('download').value=g.download_url;$('formTitle').textContent='Edit Game';$('cancelEdit').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}if(del){const g=games.find(x=>String(x.id)===del);if(!g||!confirm(`Delete ${g.name}? This cannot be undone.`))return;try{await api(`/api/admin/games/${del}`,{method:'DELETE'});await loadGames()}catch(err){alert(err.message)}}});
+$('gameList').addEventListener('click',async e=>{const edit=e.target.dataset.edit,del=e.target.dataset.delete;if(edit){const g=games.find(x=>String(x.id)===edit);if(!g)return;$('gameId').value=g.id;$('name').value=g.name;$('category').value=g.category;$('version').value=g.version||'';$('image').value=g.image||'';$('bonus').value=g.sign_up_bonus||'';$('withdrawal').value=g.min_withdrawal||'';$('description').value=g.description;$('download').value=g.download_url;$('formTitle').textContent='Edit Game';$('cancelEdit').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}if(del){const g=games.find(x=>String(x.id)===del);if(!g||!confirm(`Delete ${g.name}? This cannot be undone.`))return;try{await api(`/api/admin/games/${del}`,{method:'DELETE'});await loadGames()}catch(err){alert(err.message)}}});
 checkLogin();
 </script>
 </body></html>

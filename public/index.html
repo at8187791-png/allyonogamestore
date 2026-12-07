@@ -1,126 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>All Yono Game Store | Old & New Yono Games</title>
-
-<meta name="description" content="Explore all types of Yono games, old and new. Find game information, updates and download links at All Yono Game Store.">
-
-<meta name="robots" content="index,follow">
-
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Allyono Game Store | Explore New & Old Yono Games</title>
+<meta name="description" content="Explore new and old Yono games in one place. Browse game details, available bonuses, minimum withdrawal information and download links at Allyono Game Store.">
+<meta name="robots" content="index,follow"><meta name="theme-color" content="#101b35">
 <link rel="stylesheet" href="/style.css">
 </head>
-
 <body>
-
-<header>
-<h1>🎮 allyonogamestore</h1>
-<p>Old & New Yono Games in One Place</p>
-<nav>
-<a href="/">Home</a>
-<a href="/privacy-policy.html">Privacy Policy</a>
-<a href="/copyright.html">Copyright</a>
-<a href="/contact.html">Contact Us</a>
-</nav>
+<header class="site-header">
+  <div class="topbar"><a class="brand" href="/" aria-label="Allyono Game Store home"><span class="brand-mark">A</span><span>ALLYONO<span class="brand-accent">GAME STORE</span></span></a><nav><a href="/">Home</a><a href="#games-section">All Games</a><a href="/contact.html">Contact</a></nav></div>
+  <section class="hero"><span class="eyebrow">YOUR GAME DISCOVERY HUB</span><h1>Find Your Next <span>Favorite Game</span></h1><p>Explore new and old games, compare available details and visit the official download links shared for each listing.</p><a class="hero-button" href="#games-section">Explore Games <span>→</span></a></section>
 </header>
-
 <main>
-
-<section class="hero">
-<h2>Welcome to All Yono Game Store</h2>
-
-<p>
-Explore all types of Yono games, including old and new games.
-Find game information, features, updates and available download links in one place.
-</p>
-
-<p>
-<strong>Bio:</strong> All Yono Games Store is your destination to explore all types of Yono Games, including old and new games.
-</p>
-</section>
-
-<h2>Search Games</h2>
-
-<input id="search" type="search" placeholder="Search games...">
-
-<div id="games">
-Loading games...
-</div>
-
+  <section class="intro-strip"><div><strong>Discover games</strong><span>Browse the latest additions and older favorites.</span></div><div><strong>Clear information</strong><span>Check bonus and withdrawal details where provided.</span></div><div><strong>Easy access</strong><span>Find each listing's download link in one place.</span></div></section>
+  <section id="games-section" class="games-section"><div class="section-heading"><div><span class="eyebrow">GAME COLLECTION</span><h2>Explore Games</h2></div><label class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Search games..."></label></div>
+  <div class="filter-tabs" role="group" aria-label="Filter games"><button class="filter-tab active" data-filter="all">All Games</button><button class="filter-tab" data-filter="new">New Games</button><button class="filter-tab" data-filter="old">Old Games</button></div>
+  <div id="games" class="games-grid"><p class="empty-state">Loading games...</p></div></section>
 </main>
-
-<footer>
-<p>© 2026 All Yono Game Store. All rights reserved.</p>
-<nav aria-label="Footer navigation">
-<a href="/privacy-policy.html">Privacy Policy</a>
-<a href="/copyright.html">Copyright</a>
-<a href="/contact.html">Contact Us</a>
-</nav>
-</footer>
-
+<footer><div class="footer-inner"><a class="brand footer-brand" href="/"><span class="brand-mark">A</span><span>ALLYONO<span class="brand-accent">GAME STORE</span></span></a><p>Explore game listings and information in one place.</p><nav><a href="/privacy-policy.html">Privacy Policy</a><a href="/copyright.html">Copyright</a><a href="/contact.html">Contact Us</a></nav><small>© 2026 Allyono Game Store. All rights reserved.</small></div></footer>
 <script>
-function escapeHtml(value) {
-  return String(value ?? '').replace(/[&<>"']/g, char => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  })[char]);
-}
-
-function safeImageUrl(value) {
-  try {
-    const url = new URL(value, window.location.origin);
-    return ['http:', 'https:'].includes(url.protocol) ? url.href : '';
-  } catch (_) {
-    return '';
-  }
-}
-
-async function loadGames() {
-  const box = document.getElementById('games');
-  try {
-    const response = await fetch('/api/games');
-    if (!response.ok) throw new Error('Could not load games');
-    const games = await response.json();
-
-    function show(list) {
-      if (!Array.isArray(list) || list.length === 0) {
-        box.innerHTML = '<p class="empty-state">No games found.</p>';
-        return;
-      }
-
-      box.innerHTML = list.map(g => {
-        const imageUrl = safeImageUrl(g.image);
-        const image = imageUrl
-          ? `<img class="game-image" src="${escapeHtml(imageUrl)}" alt="${escapeHtml(g.name || 'Game image')}" loading="lazy" onerror="this.style.display='none'">`
-          : '';
-        return `
-          <article class="game-card">
-            ${image}
-            <div class="game-card-content">
-              <h3>${escapeHtml(g.name)}</h3>
-              <p>${escapeHtml(g.description)}</p>
-              <p>Category: ${escapeHtml(g.category)}</p>
-              <p>Version: ${escapeHtml(g.version || 'Latest')}</p>
-              <a href="${escapeHtml(g.download_url)}" target="_blank" rel="nofollow noopener">DOWNLOAD NOW</a>
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
-
-    show(games);
-    document.getElementById('search').addEventListener('input', event => {
-      const query = event.target.value.toLowerCase().trim();
-      show(games.filter(g => String(g.name || '').toLowerCase().includes(query)));
-    });
-  } catch (error) {
-    box.innerText = 'Games will appear here soon.';
-  }
-}
-
-loadGames();
+const box=document.getElementById('games');let allGames=[];let activeFilter='all';
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function safeUrl(v){try{const u=new URL(v,location.origin);return ['http:','https:'].includes(u.protocol)?u.href:'';}catch{return '';}}
+function render(){const q=document.getElementById('search').value.toLowerCase().trim();const rows=allGames.filter(g=>{const cat=String(g.category||'').toLowerCase();const tab=activeFilter==='all'||(activeFilter==='new'?cat.includes('new'):cat.includes('old'));return tab&&(`${g.name||''} ${g.category||''} ${g.description||''}`).toLowerCase().includes(q);});
+ if(!rows.length){box.innerHTML='<div class="empty-state">No games found. Try another search.</div>';return;}
+ box.innerHTML=rows.map(g=>{const img=safeUrl(g.image);return `<article class="game-card"><div class="game-art">${img?`<img src="${esc(img)}" alt="${esc(g.name)}" loading="lazy" onerror="this.style.display='none'">`:'<span class="image-placeholder">🎮</span>'}<span class="category-pill">${esc(g.category||'Game')}</span></div><div class="game-content"><div class="game-title-row"><h3>${esc(g.name)}</h3><span class="version">${esc(g.version||'Latest')}</span></div><p class="game-description">${esc(g.description)}</p><div class="offer-details">${g.sign_up_bonus?`<div><span>Sign Up Bonus</span><strong>${esc(g.sign_up_bonus)}</strong></div>`:''}${g.min_withdrawal?`<div><span>Minimum Withdrawal</span><strong>${esc(g.min_withdrawal)}</strong></div>`:''}</div><a class="download-button" href="${esc(safeUrl(g.download_url))}" target="_blank" rel="nofollow noopener">Download Now <span>↗</span></a></div></article>`;}).join('');}
+document.getElementById('search').addEventListener('input',render);document.querySelectorAll('.filter-tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter-tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeFilter=b.dataset.filter;render();}));
+(async()=>{try{const r=await fetch('/api/games');if(!r.ok)throw Error();allGames=await r.json();render();}catch{box.innerHTML='<div class="empty-state">Games could not be loaded right now. Please try again later.</div>';}})();
 </script>
-
-</body>
-</html>
+</body></html>
