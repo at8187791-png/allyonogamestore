@@ -69,7 +69,7 @@ export default {
     if (path === '/api/games' && request.method === 'GET') {
       try {
         const { results } = await env.DB.prepare(
-          'SELECT id, name, category, version, image, description, download_url, created_at FROM games ORDER BY id DESC'
+          'SELECT id, name, category, version, image, description, download_url, sign_up_bonus, min_withdrawal, created_at FROM games'
         ).all();
         return json(results);
       } catch {
@@ -108,8 +108,18 @@ export default {
         if (!validWebUrl(game.download_url) || (game.image && !validWebUrl(game.image))) return json({ error: 'Image and download links must be valid http or https URLs.' }, 400);
         try {
           const result = await env.DB.prepare(
-            'INSERT INTO games (name, category, version, image, description, download_url, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)'
-          ).bind(game.name.trim(), game.category.trim(), (game.version || '').trim(), (game.image || '').trim(), game.description.trim(), game.download_url.trim(), Math.floor(Date.now() / 1000)).run();
+            'INSERT INTO games (name, category, version, image, description, download_url, sign_up_bonus, min_withdrawal, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
+).bind(
+  game.name.trim(),
+  game.category.trim(),
+  (game.version || '').trim(),
+  (game.image || '').trim(),
+  game.description.trim(),
+  game.download_url.trim(),
+  (game.sign_up_bonus || '').trim(),
+  (game.min_withdrawal || '').trim(),
+  Math.floor(Date.now() / 1000)
+).run();
           return json({ ok: true, id: result.meta.last_row_id }, 201);
         } catch { return json({ error: 'Could not save game. Check that the D1 schema is installed.' }, 500); }
       }
@@ -122,8 +132,18 @@ export default {
         if (fields.some(key => typeof game[key] !== 'string' || !game[key].trim())) return json({ error: 'Please fill in name, category, description and download link.' }, 400);
         if (!validWebUrl(game.download_url) || (game.image && !validWebUrl(game.image))) return json({ error: 'Image and download links must be valid http or https URLs.' }, 400);
         try {
-          await env.DB.prepare('UPDATE games SET name=?, category=?, version=?, image=?, description=?, download_url=? WHERE id=?')
-            .bind(game.name.trim(), game.category.trim(), (game.version || '').trim(), (game.image || '').trim(), game.description.trim(), game.download_url.trim(), Number(match[1])).run();
+          await env.DB.prepare('UPDATE games SET name=?, category=?, version=?, image=?, description=?, download_url=?, sign_up_bonus=?, min_withdrawal=? WHERE id=?')
+  .bind(
+    game.name.trim(),
+    game.category.trim(),
+    (game.version || '').trim(),
+    (game.image || '').trim(),
+    game.description.trim(),
+    game.download_url.trim(),
+    (game.sign_up_bonus || '').trim(),
+    (game.min_withdrawal || '').trim(),
+    Number(match[1])
+  ).run();
           return json({ ok: true });
         } catch { return json({ error: 'Could not update game.' }, 500); }
       }
