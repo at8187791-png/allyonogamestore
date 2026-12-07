@@ -83,6 +83,7 @@
     return true;
   }
   function render() {
+    const query = search.value.toLowerCase().trim();
     const filtered = allGames.filter(game => {
   const text = [game.name, game.category, game.description].filter(Boolean).join(' ').normalize('NFKC').replace(/[\u200B-\u200D\uFEFF]/g, '').toLowerCase();
   const term = query.normalize('NFKC').replace(/[\u200B-\u200D\uFEFF]/g, '');
