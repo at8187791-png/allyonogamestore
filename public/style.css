@@ -1,166 +1,56 @@
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #10131c;
-  color: #fff;
-  line-height: 1.6;
-}
-
-header {
-  background: #191f30;
-  text-align: center;
-  padding: 25px 15px;
-  border-bottom: 2px solid #303a50;
-}
-
-header h1 {
-  color: #35d0a0;
-  font-size: 28px;
-  margin: 0;
-}
-
-header p {
-  color: #c4c9d5;
-  margin: 5px 0 15px;
-}
-
-nav {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 18px;
-}
-
-nav a {
-  color: #fff;
-  text-decoration: none;
-  font-weight: bold;
-}
-
-nav a:hover {
-  color: #35d0a0;
-}
-
-main {
-  max-width: 1100px;
-  margin: auto;
-  padding: 20px 15px;
-}
-
-.hero {
-  background: #1b2538;
-  border: 1px solid #303d55;
-  border-radius: 15px;
-  padding: 25px;
-  margin-bottom: 30px;
-  text-align: center;
-}
-
-.hero h2 {
-  color: #35d0a0;
-}
-
-#search {
-  width: 100%;
-  padding: 15px;
-  border-radius: 10px;
-  border: 1px solid #46516a;
-  background: #1b2232;
-  color: white;
-  font-size: 16px;
-  margin-bottom: 25px;
-}
-
-#games {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 22px;
-}
-
-.game-card {
-  background: #1b2232;
-  border: 1px solid #303d55;
-  border-radius: 15px;
-  overflow: hidden;
-  box-shadow: 0 5px 18px rgba(0,0,0,.25);
-}
-
-.game-image-link {
-  display: block;
-  width: 100%;
-}
-
-.game-image {
-  display: block;
-  width: 100%;
-  height: 210px;
-  object-fit: cover;
-}
-
-.game-card-content {
-  padding: 18px;
-}
-
-.game-card h3 {
-  color: #35d0a0;
-  font-size: 21px;
-  margin: 0 0 10px;
-}
-
-.game-card p {
-  color: #c5cada;
-  font-size: 14px;
-}
-
-.download-button {
-  display: block;
-  width: 100%;
-  text-align: center;
-  background: #20c997;
-  color: #071b16;
-  text-decoration: none;
-  font-size: 17px;
-  font-weight: bold;
-  padding: 14px 10px;
-  border-radius: 9px;
-  margin-top: 18px;
-}
-
-.download-button:hover {
-  background: #35e0ad;
-}
-
-.empty-state {
-  text-align: center;
-  color: #c5cada;
-}
-
-footer {
-  background: #191f30;
-  text-align: center;
-  padding: 25px 15px;
-  margin-top: 40px;
-  border-top: 1px solid #303a50;
-}
-
-footer p {
-  color: #c5cada;
-}
-
-@media (max-width: 600px) {
-  header h1 {
-    font-size: 23px;
-  }
-
-  .hero {
-    padding: 18px;
-  }
-
-  #games {
-    grid-template-columns: 1fr;
-  }
-}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Login | Allyono Game Store</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="/style.css">
+<style>
+.admin-wrap{max-width:850px;margin:28px auto;padding:0 16px}.panel{background:#fff;border-radius:14px;padding:20px;margin:16px 0;box-shadow:0 2px 12px #0001}.panel h2{margin-top:0}.field{margin:12px 0}.field label{display:block;font-weight:bold;margin-bottom:6px}.field input,.field textarea{width:100%;padding:12px;border:1px solid #cbd5d1;border-radius:8px;font:inherit}.field textarea{min-height:85px}.actions{display:flex;gap:10px;flex-wrap:wrap}.secondary{background:#36584c}.danger{background:#a52d2d}.game-row{border-top:1px solid #e3e9e6;padding:14px 0}.muted{color:#53675f;font-size:14px}.message{padding:10px;border-radius:8px;background:#e8f5ef;margin:12px 0}.hidden{display:none!important}button{cursor:pointer}header h1{margin-top:0}
+</style>
+</head>
+<body>
+<header><h1>🎮 allyonogamestore</h1><p>Admin Panel</p></header>
+<main class="admin-wrap">
+<section id="loginPanel" class="panel">
+<h2>Admin Login</h2><p class="muted">This page is private. Sign in with the admin password configured in Cloudflare.</p>
+<form id="loginForm"><div class="field"><label for="password">Admin password</label><input id="password" type="password" autocomplete="current-password" required></div><button type="submit">Log in</button></form><p id="loginMessage" role="status"></p>
+</section>
+<section id="dashboard" class="hidden">
+<div class="panel"><div class="actions" style="justify-content:space-between;align-items:center"><h2>Manage Games</h2><button id="logout" class="secondary" type="button">Log out</button></div><p class="muted">Add game details, verified bonus/withdrawal information and a direct download URL. Image URLs must be publicly accessible http/https links.</p></div>
+<section class="panel"><h2 id="formTitle">Add a Game</h2>
+<form id="gameForm">
+<input type="hidden" id="gameId">
+<div class="field"><label for="name">Game name *</label><input id="name" required maxlength="120"></div>
+<div class="field"><label for="category">Category *</label><input id="category" required maxlength="80" placeholder="Old / New / Android"></div>
+<div class="field"><label for="version">Version</label><input id="version" maxlength="40"></div>
+<div class="field"><label for="image">Image URL</label><input id="image" type="url" placeholder="https://..."></div>
+<div class="field"><label for="bonus">Sign Up Bonus</label><input id="bonus" maxlength="100" placeholder="e.g. ₹500 (only if verified)"></div>
+<div class="field"><label for="withdrawal">Minimum Withdrawal</label><input id="withdrawal" maxlength="100" placeholder="e.g. ₹100 (only if verified)"></div>
+<div class="field"><label for="description">Description *</label><textarea id="description" required maxlength="2000"></textarea></div>
+<div class="field"><label for="download">Download URL *</label><input id="download" type="url" required placeholder="https://..."></div>
+<div class="actions"><button type="submit">Save Game</button><button id="cancelEdit" class="secondary hidden" type="button">Cancel edit</button></div>
+<p id="formMessage" role="status"></p>
+</form></section>
+<section class="panel"><h2>Existing Games</h2><div id="gameList">Loading...</div></section>
+</section>
+</main>
+<footer><p>© 2026 All Yono Game Store. Admin area.</p><a href="/">Back to website</a></footer>
+<script>
+const $ = id => document.getElementById(id);
+let games = [];
+const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(path, options={}) { const response = await fetch(path,{...options,headers:{'Content-Type':'application/json',...(options.headers||{})}}); const data=await response.json().catch(()=>({error:'Unexpected server response'})); if(!response.ok) throw new Error(data.error||'Request failed'); return data; }
+function showDashboard(){ $('loginPanel').classList.add('hidden'); $('dashboard').classList.remove('hidden'); loadGames(); }
+async function checkLogin(){try{await api('/api/admin/me');showDashboard()}catch{}}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginMessage').textContent='Signing in...';try{await api('/api/admin/login',{method:'POST',body:JSON.stringify({password:$('password').value})});$('password').value='';$('loginMessage').textContent='';showDashboard()}catch(err){$('loginMessage').textContent=err.message}});
+$('logout').addEventListener('click',async()=>{try{await api('/api/admin/logout',{method:'POST',body:'{}'})}finally{$('dashboard').classList.add('hidden');$('loginPanel').classList.remove('hidden')}});
+function resetForm(){ $('gameForm').reset();$('gameId').value='';$('formTitle').textContent='Add a Game';$('cancelEdit').classList.add('hidden'); }
+$('cancelEdit').addEventListener('click',resetForm);
+$('gameForm').addEventListener('submit',async e=>{e.preventDefault();const id=$('gameId').value;const game={name:$('name').value,category:$('category').value,version:$('version').value,image:$('image').value,sign_up_bonus:$('bonus').value,min_withdrawal:$('withdrawal').value,description:$('description').value,download_url:$('download').value};$('formMessage').textContent='Saving...';try{await api(id?`/api/admin/games/${id}`:'/api/admin/games',{method:id?'PUT':'POST',body:JSON.stringify(game)});$('formMessage').textContent='Saved successfully.';resetForm();await loadGames()}catch(err){$('formMessage').textContent=err.message}});
+async function loadGames(){try{games=await api('/api/games');renderGames()}catch(err){$('gameList').textContent=err.message}}
+function renderGames(){if(!games.length){$('gameList').textContent='No games added yet.';return}$('gameList').innerHTML=games.map(g=>`<article class="game-row"><strong>${esc(g.name)}</strong><p class="muted">${esc(g.category)} · ${esc(g.version||'No version')}</p><div class="actions"><button type="button" data-edit="${g.id}" class="secondary">Edit</button><button type="button" data-delete="${g.id}" class="danger">Delete</button></div></article>`).join('');}
+$('gameList').addEventListener('click',async e=>{const edit=e.target.dataset.edit,del=e.target.dataset.delete;if(edit){const g=games.find(x=>String(x.id)===edit);if(!g)return;$('gameId').value=g.id;$('name').value=g.name;$('category').value=g.category;$('version').value=g.version||'';$('image').value=g.image||'';$('bonus').value=g.sign_up_bonus||'';$('withdrawal').value=g.min_withdrawal||'';$('description').value=g.description;$('download').value=g.download_url;$('formTitle').textContent='Edit Game';$('cancelEdit').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}if(del){const g=games.find(x=>String(x.id)===del);if(!g||!confirm(`Delete ${g.name}? This cannot be undone.`))return;try{await api(`/api/admin/games/${del}`,{method:'DELETE'});await loadGames()}catch(err){alert(err.message)}}});
+checkLogin();
+</script>
+</body></html>
