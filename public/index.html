@@ -20,9 +20,9 @@
 <p>Old & New Yono Games in One Place</p>
 <nav>
 <a href="/">Home</a>
-<a href="/about.html">About Us</a>
 <a href="/privacy-policy.html">Privacy Policy</a>
-<a href="/disclaimer.html">Disclaimer</a>
+<a href="/copyright.html">Copyright</a>
+<a href="/contact.html">Contact Us</a>
 </nav>
 </header>
 
@@ -61,38 +61,64 @@ Loading games...
 </footer>
 
 <script>
-async function loadGames(){
-try{
-const response = await fetch('/api/games');
-const games = await response.json();
-
-const box = document.getElementById('games');
-
-function show(list){
-box.innerHTML = list.map(g => `
-<div class="card">
-<h3>${g.name}</h3>
-<p>${g.description}</p>
-<p>Category: ${g.category}</p>
-<p>Version: ${g.version || 'Latest'}</p>
-<a href="${g.download_url}" target="_blank" rel="nofollow noopener">
-DOWNLOAD NOW
-</a>
-</div>
-`).join('');
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[char]);
 }
 
-show(games);
-
-document.getElementById('search').addEventListener('input',e=>{
-const q=e.target.value.toLowerCase();
-show(games.filter(g=>g.name.toLowerCase().includes(q)));
-});
-
-}catch(e){
-document.getElementById('games').innerText='Games will appear here soon.';
+function safeImageUrl(value) {
+  try {
+    const url = new URL(value, window.location.origin);
+    return ['http:', 'https:'].includes(url.protocol) ? url.href : '';
+  } catch (_) {
+    return '';
+  }
 }
+
+async function loadGames() {
+  const box = document.getElementById('games');
+  try {
+    const response = await fetch('/api/games');
+    if (!response.ok) throw new Error('Could not load games');
+    const games = await response.json();
+
+    function show(list) {
+      if (!Array.isArray(list) || list.length === 0) {
+        box.innerHTML = '<p class="empty-state">No games found.</p>';
+        return;
+      }
+
+      box.innerHTML = list.map(g => {
+        const imageUrl = safeImageUrl(g.image);
+        const image = imageUrl
+          ? `<img class="game-image" src="${escapeHtml(imageUrl)}" alt="${escapeHtml(g.name || 'Game image')}" loading="lazy" onerror="this.style.display='none'">`
+          : '';
+        return `
+          <article class="game-card">
+            ${image}
+            <div class="game-card-content">
+              <h3>${escapeHtml(g.name)}</h3>
+              <p>${escapeHtml(g.description)}</p>
+              <p>Category: ${escapeHtml(g.category)}</p>
+              <p>Version: ${escapeHtml(g.version || 'Latest')}</p>
+              <a href="${escapeHtml(g.download_url)}" target="_blank" rel="nofollow noopener">DOWNLOAD NOW</a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    show(games);
+    document.getElementById('search').addEventListener('input', event => {
+      const query = event.target.value.toLowerCase().trim();
+      show(games.filter(g => String(g.name || '').toLowerCase().includes(query)));
+    });
+  } catch (error) {
+    box.innerText = 'Games will appear here soon.';
+  }
 }
+
 loadGames();
 </script>
 
