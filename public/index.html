@@ -83,10 +83,11 @@
     return true;
   }
   function render() {
-    const query = search.value.toLowerCase().trim();
-    const filtered = allGames.filter(game => matchesFilter(game) && `${game.name || ''} ${game.category || ''} ${game.description || ''}`.toLowerCase().includes(query));
-    if (!filtered.length) { box.innerHTML = '<div class="empty-state">No games found. Try another search.</div>'; return; }
-
+    const filtered = allGames.filter(game => {
+  const text = [game.name, game.category, game.description].filter(Boolean).join(' ').normalize('NFKC').replace(/[\u200B-\u200D\uFEFF]/g, '').toLowerCase();
+  const term = query.normalize('NFKC').replace(/[\u200B-\u200D\uFEFF]/g, '');
+  return matchesFilter(game) && text.includes(term);
+});
     box.innerHTML = filtered.map(game => {
       const imageUrl = safeUrl(game.image);
       const downloadUrl = safeUrl(game.download_url);
