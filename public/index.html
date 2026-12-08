@@ -96,7 +96,7 @@ if (topGames) {
 return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer"><img src="${esc(imageUrl)}" alt="${esc(game.name)}" class="top-game-image"><span>TOP ${index + 1} - ${esc(game.name)}</span></a>`;
   }).join('');
 }
-    box.innerHTML = filtered.map(game => {
+    box.innerHTML = [...filtered].sort((a, b) => Number(b.created_at || 0) - Number(a.created_at || 0)).map(game => {
       const imageUrl = safeUrl(game.image);
       const downloadUrl = safeUrl(game.download_url);
       const icon = imageUrl
