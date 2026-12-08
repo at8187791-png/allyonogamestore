@@ -155,7 +155,87 @@ export default {
       }
       return json({ error: 'Not found' }, 404);
     }
+    const gamePageMatch = path.match(/^\/game\/(\d+)(?:-[^/]*)?\/?$/);
 
+    if (gamePageMatch && request.method === 'GET') {
+      try {
+        const game = await env.DB.prepare(
+          'SELECT id, name, category, version, image, description, download_url, sign_up_bonus, min_withdrawal FROM games WHERE id = ?'
+        ).bind(Number(gamePageMatch[1])).first();
+
+        if (!game) {
+          return new Response('Game not found', { status: 404 });
+        }
+
+        const escHtml = value => String(value ?? '').replace(/[&<>"']/g, ch => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;'
+        }[ch]));
+
+        const safeLink = value => {
+          try {
+            const link = new URL(String(value || ''));
+            return ['http:', 'https:'].includes(link.protocol) ? link.href : '';
+          } catch {
+            return '';
+          }
+        };
+
+        const title = `${game.name} Download | All Yono Games`;
+        const description = game.description ||
+          `Explore ${game.name}, its details, category and download information on Allyono Game Store.`;
+
+        const canonical = new URL(request.url).origin +
+          `/game/${game.id}-${encodeURIComponent(String(game.name).toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''))}`;
+
+        const image = safeLink(game.image);
+        const download = safeLink(game.download_url);
+
+        const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${escHtml(title)}</title>
+<meta name="description" content="${escHtml(description)}">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="${escHtml(canonical)}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${escHtml(title)}">
+<meta property="og:description" content="${escHtml(description)}">
+<meta property="og:url" content="${escHtml(canonical)}">
+${image ? `<meta property="og:image" content="${escHtml(image)}">` : ''}
+<style>
+body{font-family:Arial,sans-serif;max-width:850px;margin:30px auto;padding:20px;line-height:1.7;color:#222}
+img{max-width:100%;max-height:320px;object-fit:contain}
+a.button{display:inline-block;background:#14532d;color:white;padding:12px 22px;border-radius:7px;text-decoration:none}
+</style>
+</head>
+<body>
+<a href="/">Allyono Game Store</a>
+<h1>${escHtml(game.name)} Download</h1>
+${image ? `<img src="${escHtml(image)}" alt="${escHtml(game.name)}">` : ''}
+<p>${escHtml(description)}</p>
+<h2>${escHtml(game.name)} Game Information</h2>
+<p>Category: ${escHtml(game.category)}</p>
+<p>Version: ${escHtml(game.version)}</p>
+${game.sign_up_bonus ? `<p>Sign Up Bonus: ${escHtml(game.sign_up_bonus)}</p>` : ''}
+${game.min_withdrawal ? `<p>Minimum Withdrawal: ${escHtml(game.min_withdrawal)}</p>` : ''}
+${download ? `<p><a class="button" href="${escHtml(download)}" target="_blank" rel="nofollow noopener noreferrer">Download ${escHtml(game.name)}</a></p>` : ''}
+<p><a href="/">Visit All Games</a></p>
+</body>
+</html>`;
+
+        return new Response(html, {
+          headers: { 'Content-Type': 'text/html; charset=utf-8' }
+        });
+      } catch (error) {
+        return new Response('Unable to load game page', { status: 500 });
+      }
+    }
     return env.ASSETS.fetch(request);
   }
 };
