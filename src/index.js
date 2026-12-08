@@ -155,6 +155,35 @@ export default {
       }
       return json({ error: 'Not found' }, 404);
     }
+    if (path === '/sitemap.xml' && request.method === 'GET') {
+  try {
+    const { results } = await env.DB.prepare(
+      'SELECT id, name FROM games ORDER BY created_at DESC'
+    ).all();
+
+    const origin = new URL(request.url).origin;
+
+    const gameUrls = results.map(game => {
+      const slug = String(game.name).toLowerCase().trim()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '');
+
+      return `<url><loc>${origin}/game/${game.id}-${slug}</loc></url>`;
+    }).join('');
+
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>${origin}/</loc></url>
+${gameUrls}
+</urlset>`;
+
+    return new Response(xml, {
+      headers: { 'Content-Type': 'application/xml; charset=utf-8' }
+    });
+  } catch (error) {
+    return new Response('Sitemap error', { status: 500 });
+  }
+    }
     const gamePageMatch = path.match(/^\/game\/(\d+)(?:-[^/]*)?\/?$/);
 
     if (gamePageMatch && request.method === 'GET') {
