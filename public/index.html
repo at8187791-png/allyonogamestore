@@ -24,8 +24,8 @@
     </div>
     <section class="hero">
       <span class="eyebrow">ALL YONO GAMES & DIWA GAMES</span>
-<h1>All Yono Games & Diwa Games Download</h1>
-<p>Explore New Yono Games, Old Yono Games and Diwa Games at Allyono Game Store. Find game details, bonus information and download links in one place.</p>
+<h1>Top 3 Yono Games &amp; Diwa Games</h1>
+      <div id="top-games" class="top-games"></div>
       <a class="hero-button" href="#games-section">Explore Games <span>→</span></a>
     </section>
   </header>
@@ -84,6 +84,17 @@
   const term = query.normalize('NFKC').replace(/[\u200B-\u200D\uFEFF]/g, '');
   return matchesFilter(game) && text.includes(term);
 });
+    const topGames = document.getElementById('top-games');
+if (topGames) {
+  const latestGames = [...allGames]
+    .sort((a, b) => Number(b.created_at || 0) - Number(a.created_at || 0))
+    .slice(0, 3);
+
+  topGames.innerHTML = latestGames.map((game, index) => {
+    const url = safeUrl(game.download_url);
+    return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">TOP ${index + 1} - ${esc(game.name)}</a>`;
+  }).join('');
+}
     box.innerHTML = filtered.map(game => {
       const imageUrl = safeUrl(game.image);
       const downloadUrl = safeUrl(game.download_url);
