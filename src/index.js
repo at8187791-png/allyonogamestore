@@ -69,7 +69,7 @@ export default {
     if (path === '/api/games' && request.method === 'GET') {
       try {
         const { results } = await env.DB.prepare(
-          SELECT id, name, family, category, version, image, description, download_url, sign_up_bonus, min_withdrawal, created_at FROM games'
+          'SELECT id, name, family, category, version, image, description, download_url, sign_up_bonus, min_withdrawal, created_at FROM games'
         ).all();
         return json(results);
       } catch {
