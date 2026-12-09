@@ -101,52 +101,94 @@ export default {
       }
 
       if (path === '/api/admin/games' && request.method === 'POST') {
-        let game;
-        try { game = await request.json(); } catch { return json({ error: 'Invalid request' }, 400); }
-        const fields = ['name', 'category', 'description', 'download_url'];
-        if (fields.some(key => typeof game[key] !== 'string' || !game[key].trim())) return json({ error: 'Please fill in name, category, description and download link.' }, 400);
-        if (!validWebUrl(game.download_url) || (game.image && !validWebUrl(game.image))) return json({ error: 'Image and download links must be valid http or https URLs.' }, 400);
-        try {
-          const result = await env.DB.prepare(
-            'INSERT INTO games (name, category, version, image, description, download_url, sign_up_bonus, min_withdrawal, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
-).bind(
-  game.name.trim(),
-  game.category.trim(),
-  (game.version || '').trim(),
-  (game.image || '').trim(),
-  game.description.trim(),
-  game.download_url.trim(),
-  (game.sign_up_bonus || '').trim(),
-  (game.min_withdrawal || '').trim(),
-  Math.floor(Date.now() / 1000)
-).run();
-          return json({ ok: true, id: result.meta.last_row_id }, 201);
-        } catch { return json({ error: 'Could not save game. Check that the D1 schema is installed.' }, 500); }
-      }
+  let game;
+  try {
+    game = await request.json();
+  } catch {
+    return json({ error: 'Invalid request' }, 400);
+  }
+
+  const fields = ['name', 'family', 'category', 'description', 'download_url'];
+
+  if (fields.some(key => typeof game[key] !== 'string' || !game[key].trim())) {
+    return json({ error: 'Please fill in all required fields.' }, 400);
+  }
+
+  if (!['Yono', 'Diwa'].includes(game.family)) {
+    return json({ error: 'Please select Yono or Diwa.' }, 400);
+  }
+
+  if (!validWebUrl(game.download_url) || (game.image && !validWebUrl(game.image))) {
+    return json({ error: 'Image and download links must be valid http or https URLs.' }, 400);
+  }
+
+  try {
+    const result = await env.DB.prepare(
+      'INSERT INTO games (name, family, category, version, image, description, download_url, sign_up_bonus, min_withdrawal, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+    ).bind(
+      game.name.trim(),
+      game.family.trim(),
+      game.category.trim(),
+      (game.version || '').trim(),
+      (game.image || '').trim(),
+      game.description.trim(),
+      game.download_url.trim(),
+      (game.sign_up_bonus || '').trim(),
+      (game.min_withdrawal || '').trim(),
+      Math.floor(Date.now() / 1000)
+    ).run();
+
+    return json({ ok: true, id: result.meta.last_row_id }, 201);
+  } catch {
+    return json({ error: 'Could not save game. Check that the D1 schema is installed.' }, 500);
+  }
+}
 
       const match = path.match(/^\/api\/admin\/games\/(\d+)$/);
-      if (match && request.method === 'PUT') {
-        let game;
-        try { game = await request.json(); } catch { return json({ error: 'Invalid request' }, 400); }
-        const fields = ['name', 'category', 'description', 'download_url'];
-        if (fields.some(key => typeof game[key] !== 'string' || !game[key].trim())) return json({ error: 'Please fill in name, category, description and download link.' }, 400);
-        if (!validWebUrl(game.download_url) || (game.image && !validWebUrl(game.image))) return json({ error: 'Image and download links must be valid http or https URLs.' }, 400);
-        try {
-          await env.DB.prepare('UPDATE games SET name=?, category=?, version=?, image=?, description=?, download_url=?, sign_up_bonus=?, min_withdrawal=? WHERE id=?')
-  .bind(
-    game.name.trim(),
-    game.category.trim(),
-    (game.version || '').trim(),
-    (game.image || '').trim(),
-    game.description.trim(),
-    game.download_url.trim(),
-    (game.sign_up_bonus || '').trim(),
-    (game.min_withdrawal || '').trim(),
-    Number(match[1])
-  ).run();
-          return json({ ok: true });
-        } catch { return json({ error: 'Could not update game.' }, 500); }
-      }
+
+if (match && request.method === 'PUT') {
+  let game;
+  try {
+    game = await request.json();
+  } catch {
+    return json({ error: 'Invalid request' }, 400);
+  }
+
+  const fields = ['name', 'family', 'category', 'description', 'download_url'];
+
+  if (fields.some(key => typeof game[key] !== 'string' || !game[key].trim())) {
+    return json({ error: 'Please fill in all required fields.' }, 400);
+  }
+
+  if (!['Yono', 'Diwa'].includes(game.family)) {
+    return json({ error: 'Please select Yono or Diwa.' }, 400);
+  }
+
+  if (!validWebUrl(game.download_url) || (game.image && !validWebUrl(game.image))) {
+    return json({ error: 'Image and download links must be valid http or https URLs.' }, 400);
+  }
+
+  try {
+    await env.DB.prepare(
+      'UPDATE games SET name=?, family=?, category=?, version=?, image=?, description=?, download_url=?, sign_up_bonus=?, min_withdrawal=? WHERE id=?'
+    ).bind(
+      game.name.trim(),
+      game.family.trim(),
+      game.category.trim(),
+      (game.version || '').trim(),
+      (game.image || '').trim(),
+      game.description.trim(),
+      game.download_url.trim(),
+      (game.sign_up_bonus || '').trim(),
+      (game.min_withdrawal || '').trim(),
+      Number(match[1])
+    ).run();
+
+    return json({ ok: true });
+  } catch {
+    return json({ error: 'Could not update game.' }, 500);
+  }
+}
       if (match && request.method === 'DELETE') {
         try {
           await env.DB.prepare('DELETE FROM games WHERE id=?').bind(Number(match[1])).run();
