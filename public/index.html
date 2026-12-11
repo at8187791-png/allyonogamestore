@@ -276,7 +276,7 @@ return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer"><img src
       const download = downloadUrl
         ? `<a class="download-button" href="${esc(downloadUrl)}" target="_blank" rel="nofollow noopener">DOWNLOAD NOW <span>↗</span></a>`
         : '<span class="download-button disabled" aria-disabled="true">DOWNLOAD LINK NOT ADDED</span>';
-      return `<article class="game-card">
+      return `<article class="game-card" data-game-id="${Number(game.id)}" role="link" tabindex="0">
         <div class="game-card-top">${icon}<div class="game-heading"><span class="category-pill">${esc(game.category || 'Game')}</span><h3>${esc(game.name || 'Untitled game')}</h3><span class="version">${esc(game.version || 'Latest')}</span></div></div>
         <p class="game-description">${esc(game.description || '')}</p>
         <div class="offer-details"><div><span>Sign Up Bonus</span><strong>${game.sign_up_bonus ? esc(game.sign_up_bonus) : 'Not provided'}</strong></div><div><span>Minimum Withdrawal</span><strong>${game.min_withdrawal ? esc(game.min_withdrawal) : 'Not provided'}</strong></div></div>
@@ -284,7 +284,15 @@ return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer"><img src
       </article>`;
     }).join('');
   }
+box.addEventListener('click', event => {
+  const card = event.target.closest('.game-card');
+  if (!card) return;
 
+  if (event.target.closest('.download-button')) return;
+
+  event.preventDefault();
+  window.location.href = `/game/${card.dataset.gameId}`;
+});
   search.addEventListener('input', render);
   tabs.forEach(button => button.addEventListener('click', () => {
     tabs.forEach(tab => tab.classList.toggle('active', tab === button));
