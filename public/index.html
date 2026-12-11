@@ -291,7 +291,16 @@ box.addEventListener('click', event => {
   if (event.target.closest('.download-button')) return;
 
   event.preventDefault();
-  window.location.href = `/game/${card.dataset.gameId}`;
+  const game = allGames.find(item => Number(item.id) === Number(card.dataset.gameId));
+if (!game) return;
+
+const slug = String(game.name || '')
+  .toLowerCase()
+  .trim()
+  .replace(/[^a-z0-9]+/g, '-')
+  .replace(/^-|-$/g, '');
+
+window.location.href = `/game/${game.id}-${slug}`;
 });
   search.addEventListener('input', render);
   tabs.forEach(button => button.addEventListener('click', () => {
