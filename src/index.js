@@ -210,7 +210,7 @@ if (match && request.method === 'PUT') {
         .replace(/[^a-z0-9]+/g, '-')
         .replace(/^-|-$/g, '');
 
-      return `<url><loc>${origin}/game/${game.id}-${slug}</loc></url>`;
+      return `<url><loc>${origin}/game/${game.id}-${slug}-download</loc></url>`;
     }).join('');
 
     const xml = `<?xml version="1.0" encoding="UTF-8"?>
