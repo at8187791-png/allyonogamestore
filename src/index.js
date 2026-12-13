@@ -260,8 +260,14 @@ ${gameUrls}
         const description = game.description ||
           `Explore ${game.name}, its details, category and download information on Allyono Game Store.`;
 
-        const canonical = new URL(request.url).origin +
-          `/game/${game.id}-${encodeURIComponent(String(game.name).toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''))}`;
+        const slug = String(game.name || '')
+  .toLowerCase()
+  .trim()
+  .replace(/[^a-z0-9]+/g, '-')
+  .replace(/^-|-$/g, '');
+
+const canonical = new URL(request.url).origin +
+  `/game/${game.id}-${slug}-download`;
 
         const image = safeLink(game.image);
         const download = safeLink(game.download_url);
