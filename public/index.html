@@ -300,7 +300,7 @@ const slug = String(game.name || '')
   .replace(/[^a-z0-9]+/g, '-')
   .replace(/^-|-$/g, '');
 
-window.location.href = `/game/${game.id}-${slug}`;
+window.location.href = `/game/${game.id}-${slug}-download`;
 });
   search.addEventListener('input', render);
   tabs.forEach(button => button.addEventListener('click', () => {
