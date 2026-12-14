@@ -124,7 +124,7 @@ export default {
 
   try {
     const result = await env.DB.prepare(
-      'INSERT INTO games (name, family, category, version, image, description, download_url, sign_up_bonus, min_withdrawal, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+      'INSERT INTO games (name, family, category, version, image, description, download_url, sign_up_bonus, min_withdrawal, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
     ).bind(
       game.name.trim(),
       game.family.trim(),
@@ -135,6 +135,7 @@ export default {
       game.download_url.trim(),
       (game.sign_up_bonus || '').trim(),
       (game.min_withdrawal || '').trim(),
+      Math.floor(Date.now() / 1000),
       Math.floor(Date.now() / 1000)
     ).run();
 
