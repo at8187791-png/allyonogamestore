@@ -254,7 +254,20 @@ ${gameUrls}
 const formatDescription = value =>
   String(value || '')
     .split(/\n\s*\n/)
-    .map(paragraph => `<p>${escHtml(paragraph).replace(/\n/g, '<br>')}</p>`)
+    .map(paragraph => {
+      const text = paragraph.trim();
+      if (!text) return '';
+
+      if (text.endsWith('?')) {
+        return `<h3 class="article-question">${escHtml(text)}</h3>`;
+      }
+
+      if (/^(what is|how to|how does|why choose|features of|benefits of|download guide)/i.test(text)) {
+        return `<h2 class="article-subheading">${escHtml(text)}</h2>`;
+      }
+
+      return `<p class="article-answer">${escHtml(text).replace(/\n/g, '<br>')}</p>`;
+    })
     .join('');
         const safeLink = value => {
           try {
@@ -296,6 +309,27 @@ const canonical = new URL(request.url).origin +
 <meta property="og:url" content="${escHtml(canonical)}">
 ${image ? `<meta property="og:image" content="${escHtml(image)}">` : ''}
 <style>
+.article-subheading {
+  color: #14532d;
+  font-size: 22px;
+  font-weight: 700;
+  margin: 25px 0 12px;
+}
+.article-question {
+  background: #e9f8ed;
+  border-left: 5px solid #16a34a;
+  padding: 12px 15px;
+  border-radius: 7px;
+  color: #14532d;
+  font-size: 19px;
+  margin: 22px 0 10px;
+}
+.article-answer {
+  color: #333;
+  font-size: 16px;
+  line-height: 1.8;
+  margin: 10px 0 20px;
+}
 body{font-family:Arial,sans-serif;max-width:850px;margin:30px auto;padding:20px;line-height:1.7;color:#222}
 img{max-width:100%;max-height:320px;object-fit:contain}
 a.button{display:inline-block;background:#14532d;color:white;padding:12px 22px;border-radius:7px;text-decoration:none}
@@ -407,7 +441,25 @@ body{padding-bottom:115px}
   ${game.min_withdrawal ? `<p>Minimum Withdrawal: ${escHtml(game.min_withdrawal)}</p>` : ''}
   ${download ? `<p><a class="button" href="${escHtml(download)}" target="_blank" rel="nofollow noopener noreferrer">Download ${escHtml(game.name)}</a></p>` : ''}
   <p><a href="/">Visit All Games</a></p>
-</main><section class="random-games">
+</main>
+<section style="margin:25px 0;padding:18px;background:#f1f8f3;border-radius:12px;text-align:center;">
+  <h2 style="font-size:20px;color:#14532d;">Share This Article</h2>
+
+  <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
+    <a href="https://api.whatsapp.com/send?text=${encodeURIComponent(title + ' ' + canonical)}"
+       target="_blank" style="background:#16a34a;color:white;padding:11px 16px;border-radius:8px;text-decoration:none;">WhatsApp</a>
+
+    <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(canonical)}"
+       target="_blank" style="background:#1877f2;color:white;padding:11px 16px;border-radius:8px;text-decoration:none;">Facebook</a>
+
+    <a href="https://t.me/share/url?url=${encodeURIComponent(canonical)}&text=${encodeURIComponent(title)}"
+       target="_blank" style="background:#168de2;color:white;padding:11px 16px;border-radius:8px;text-decoration:none;">Telegram</a>
+
+    <button onclick="navigator.clipboard.writeText(location.href).then(()=>alert('Link copied!'))"
+       style="background:#333;color:white;padding:11px 16px;border:0;border-radius:8px;">Copy Link</button>
+  </div>
+</section>
+<section class="random-games">
   <h2>Explore More Games</h2>
   <div id="random-related-games" class="random-grid">
     <p>Loading games...</p>
