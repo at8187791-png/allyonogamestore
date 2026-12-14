@@ -251,7 +251,11 @@ ${gameUrls}
           '"': '&quot;',
           "'": '&#39;'
         }[ch]));
-
+const formatDescription = value =>
+  String(value || '')
+    .split(/\n\s*\n/)
+    .map(paragraph => `<p>${escHtml(paragraph).replace(/\n/g, '<br>')}</p>`)
+    .join('');
         const safeLink = value => {
           try {
             const link = new URL(String(value || ''));
@@ -341,7 +345,7 @@ body {
 <a href="/">Allyono Game Store</a>
 <h1>${escHtml(game.name)} Download</h1>
 ${image ? `<img src="${escHtml(image)}" alt="${escHtml(game.name)}">` : ''}
-<p>${escHtml(description)}</p>
+${formatDescription(description)}
 <h2>${escHtml(game.name)} Game Information</h2>
 <p>Category: ${escHtml(game.category)}</p>
 <p>Version: ${escHtml(game.version)}</p>
