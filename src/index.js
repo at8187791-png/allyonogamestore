@@ -262,8 +262,8 @@ const formatDescription = value =>
         return `<h3 class="article-question">${escHtml(text)}</h3>`;
       }
 
-      if (/^(what is|how to|how does|why choose|features of|benefits of|download guide)/i.test(text)) {
-        return `<h2 class="article-subheading">${escHtml(text)}</h2>`;
+      if (text.length < 90 && !/[.!]$/.test(text)) {
+        return `<h2 class="article-heading">${escHtml(text)}</h2>`;
       }
 
       return `<p class="article-answer">${escHtml(text).replace(/\n/g, '<br>')}</p>`;
@@ -311,6 +311,12 @@ ${image ? `<meta property="og:image" content="${escHtml(image)}">` : ''}
 <style>
 .article-subheading {
   color: #14532d;
+  font-size: 22px;
+  font-weight: 700;
+  margin: 25px 0 12px;
+}
+.article-heading {
+  color: #111827;
   font-size: 22px;
   font-weight: 700;
   margin: 25px 0 12px;
