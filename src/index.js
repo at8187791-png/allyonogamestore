@@ -290,6 +290,46 @@ ${image ? `<meta property="og:image" content="${escHtml(image)}">` : ''}
 body{font-family:Arial,sans-serif;max-width:850px;margin:30px auto;padding:20px;line-height:1.7;color:#222}
 img{max-width:100%;max-height:320px;object-fit:contain}
 a.button{display:inline-block;background:#14532d;color:white;padding:12px 22px;border-radius:7px;text-decoration:none}
+.sticky-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #071525;
+  padding: 10px 15px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 9999;
+}
+
+.sticky-telegram {
+  background: #168de2;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  width: 85%;
+  text-align: center;
+}
+
+.sticky-download {
+  background: #16bd16;
+  color: white;
+  padding: 13px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  width: 90%;
+  text-align: center;
+}
+
+body {
+  padding-bottom: 115px;
+}
 </style>
 </head>
 <body>
@@ -304,6 +344,21 @@ ${game.sign_up_bonus ? `<p>Sign Up Bonus: ${escHtml(game.sign_up_bonus)}</p>` : 
 ${game.min_withdrawal ? `<p>Minimum Withdrawal: ${escHtml(game.min_withdrawal)}</p>` : ''}
 ${download ? `<p><a class="button" href="${escHtml(download)}" target="_blank" rel="nofollow noopener noreferrer">Download ${escHtml(game.name)}</a></p>` : ''}
 <p><a href="/">Visit All Games</a></p>
+<div class="sticky-bar">
+  <a class="sticky-telegram"
+     href="https://t.me/allbetgamingstore"
+     target="_blank">
+    ✈ JOIN TELEGRAM NOW
+  </a>
+
+  ${download ? `
+  <a class="sticky-download"
+     href="${escHtml(download)}"
+     target="_blank">
+    ⬇ DOWNLOAD APP ⬇
+  </a>
+  ` : ''}
+</div>
 </body>
 </html>`;
 
