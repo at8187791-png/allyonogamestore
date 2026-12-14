@@ -171,19 +171,20 @@ if (match && request.method === 'PUT') {
 
   try {
     await env.DB.prepare(
-      'UPDATE games SET name=?, family=?, category=?, version=?, image=?, description=?, download_url=?, sign_up_bonus=?, min_withdrawal=? WHERE id=?'
-    ).bind(
-      game.name.trim(),
-      game.family.trim(),
-      game.category.trim(),
-      (game.version || '').trim(),
-      (game.image || '').trim(),
-      game.description.trim(),
-      game.download_url.trim(),
-      (game.sign_up_bonus || '').trim(),
-      (game.min_withdrawal || '').trim(),
-      Number(match[1])
-    ).run();
+  'UPDATE games SET name=?, family=?, category=?, version=?, image=?, description=?, download_url=?, sign_up_bonus=?, min_withdrawal=?, updated_at=? WHERE id=?'
+).bind(
+  game.name.trim(),
+  game.family.trim(),
+  game.category.trim(),
+  (game.version || '').trim(),
+  (game.image || '').trim(),
+  game.description.trim(),
+  game.download_url.trim(),
+  (game.sign_up_bonus || '').trim(),
+  (game.min_withdrawal || '').trim(),
+  Math.floor(Date.now() / 1000),
+  Number(match[1])
+).run();
 
     return json({ ok: true });
   } catch {
@@ -201,18 +202,21 @@ if (match && request.method === 'PUT') {
     if (path === '/sitemap.xml' && request.method === 'GET') {
   try {
     const { results } = await env.DB.prepare(
-      'SELECT id, name FROM games ORDER BY created_at DESC'
-    ).all();
+  'SELECT id, name, created_at, updated_at FROM games ORDER BY created_at DESC'
+).all();
 
-    const origin = new URL(request.url).origin;
+const origin = new URL(request.url).origin;
 
-    const gameUrls = results.map(game => {
-      const slug = String(game.name).toLowerCase().trim()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-|-$/g, '');
+const gameUrls = results.map(game => {
+  const slug = String(game.name).toLowerCase().trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
 
-      return `<url><loc>${origin}/game/${game.id}-${slug}-download</loc></url>`;
-    }).join('');
+  const timestamp = Number(game.updated_at || game.created_at);
+  const lastmod = new Date(timestamp * 1000).toISOString();
+
+  return `<url><loc>${origin}/game/${game.id}-${slug}-download</loc><lastmod>${lastmod}</lastmod></url>`;
+}).join('');
 
     const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
