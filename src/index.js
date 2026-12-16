@@ -254,20 +254,7 @@ ${gameUrls}
 const formatDescription = value =>
   String(value || '')
     .split(/\n\s*\n/)
-    .map(paragraph => {
-      const text = paragraph.trim();
-      if (!text) return '';
-
-      if (text.endsWith('?')) {
-        return `<h3 class="article-question">${escHtml(text)}</h3>`;
-      }
-
-      if (text.length < 90 && !/[.!]$/.test(text)) {
-        return `<h2 class="article-heading">${escHtml(text)}</h2>`;
-      }
-
-      return `<p class="article-answer">${escHtml(text).replace(/\n/g, '<br>')}</p>`;
-    })
+    .map(paragraph => `<p>${escHtml(paragraph).replace(/\n/g, '<br>')}</p>`)
     .join('');
         const safeLink = value => {
           try {
@@ -309,33 +296,6 @@ const canonical = new URL(request.url).origin +
 <meta property="og:url" content="${escHtml(canonical)}">
 ${image ? `<meta property="og:image" content="${escHtml(image)}">` : ''}
 <style>
-.article-subheading {
-  color: #14532d;
-  font-size: 22px;
-  font-weight: 700;
-  margin: 25px 0 12px;
-}
-.article-heading {
-  color: #111827;
-  font-size: 22px;
-  font-weight: 700;
-  margin: 25px 0 12px;
-}
-.article-question {
-  background: #e9f8ed;
-  border-left: 5px solid #16a34a;
-  padding: 12px 15px;
-  border-radius: 7px;
-  color: #14532d;
-  font-size: 19px;
-  margin: 22px 0 10px;
-}
-.article-answer {
-  color: #333;
-  font-size: 16px;
-  line-height: 1.8;
-  margin: 10px 0 20px;
-}
 body{font-family:Arial,sans-serif;max-width:850px;margin:30px auto;padding:20px;line-height:1.7;color:#222}
 img{max-width:100%;max-height:320px;object-fit:contain}
 a.button{display:inline-block;background:#14532d;color:white;padding:12px 22px;border-radius:7px;text-decoration:none}
@@ -382,162 +342,32 @@ body {
 </style>
 </head>
 <body>
-<style>
-.article-header{background:radial-gradient(circle at 82% 12%,#3b548e,#1b2b50 45%,#101b35);color:#fff;padding:0 20px 28px;margin:-30px -20px 25px}
-.article-topbar{max-width:1160px;margin:auto;min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid #ffffff24}
-.article-brand img{width:46px;height:46px;object-fit:contain;vertical-align:middle}
-.article-nav{display:flex;flex-wrap:wrap;gap:16px}
-.article-nav a{color:#fff;text-decoration:none;font-size:13px;font-weight:bold}
-.article-hero{max-width:1160px;margin:auto;padding:25px 0 5px}
-.article-hero span{color:#ffc857;font-size:11px;font-weight:bold;letter-spacing:2px}
-.article-hero h2{color:#fff;font-size:25px;margin:10px 0}
-.article-content{max-width:850px;margin:25px auto;line-height:1.7}
-.article-content img{max-width:100%;max-height:320px;object-fit:contain}
-.article-content a.button{display:inline-block;background:#14532d;color:white;padding:12px 22px;border-radius:7px;text-decoration:none}
-.random-games{max-width:1000px;margin:35px auto;padding:20px;background:#f4f6fb;border-radius:14px}
-.random-games h2{text-align:center;color:#17233e}
-.random-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.random-card{display:block;background:white;padding:13px;border-radius:12px;text-decoration:none;color:#17233e;border:1px solid #e5e9f1}
-.random-card img{width:75px;height:75px;object-fit:cover;border-radius:12px;display:block;margin:0 auto 10px}
-.random-card strong{display:block;text-align:center}
-.random-card span{display:block;text-align:center;color:#68758d;font-size:12px;margin-top:5px}
-.article-footer{background:#111d38;color:white;margin:35px -20px 0;padding:28px 20px;text-align:center}
-.article-footer a{color:#e4eaff;text-decoration:none;margin:7px}
-.sticky-bar{position:fixed;bottom:0;left:0;width:100%;background:#071525;padding:10px 15px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:9999}
-.sticky-telegram{background:#168de2;color:white;padding:12px 25px;border-radius:30px;text-decoration:none;font-weight:bold;width:85%;text-align:center}
-.sticky-download{background:#16bd16;color:white;padding:13px;border-radius:30px;text-decoration:none;font-weight:bold;width:90%;text-align:center}
-body{padding-bottom:115px}
-@media(max-width:600px){
-.article-header{margin:-30px -20px 20px;padding:0 15px 22px}
-.article-topbar{min-height:65px}
-.article-brand img{width:38px;height:38px}
-.article-nav{gap:9px}
-.article-nav a{font-size:11px}
-.article-hero h2{font-size:21px}
-.random-grid{grid-template-columns:1fr}
-.random-card{display:flex;align-items:center;gap:14px}
-.random-card img{margin:0;width:65px;height:65px;flex-shrink:0}
-.random-card strong,.random-card span{text-align:left}
-}
-</style><header class="article-header">
-  <div class="article-topbar">
-    <a class="article-brand" href="/" aria-label="Allyono Game Store home">
-      <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhATrV85V9Vnmp7nTIV7TQBtH8R4qwTea7gmUWFrbeefsd5fsCVTRNiCWvOdoh_l2VYa_wnjXFUf6eJ1vj8CIK2ZB9pnMt5rA6nn68OQoSb3Rm6pHMUpA0BKPNH7iujWaG6lmdqyip7QXdFGPteyYVGja2UHEgCnqu2vgyMHekPOR0-2I9hVUYHpT4BLHb6/s1254/1000050862.png" alt="Allyono Game Store">
-    </a>
-    <nav class="article-nav">
-      <a href="/">Home</a>
-      <a href="/#games-section">All Games</a>
-      <a href="/all-yono-games.html">All Yono Games</a>
-      <a href="/contact.html">Contact</a>
-      <a href="https://t.me/allbetgamingstore" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
-    </nav>
-  </div>
-  <section class="article-hero">
-    <span>ALLYONO GAME STORE</span>
-    <h2>Yono Games &amp; Diwa Games Information</h2>
-  </section>
-</header><main class="article-content">
-  <h1>${escHtml(game.name)} Download</h1>
-  ${image ? `<img src="${escHtml(image)}" alt="${escHtml(game.name)}">` : ''}
-  ${formatDescription(description)}
-  <h2>${escHtml(game.name)} Game Information</h2>
-  <p>Category: ${escHtml(game.category)}</p>
-  <p>Version: ${escHtml(game.version)}</p>
-  ${game.sign_up_bonus ? `<p>Sign Up Bonus: ${escHtml(game.sign_up_bonus)}</p>` : ''}
-  ${game.min_withdrawal ? `<p>Minimum Withdrawal: ${escHtml(game.min_withdrawal)}</p>` : ''}
-  ${download ? `<p><a class="button" href="${escHtml(download)}" target="_blank" rel="nofollow noopener noreferrer">Download ${escHtml(game.name)}</a></p>` : ''}
-  <p><a href="/">Visit All Games</a></p>
-</main>
-<section style="margin:25px 0;padding:18px;background:#f1f8f3;border-radius:12px;text-align:center;">
-  <h2 style="font-size:20px;color:#14532d;">Share This Article</h2>
+<a href="/">Allyono Game Store</a>
+<h1>${escHtml(game.name)} Download</h1>
+${image ? `<img src="${escHtml(image)}" alt="${escHtml(game.name)}">` : ''}
+${formatDescription(description)}
+<h2>${escHtml(game.name)} Game Information</h2>
+<p>Category: ${escHtml(game.category)}</p>
+<p>Version: ${escHtml(game.version)}</p>
+${game.sign_up_bonus ? `<p>Sign Up Bonus: ${escHtml(game.sign_up_bonus)}</p>` : ''}
+${game.min_withdrawal ? `<p>Minimum Withdrawal: ${escHtml(game.min_withdrawal)}</p>` : ''}
+${download ? `<p><a class="button" href="${escHtml(download)}" target="_blank" rel="nofollow noopener noreferrer">Download ${escHtml(game.name)}</a></p>` : ''}
+<p><a href="/">Visit All Games</a></p>
+<div class="sticky-bar">
+  <a class="sticky-telegram"
+     href="https://t.me/allbetgamingstore"
+     target="_blank">
+    ✈ JOIN TELEGRAM NOW
+  </a>
 
-  <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
-    <a href="https://api.whatsapp.com/send?text=${encodeURIComponent(title + ' ' + canonical)}"
-       target="_blank" style="background:#16a34a;color:white;padding:11px 16px;border-radius:8px;text-decoration:none;">WhatsApp</a>
-
-    <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(canonical)}"
-       target="_blank" style="background:#1877f2;color:white;padding:11px 16px;border-radius:8px;text-decoration:none;">Facebook</a>
-
-    <a href="https://t.me/share/url?url=${encodeURIComponent(canonical)}&text=${encodeURIComponent(title)}"
-       target="_blank" style="background:#168de2;color:white;padding:11px 16px;border-radius:8px;text-decoration:none;">Telegram</a>
-
-    <button onclick="navigator.clipboard.writeText(location.href).then(()=>alert('Link copied!'))"
-       style="background:#333;color:white;padding:11px 16px;border:0;border-radius:8px;">Copy Link</button>
-  </div>
-</section>
-<section class="random-games">
-  <h2>Explore More Games</h2>
-  <div id="random-related-games" class="random-grid">
-    <p>Loading games...</p>
-  </div>
-</section><footer class="article-footer">
-  <p>Allyono Game Store</p>
-  <p>Explore game listings and information in one place.</p>
-  <nav>
-    <a href="/contact.html">Contact Us</a>
-    <a href="/privacy-policy.html">Privacy Policy</a>
-    <a href="/copyright.html">Copyright</a>
-    <a href="https://t.me/allbetgamingstore" target="_blank" rel="noopener noreferrer">Telegram Channel</a>
-  </nav>
-  <small>© Allyono Game Store. All rights reserved.</small>
-</footer><div class="sticky-bar">
-  <a class="sticky-telegram" href="https://t.me/allbetgamingstore" target="_blank" rel="noopener noreferrer">✈ JOIN TELEGRAM NOW</a>
-  ${download ? `<a class="sticky-download" href="${escHtml(download)}" target="_blank" rel="nofollow noopener noreferrer">⬇ DOWNLOAD APP ⬇</a>` : ''}
-</div><script>
-(function(){
-  var box = document.getElementById('random-related-games');
-  fetch('/api/games')
-    .then(function(response){ if(!response.ok) throw new Error('Games unavailable'); return response.json(); })
-    .then(function(games){
-      if(!Array.isArray(games)) throw new Error('Invalid games data');
-
-      var latest = games.slice().sort(function(a,b){
-        return Number(b.created_at || 0) - Number(a.created_at || 0);
-      }).slice(0,3);
-
-      var excluded = latest.map(function(g){ return Number(g.id); });
-      var others = games.filter(function(g){ return !excluded.includes(Number(g.id)); });
-
-      for(var i = others.length - 1; i > 0; i--){
-        var j = Math.floor(Math.random() * (i + 1));
-        var temp = others[i]; others[i] = others[j]; others[j] = temp;
-      }
-
-      var selected = others.slice(0,3);
-      if(!selected.length){
-        box.textContent = 'More games coming soon.';
-        return;
-      }
-
-      function safeText(value){
-        return String(value || '').replace(/[&<>"']/g,function(c){
-          return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
-        });
-      }
-
-      function safeImage(value){
-        try{
-          var u = new URL(String(value || ''), location.origin);
-          return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : '';
-        }catch(e){ return ''; }
-      }
-
-      box.innerHTML = selected.map(function(g){
-        var slug = String(g.name || '').toLowerCase().trim()
-          .replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-        var url = '/game/' + Number(g.id) + '-' + slug + '-download';
-        var img = safeImage(g.image);
-        return '<a class="random-card" href="' + url + '">' +
-          (img ? '<img src="' + safeText(img) + '" alt="' + safeText(g.name) + '" loading="lazy">' : '') +
-          '<div><strong>' + safeText(g.name) + '</strong>' +
-          '<span>' + safeText(g.category || 'Game') + '</span></div></a>';
-      }).join('');
-    })
-    .catch(function(){
-      box.textContent = 'Games could not be loaded right now.';
-    });
-})();
-</script>
+  ${download ? `
+  <a class="sticky-download"
+     href="${escHtml(download)}"
+     target="_blank">
+    ⬇ DOWNLOAD APP ⬇
+  </a>
+  ` : ''}
+</div>
 </body>
 </html>`;
 
