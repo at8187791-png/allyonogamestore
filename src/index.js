@@ -108,6 +108,7 @@ function validWebUrl(value) {
 }
 
 // SEO FRIENDLY SLUG
+
 function makeSlug(name) {
   return String(name || '')
     .toLowerCase()
@@ -511,7 +512,7 @@ export default {
             "'": '&#39;'
           }[ch]));
 
-        // PROFESSIONAL ARTICLE FORMATTER
+        // ARTICLE FORMATTER
 
         const formatDescription = value => {
 
@@ -523,17 +524,14 @@ export default {
 
               if (!text) return '';
 
-              // H3 HEADING
               if (text.startsWith('### ')) {
                 return `<h3>${escHtml(text.slice(4))}</h3>`;
               }
 
-              // H2 HEADING
               if (text.startsWith('## ')) {
                 return `<h2>${escHtml(text.slice(3))}</h2>`;
               }
 
-              // NORMAL PARAGRAPH
               return `<p>${escHtml(text)}</p>`;
 
             })
@@ -611,8 +609,6 @@ body {
   font-size: 16px;
 }
 
-/* MAIN HEADING */
-
 h1 {
   color: #123d27;
   font-size: 29px;
@@ -620,8 +616,6 @@ h1 {
   margin: 22px 0;
   font-weight: 800;
 }
-
-/* H2 HEADING */
 
 h2 {
   color: #14532d;
@@ -634,8 +628,6 @@ h2 {
   border-left: 5px solid #16a34a;
 }
 
-/* H3 HEADING */
-
 h3 {
   color: #15803d;
   font-size: 19px;
@@ -645,16 +637,12 @@ h3 {
   font-weight: 700;
 }
 
-/* PARAGRAPH */
-
 p {
   color: #333333;
   font-size: 16px;
   line-height: 1.85;
   margin: 0 0 18px;
 }
-
-/* GAME IMAGE */
 
 img {
   max-width: 100%;
@@ -664,8 +652,6 @@ img {
   margin: 20px auto;
   border-radius: 10px;
 }
-
-/* DOWNLOAD BUTTON */
 
 a.button {
   display: inline-block;
@@ -682,8 +668,6 @@ a.button:hover {
   background: #14532d;
 }
 
-/* ARTICLE HIGHLIGHT */
-
 .article-info {
   background: #f0fdf4;
   border: 1px solid #bbf7d0;
@@ -693,56 +677,44 @@ a.button:hover {
   margin: 20px 0;
 }
 
-/* STICKY BAR */
+/* NORMAL TELEGRAM BUTTON */
 
-.sticky-bar {
-  position: fixed;
-  bottom: 0;
-  left: 0;
+.telegram-section {
+  margin: 30px 0 25px;
+  padding: 20px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.telegram-section p {
+  margin-bottom: 14px;
+  color: #14532d;
+}
+
+.telegram-button {
+  display: inline-block;
   width: 100%;
-  background: #071525;
-  padding: 10px 15px;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  z-index: 9999;
-}
-
-.sticky-telegram {
+  max-width: 400px;
+  padding: 15px 20px;
   background: #168de2;
-  color: white;
-  padding: 12px 25px;
+  color: #ffffff;
   border-radius: 30px;
   text-decoration: none;
+  font-size: 17px;
   font-weight: bold;
-  width: 85%;
   text-align: center;
 }
 
-.sticky-download {
-  background: #16bd16;
-  color: white;
-  padding: 13px;
-  border-radius: 30px;
-  text-decoration: none;
-  font-weight: bold;
-  width: 90%;
-  text-align: center;
+.telegram-button:hover {
+  background: #0875c1;
 }
-
-body {
-  padding-bottom: 125px;
-}
-
-/* MOBILE RESPONSIVE */
 
 @media (max-width: 600px) {
 
   body {
     padding: 15px;
-    padding-bottom: 125px;
     margin: 10px auto;
   }
 
@@ -805,27 +777,24 @@ Download ${escHtml(game.name)}
 </p>
 ` : ''}
 
-<p><a href="/">Visit All Games</a></p>
+<!-- TELEGRAM BUTTON AT ARTICLE END -->
 
-<div class="sticky-bar">
+<div class="telegram-section">
 
-<a class="sticky-telegram"
+<p>
+Join our Telegram channel for gaming updates and new information.
+</p>
+
+<a class="telegram-button"
 href="https://t.me/allbetgamingstore"
 target="_blank"
 rel="noopener noreferrer">
-✈ JOIN TELEGRAM NOW
+✈ JOIN OUR TELEGRAM CHANNEL
 </a>
-
-${download ? `
-<a class="sticky-download"
-href="${escHtml(download)}"
-target="_blank"
-rel="nofollow noopener noreferrer">
-⬇ DOWNLOAD APP ⬇
-</a>
-` : ''}
 
 </div>
+
+<p><a href="/">Visit All Games</a></p>
 
 </body>
 </html>`;
