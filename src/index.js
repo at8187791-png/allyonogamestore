@@ -23,10 +23,7 @@ function getCookie(request, name) {
 function toBase64Url(bytes) {
   let binary = '';
   for (const byte of bytes) binary += String.fromCharCode(byte);
-  return btoa(binary)
-    .replace(/\+/g, '-')
-    .replace(/\//g, '_')
-    .replace(/=+$/g, '');
+  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
 }
 
 async function sign(value, secret) {
@@ -86,8 +83,7 @@ async function isAuthenticated(request, env) {
       '='.repeat((4 - payload.length % 4) % 4)
     );
 
-    return JSON.parse(decoded).exp >
-      Math.floor(Date.now() / 1000);
+    return JSON.parse(decoded).exp > Math.floor(Date.now() / 1000);
   } catch {
     return false;
   }
@@ -106,8 +102,6 @@ function validWebUrl(value) {
     return false;
   }
 }
-
-// SEO FRIENDLY SLUG
 
 function makeSlug(name) {
   return String(name || '')
@@ -414,12 +408,8 @@ export default {
 
         const xml = `<?xml version="1.0" encoding="UTF-8"?>
         <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-        <url>
-          <loc>${origin}/</loc>
-        </url>
-        <url>
-          <loc>${origin}/all-yono-games.html</loc>
-        </url>
+        <url><loc>${origin}/</loc></url>
+        <url><loc>${origin}/all-yono-games.html</loc></url>
         ${gameUrls}
         </urlset>`;
 
@@ -460,16 +450,11 @@ export default {
         if (oldGamePageMatch) {
 
           game = await env.DB.prepare(
-            `SELECT id, name, family, category, version,
-            image, description, download_url,
-            sign_up_bonus, min_withdrawal
-            FROM games WHERE id = ?`
+            `SELECT id, name FROM games WHERE id = ?`
           ).bind(Number(oldGamePageMatch[1])).first();
 
           if (!game) {
-            return new Response('Game not found', {
-              status: 404
-            });
+            return new Response('Game not found', { status: 404 });
           }
 
           const newSlug = makeSlug(game.name) + '-download';
@@ -496,9 +481,7 @@ export default {
         );
 
         if (!game) {
-          return new Response('Game not found', {
-            status: 404
-          });
+          return new Response('Game not found', { status: 404 });
         }
 
         // HTML HELPERS
@@ -571,23 +554,18 @@ export default {
 <head>
 
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>${escHtml(title)}</title>
 
-<meta name="description" content="${escHtml(description)}">
-
+<meta name="description" content="${escHtml(description.slice(0, 160))}">
 <meta name="robots" content="index,follow">
 
 <link rel="canonical" href="${escHtml(canonical)}">
 
 <meta property="og:type" content="website">
-
 <meta property="og:title" content="${escHtml(title)}">
-
-<meta property="og:description" content="${escHtml(description)}">
-
+<meta property="og:description" content="${escHtml(description.slice(0, 160))}">
 <meta property="og:url" content="${escHtml(canonical)}">
 
 ${image ? `<meta property="og:image" content="${escHtml(image)}">` : ''}
@@ -604,8 +582,8 @@ body {
   margin: 25px auto;
   padding: 20px;
   line-height: 1.8;
-  color: #333333;
-  background: #ffffff;
+  color: #333;
+  background: #fff;
   font-size: 16px;
 }
 
@@ -638,50 +616,65 @@ h3 {
 }
 
 p {
-  color: #333333;
+  color: #333;
   font-size: 16px;
   line-height: 1.85;
   margin: 0 0 18px;
 }
 
 img {
-  max-width: 100%;
-  max-height: 320px;
+  width: 100%;
+  max-width: 560px;
+  max-height: 400px;
   object-fit: contain;
   display: block;
   margin: 20px auto;
   border-radius: 10px;
 }
 
+/* GAME INFORMATION */
+
+.article-info {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-left: 5px solid #16a34a;
+  padding: 18px;
+  border-radius: 10px;
+  margin: 20px 0;
+}
+
+.article-info p {
+  margin: 0 0 12px;
+  font-size: 17px;
+}
+
+.article-info p:last-child {
+  margin-bottom: 0;
+}
+
+/* DOWNLOAD BUTTON */
+
 a.button {
   display: inline-block;
   background: #15803d;
   color: white;
-  padding: 13px 24px;
+  padding: 14px 26px;
   border-radius: 8px;
   text-decoration: none;
   font-weight: bold;
-  margin: 12px 0;
+  font-size: 17px;
+  margin: 8px 0 20px;
 }
 
 a.button:hover {
   background: #14532d;
 }
 
-.article-info {
-  background: #f0fdf4;
-  border: 1px solid #bbf7d0;
-  border-left: 5px solid #16a34a;
-  padding: 15px;
-  border-radius: 8px;
-  margin: 20px 0;
-}
-
-/* NORMAL TELEGRAM BUTTON */
+/* TELEGRAM BUTTON */
 
 .telegram-section {
-  margin: 30px 0 25px;
-  padding: 20px;
+  margin: 35px 0 25px;
+  padding: 22px;
   background: #f0fdf4;
   border: 1px solid #bbf7d0;
   border-radius: 12px;
@@ -689,7 +682,7 @@ a.button:hover {
 }
 
 .telegram-section p {
-  margin-bottom: 14px;
+  margin-bottom: 15px;
   color: #14532d;
 }
 
@@ -699,7 +692,7 @@ a.button:hover {
   max-width: 400px;
   padding: 15px 20px;
   background: #168de2;
-  color: #ffffff;
+  color: #fff;
   border-radius: 30px;
   text-decoration: none;
   font-size: 17px;
@@ -707,11 +700,7 @@ a.button:hover {
   text-align: center;
 }
 
-.telegram-button:hover {
-  background: #0875c1;
-}
-
-@media (max-width: 600px) {
+@media(max-width:600px) {
 
   body {
     padding: 15px;
@@ -739,7 +728,6 @@ a.button:hover {
 }
 
 </style>
-
 </head>
 
 <body>
@@ -748,9 +736,11 @@ a.button:hover {
 
 <h1>${escHtml(game.name)} Download</h1>
 
-${image ? `<img src="${escHtml(image)}" alt="${escHtml(game.name)}">` : ''}
+<!-- GAME PHOTO -->
 
-${formatDescription(description)}
+${image ? `<img src="${escHtml(image)}" alt="${escHtml(game.name)} Game Logo">` : ''}
+
+<!-- BONUS AND GAME INFORMATION -->
 
 <h2>${escHtml(game.name)} Game Information</h2>
 
@@ -760,11 +750,13 @@ ${formatDescription(description)}
 
 <p>Version: ${escHtml(game.version)}</p>
 
-${game.sign_up_bonus ? `<p>Sign Up Bonus: ${escHtml(game.sign_up_bonus)}</p>` : ''}
+${game.sign_up_bonus ? `<p><strong>Sign Up Bonus:</strong> ${escHtml(game.sign_up_bonus)}</p>` : ''}
 
-${game.min_withdrawal ? `<p>Minimum Withdrawal: ${escHtml(game.min_withdrawal)}</p>` : ''}
+${game.min_withdrawal ? `<p><strong>Minimum Withdrawal:</strong> ${escHtml(game.min_withdrawal)}</p>` : ''}
 
 </div>
+
+<!-- DOWNLOAD BUTTON -->
 
 ${download ? `
 <p>
@@ -772,17 +764,21 @@ ${download ? `
 href="${escHtml(download)}"
 target="_blank"
 rel="nofollow noopener noreferrer">
-Download ${escHtml(game.name)}
+⬇ Download ${escHtml(game.name)}
 </a>
 </p>
 ` : ''}
 
-<!-- TELEGRAM BUTTON AT ARTICLE END -->
+<!-- SEO ARTICLE -->
+
+${formatDescription(description)}
+
+<!-- TELEGRAM AT ARTICLE END -->
 
 <div class="telegram-section">
 
 <p>
-Join our Telegram channel for gaming updates and new information.
+Join our Telegram channel for gaming updates and new game information.
 </p>
 
 <a class="telegram-button"
