@@ -122,9 +122,7 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname;
 
-    // =====================================
     // PUBLIC GAMES API
-    // =====================================
 
     if (path === '/api/games' && request.method === 'GET') {
       try {
@@ -144,9 +142,7 @@ export default {
       }
     }
 
-    // =====================================
     // ADMIN LOGIN
-    // =====================================
 
     if (path === '/api/admin/login' && request.method === 'POST') {
 
@@ -183,9 +179,7 @@ export default {
       });
     }
 
-    // =====================================
     // ADMIN ROUTES
-    // =====================================
 
     if (path.startsWith('/api/admin/')) {
 
@@ -384,9 +378,7 @@ export default {
       return json({ error: 'Not found' }, 404);
     }
 
-    // =====================================
     // SEO SITEMAP
-    // =====================================
 
     if (path === '/sitemap.xml' && request.method === 'GET') {
 
@@ -443,16 +435,12 @@ export default {
       }
     }
 
-    // =====================================
-    // GAME PAGE URL ROUTING
-    // =====================================
+    // GAME PAGE ROUTING
 
-    // OLD URL: /game/19-diwa-joy-download
     const oldGamePageMatch = path.match(
       /^\/game\/(\d+)(?:-[^/]*)?\/?$/
     );
 
-    // NEW URL: /game/diwa-joy-download
     const newGamePageMatch = path.match(
       /^\/game\/([a-z0-9-]+)\/?$/i
     );
@@ -466,9 +454,7 @@ export default {
 
         let game;
 
-        // =================================
         // OLD URL REDIRECT
-        // =================================
 
         if (oldGamePageMatch) {
 
@@ -488,17 +474,12 @@ export default {
           const newSlug = makeSlug(game.name) + '-download';
 
           return Response.redirect(
-            new URL(
-              '/game/' + newSlug,
-              url.origin
-            ).toString(),
+            new URL('/game/' + newSlug, url.origin).toString(),
             301
           );
         }
 
-        // =================================
         // NEW SLUG URL
-        // =================================
 
         const requestedSlug = newGamePageMatch[1].toLowerCase();
 
@@ -519,9 +500,7 @@ export default {
           });
         }
 
-        // =================================
-        // HTML PAGE
-        // =================================
+        // HTML HELPERS
 
         const escHtml = value =>
           String(value ?? '').replace(/[&<>"']/g, ch => ({
@@ -532,13 +511,34 @@ export default {
             "'": '&#39;'
           }[ch]));
 
-        const formatDescription = value =>
-          String(value || '')
-            .split(/\n\s*\n/)
-            .map(paragraph =>
-              `<p>${escHtml(paragraph).replace(/\n/g, '<br>')}</p>`
-            )
+        // PROFESSIONAL ARTICLE FORMATTER
+
+        const formatDescription = value => {
+
+          return String(value || '')
+            .split(/\r?\n/)
+            .map(line => {
+
+              const text = line.trim();
+
+              if (!text) return '';
+
+              // H3 HEADING
+              if (text.startsWith('### ')) {
+                return `<h3>${escHtml(text.slice(4))}</h3>`;
+              }
+
+              // H2 HEADING
+              if (text.startsWith('## ')) {
+                return `<h2>${escHtml(text.slice(3))}</h2>`;
+              }
+
+              // NORMAL PARAGRAPH
+              return `<p>${escHtml(text)}</p>`;
+
+            })
             .join('');
+        };
 
         const safeLink = value => {
           try {
@@ -560,13 +560,13 @@ export default {
 
         const slug = makeSlug(game.name);
 
-        // NEW CANONICAL URL
-
         const canonical =
           url.origin + `/game/${slug}-download`;
 
         const image = safeLink(game.image);
         const download = safeLink(game.download_url);
+
+        // HTML PAGE
 
         const html = `<!DOCTYPE html>
 <html lang="en">
@@ -596,29 +596,104 @@ ${image ? `<meta property="og:image" content="${escHtml(image)}">` : ''}
 
 <style>
 
+* {
+  box-sizing: border-box;
+}
+
 body {
   font-family: Arial, sans-serif;
   max-width: 850px;
-  margin: 30px auto;
+  margin: 25px auto;
   padding: 20px;
-  line-height: 1.7;
-  color: #222;
+  line-height: 1.8;
+  color: #333333;
+  background: #ffffff;
+  font-size: 16px;
 }
+
+/* MAIN HEADING */
+
+h1 {
+  color: #123d27;
+  font-size: 29px;
+  line-height: 1.35;
+  margin: 22px 0;
+  font-weight: 800;
+}
+
+/* H2 HEADING */
+
+h2 {
+  color: #14532d;
+  font-size: 23px;
+  line-height: 1.4;
+  font-weight: 750;
+  margin-top: 32px;
+  margin-bottom: 13px;
+  padding-left: 12px;
+  border-left: 5px solid #16a34a;
+}
+
+/* H3 HEADING */
+
+h3 {
+  color: #15803d;
+  font-size: 19px;
+  line-height: 1.5;
+  margin-top: 23px;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+/* PARAGRAPH */
+
+p {
+  color: #333333;
+  font-size: 16px;
+  line-height: 1.85;
+  margin: 0 0 18px;
+}
+
+/* GAME IMAGE */
 
 img {
   max-width: 100%;
   max-height: 320px;
   object-fit: contain;
+  display: block;
+  margin: 20px auto;
+  border-radius: 10px;
 }
+
+/* DOWNLOAD BUTTON */
 
 a.button {
   display: inline-block;
-  background: #14532d;
+  background: #15803d;
   color: white;
-  padding: 12px 22px;
-  border-radius: 7px;
+  padding: 13px 24px;
+  border-radius: 8px;
   text-decoration: none;
+  font-weight: bold;
+  margin: 12px 0;
 }
+
+a.button:hover {
+  background: #14532d;
+}
+
+/* ARTICLE HIGHLIGHT */
+
+.article-info {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-left: 5px solid #16a34a;
+  padding: 15px;
+  border-radius: 8px;
+  margin: 20px 0;
+}
+
+/* STICKY BAR */
 
 .sticky-bar {
   position: fixed;
@@ -658,7 +733,37 @@ a.button {
 }
 
 body {
-  padding-bottom: 115px;
+  padding-bottom: 125px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+  body {
+    padding: 15px;
+    padding-bottom: 125px;
+    margin: 10px auto;
+  }
+
+  h1 {
+    font-size: 25px;
+  }
+
+  h2 {
+    font-size: 21px;
+    margin-top: 27px;
+  }
+
+  h3 {
+    font-size: 18px;
+  }
+
+  p {
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
 }
 
 </style>
@@ -677,6 +782,8 @@ ${formatDescription(description)}
 
 <h2>${escHtml(game.name)} Game Information</h2>
 
+<div class="article-info">
+
 <p>Category: ${escHtml(game.category)}</p>
 
 <p>Version: ${escHtml(game.version)}</p>
@@ -684,6 +791,8 @@ ${formatDescription(description)}
 ${game.sign_up_bonus ? `<p>Sign Up Bonus: ${escHtml(game.sign_up_bonus)}</p>` : ''}
 
 ${game.min_withdrawal ? `<p>Minimum Withdrawal: ${escHtml(game.min_withdrawal)}</p>` : ''}
+
+</div>
 
 ${download ? `
 <p>
@@ -734,10 +843,6 @@ rel="nofollow noopener noreferrer">
         });
       }
     }
-
-    // =====================================
-    // OTHER ASSETS
-    // =====================================
 
     return env.ASSETS.fetch(request);
   }
