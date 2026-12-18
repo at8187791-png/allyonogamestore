@@ -856,12 +856,16 @@ export default {
         let game;
 
         if (idMatch) {
-          game = await env.DB.prepare(
-            `SELECT id, name, family, category, version,
-            image, description, download_url,
-            sign_up_bonus, min_withdrawal
-            FROM games WHERE id = ?`
-          ).bind(Number(idMatch[1])).first();
+  const { results = [] } = await env.DB.prepare(
+    `SELECT id, name, family, category, version,
+     image, description, download_url,
+     sign_up_bonus, min_withdrawal
+     FROM games`
+  ).all();
+
+  game = results.find(
+    item => Number(item.id) === Number(idMatch[1])
+  );
 
           if (!game) {
             return new Response('Game not found', { status: 404 });
