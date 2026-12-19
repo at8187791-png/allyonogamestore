@@ -144,7 +144,7 @@ function safeLink(value) {
 }
 
 function gamePath(game) {
-  return `/game/${Number(game.id)}-${makeSlug(game.name)}-download`;
+  return `/game/${Number(game.id)}-${makeSlug(game.name)}`;
 }
 
 function formatDescription(value) {
@@ -826,22 +826,17 @@ export default {
         ${gameUrls}
         </urlset>`;
 
-              return new Response(xml, {
-          headers: {
-            'Content-Type': 'application/xml; charset=utf-8',
-            'Cache-Control': 'public, max-age=300'
-          }
-        });
+            // GAME PAGE ROUTING
 
-      } catch {
-        return new Response('Sitemap error', { status: 500 });
-      }
-    }
+    // Accept both the new clean URL and the previous -download URL.
+    // Previous URLs are permanently redirected to the clean canonical URL.
 
-    // GAME PAGE ROUTING
-
-    const idMatch = path.match(
+    const oldIdMatch = path.match(
       /^\/game\/(\d+)-([a-z0-9-]+)-download\/?$/i
+    );
+
+    const idMatch = oldIdMatch || path.match(
+      /^\/game\/(\d+)-([a-z0-9-]+)\/?$/i
     );
 
     const oldSlugMatch = path.match(
@@ -856,16 +851,16 @@ export default {
         let game;
 
         if (idMatch) {
-  const { results = [] } = await env.DB.prepare(
-    `SELECT id, name, family, category, version,
-     image, description, download_url,
-     sign_up_bonus, min_withdrawal
-     FROM games`
-  ).all();
+          const { results = [] } = await env.DB.prepare(
+            `SELECT id, name, family, category, version,
+             image, description, download_url,
+             sign_up_bonus, min_withdrawal
+             FROM games`
+          ).all();
 
-  game = results.find(
-    item => Number(item.id) === Number(idMatch[1])
-  );
+          game = results.find(
+            item => Number(item.id) === Number(idMatch[1])
+          );
 
           if (!game) {
             return new Response('Game not found', { status: 404 });
@@ -882,11 +877,6 @@ export default {
 
         } else {
           const requestedSlug = oldSlugMatch[1].toLowerCase();
-
-          if (!requestedSlug.endsWith('-download')) {
-            return new Response('Game not found', { status: 404 });
-          }
-
           const nameSlug = requestedSlug.replace(/-download$/, '');
 
           const { results } = await env.DB.prepare(
