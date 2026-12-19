@@ -826,7 +826,19 @@ export default {
         ${gameUrls}
         </urlset>`;
 
-            // GAME PAGE ROUTING
+        return new Response(xml, {
+          headers: {
+            'Content-Type': 'application/xml; charset=utf-8',
+            'Cache-Control': 'public, max-age=300'
+          }
+        });
+
+      } catch {
+        return new Response('Sitemap error', { status: 500 });
+      }
+    }
+
+    // GAME PAGE ROUTING
 
     // Accept both the new clean URL and the previous -download URL.
     // Previous URLs are permanently redirected to the clean canonical URL.
