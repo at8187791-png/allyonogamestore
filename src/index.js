@@ -143,29 +143,9 @@ function safeLink(value) {
   }
 }
 
+// NEW URL: /game/game-name
 function gamePath(game) {
-  return `/game/${Number(game.id)}-${makeSlug(game.name)}`;
-}
-
-function formatDescription(value) {
-  return String(value || '')
-    .split(/\r?\n/)
-    .map(line => {
-      const text = line.trim();
-
-      if (!text) return '';
-
-      if (text.startsWith('### ')) {
-        return `<h3>${esc(text.slice(4))}</h3>`;
-      }
-
-      if (text.startsWith('## ')) {
-        return `<h2>${esc(text.slice(3))}</h2>`;
-      }
-
-      return `<p>${esc(text)}</p>`;
-    })
-    .join('');
+  return `/game/${makeSlug(game.name)}`;
 }
 
 function footer(origin) {
@@ -275,7 +255,10 @@ function pageStyle() {
       box-shadow: 0 5px 18px rgba(0,0,0,.04);
     }
 
-    h1 { color: #14532d; line-height: 1.35; }
+    h1 {
+      color: #14532d;
+      line-height: 1.35;
+    }
 
     h2 {
       color: #166534;
@@ -394,7 +377,11 @@ function pageStyle() {
     }
 
     @media(max-width:650px) {
-      .header-inner { align-items: flex-start; flex-direction: column; }
+      .header-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
       .nav a { margin: 0 12px 0 0; }
       .container { padding: 13px; }
       .info-grid { grid-template-columns: 1fr 1fr; }
@@ -402,24 +389,72 @@ function pageStyle() {
     }
 
     @media(max-width:380px) {
-      .info-grid, .footer-grid { grid-template-columns: 1fr; }
+      .info-grid, .footer-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>`;
 }
 
-function gameHtml(game, url) {
+function shortText(value, max = 260) {
+  const clean = String(value || '').replace(/\s+/g, ' ').trim();
+
+  if (!clean) return '';
+
+  if (clean.length <= max) return clean;
+
+  const cut = clean.slice(0, max);
+  const lastSpace = cut.lastIndexOf(' ');
+
+  return (lastSpace > 150 ? cut.slice(0, lastSpace) : cut)
+    .replace(/[.,;:!?-]+$/, '') + '...';
+}
+
+function gameHtml(game, url, allGames = []) {
   const name = esc(game.name);
+  const family = String(game.family || 'Game').trim();
+  const category = String(game.category || 'Online Game').trim();
   const image = safeLink(game.image);
   const download = safeLink(game.download_url);
   const canonical = url.origin + gamePath(game);
 
-  const description = String(game.description || '').trim() ||
-    `Explore ${game.name}, its category, version and available game information on ${SITE_NAME}.`;
+  const savedDescription = shortText(game.description, 260);
 
-  const title = `${game.name} Download – Game Information | ${SITE_NAME}`;
+  const englishDescription = savedDescription ||
+    `${game.name} is listed in the ${family} games collection on ${SITE_NAME}. Find ${game.name} game information, category details and the available download link on this page.`;
+
+  const title = `${game.name} Download | ${family} Game | ${SITE_NAME}`;
+
   const metaDescription =
-    `${game.name} game information, category, version and download details. Explore ${game.name} on ${SITE_NAME}.`
-      .slice(0, 160);
+    `Explore ${game.name} ${family} game download, ${category} details, game information and available download link at ${SITE_NAME}.`
+      .slice(0, 158);
+
+  const relatedGames = allGames
+    .filter(item => Number(item.id) !== Number(game.id))
+    .slice(0, 10);
+
+  const relatedHtml = relatedGames.length ? `
+    <section class="related-section" aria-labelledby="related-title">
+      <h2 id="related-title">More ${esc(family)} Games</h2>
+
+      <p class="related-intro">
+        Explore more game downloads and information from our
+        ${esc(family)} and Diwa games collection.
+      </p>
+
+      <div class="related-grid">
+        ${relatedGames.map(item => {
+          const itemImage = safeLink(item.image);
+
+          return `<a class="related-item" href="${esc(gamePath(item))}">
+            ${itemImage
+              ? `<img src="${esc(itemImage)}" alt="${esc(item.name)} game logo" loading="lazy">`
+              : '<span class="related-placeholder">🎮</span>'}
+            <span>${esc(item.name)}</span>
+          </a>`;
+        }).join('')}
+      </div>
+    </section>` : '';
 
   const schema = {
     '@context': 'https://schema.org',
@@ -431,6 +466,10 @@ function gameHtml(game, url) {
       '@type': 'WebSite',
       name: SITE_NAME,
       url: url.origin
+    },
+    about: {
+      '@type': 'Thing',
+      name: `${game.name} ${family} Game`
     }
   };
 
@@ -439,17 +478,135 @@ function gameHtml(game, url) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>${esc(title)}</title>
+
 <meta name="description" content="${esc(metaDescription)}">
-<meta name="robots" content="index,follow">
+<meta name="robots" content="index,follow,max-image-preview:large">
+
 <link rel="canonical" href="${esc(canonical)}">
+
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(metaDescription)}">
 <meta property="og:url" content="${esc(canonical)}">
+
 ${image ? `<meta property="og:image" content="${esc(image)}">` : ''}
+
 <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>
+
 ${pageStyle()}
+
+<style>
+.article-copy {
+  font-size: 15px;
+  color: #405348;
+}
+
+.article-copy p { margin: 10px 0; }
+
+.hindi-info {
+  background: #f1faf3;
+  border: 1px solid #d5ecd9;
+  border-radius: 10px;
+  padding: 13px 15px;
+  margin: 18px 0;
+}
+
+.hindi-info h2 {
+  margin: 0 0 8px;
+  font-size: 19px;
+}
+
+.hindi-info p {
+  margin: 0;
+  font-size: 15px;
+}
+
+.related-section { margin-top: 28px; }
+
+.related-intro {
+  font-size: 14px;
+  color: #607267;
+}
+
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.related-item {
+  min-width: 0;
+  background: #f5fbf6;
+  border: 1px solid #dceee1;
+  border-radius: 10px;
+  padding: 9px 5px;
+  text-align: center;
+  text-decoration: none;
+  color: #245337;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.related-item img {
+  display: block;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  margin: 0 auto 6px;
+  border-radius: 8px;
+}
+
+.related-placeholder {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 6px;
+  font-size: 25px;
+}
+
+.breadcrumb {
+  font-size: 13px;
+  color: #68796e;
+  margin: 0 0 12px;
+}
+
+.breadcrumb a { text-decoration: none; }
+
+.article-keywords {
+  font-size: 12px;
+  color: #718078;
+  margin-top: 12px;
+}
+
+@media(max-width:650px) {
+  .related-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .related-item {
+    font-size: 11px;
+    padding: 8px 4px;
+  }
+
+  .related-item img,
+  .related-placeholder {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media(max-width:360px) {
+  .related-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+</style>
 </head>
 <body>
 
@@ -459,6 +616,7 @@ ${pageStyle()}
       <img src="/allyono-logo.svg" alt="${SITE_NAME}">
       <span>${SITE_NAME}</span>
     </a>
+
     <nav class="nav">
       <a href="/">Home</a>
       <a href="/all-yono-games.html">All Games</a>
@@ -470,16 +628,33 @@ ${pageStyle()}
 <main class="container">
   <article class="game-card">
 
+    <p class="breadcrumb">
+      <a href="/">Home</a> ›
+      <a href="/all-yono-games.html">All Games</a> › ${name}
+    </p>
+
     <h1>${name} Download</h1>
 
-    ${image ? `<img class="game-image" src="${esc(image)}" alt="${name} game logo" loading="eager">` : ''}
+    ${image
+      ? `<img class="game-image" src="${esc(image)}" alt="${name} ${esc(family)} game logo" loading="eager">`
+      : ''}
 
-    <h2>${name} Game Information</h2>
+    <div class="article-copy">
+      <p>
+        ${esc(englishDescription)}
+        Find ${name} ${esc(family)} game download information,
+        ${esc(category)} details and related Yono and Diwa games
+        on ${SITE_NAME}.
+      </p>
+    </div>
+
+    <h2>${name} Game Details</h2>
 
     <div class="info-grid">
+
       <div class="info-box">
-        <strong>Category</strong>
-        ${esc(game.family)} – ${esc(game.category)}
+        <strong>Game Type</strong>
+        ${esc(family)} – ${esc(category)}
       </div>
 
       <div class="info-box">
@@ -498,18 +673,23 @@ ${pageStyle()}
         <strong>Minimum Withdrawal</strong>
         ${esc(game.min_withdrawal)}
       </div>` : ''}
+
     </div>
 
-    ${download ? `
-      <a class="download" href="${esc(download)}"
-         target="_blank"
-         rel="nofollow noopener noreferrer">
-        ⬇ Download ${name}
-      </a>` : ''}
+    ${download
+      ? `<a class="download" href="${esc(download)}" target="_blank" rel="nofollow noopener noreferrer">⬇ Download ${name}</a>`
+      : '<p>Download link is currently not available.</p>'}
 
-    <h2>About ${name}</h2>
+    <section class="hindi-info">
+      <h2>${name} के बारे में जानकारी</h2>
+      <p>
+        ${name} ${esc(family)} गेम की जानकारी, कैटेगरी और
+        डाउनलोड लिंक इस पेज पर दिए गए हैं। डाउनलोड करने से
+        पहले गेम की शर्तें और नियम जरूर पढ़ें।
+      </p>
+    </section>
 
-    ${formatDescription(description)}
+    ${relatedHtml}
 
     <div class="telegram">
       <p>Join our Telegram channel for game information and updates.</p>
@@ -519,6 +699,11 @@ ${pageStyle()}
     </div>
 
     <p><a href="/">← Explore All Games</a></p>
+
+    <p class="article-keywords">
+      ${esc(game.name)} download · ${esc(family)} games ·
+      ${esc(category)} · Yono games · Diwa games
+    </p>
 
   </article>
 </main>
@@ -538,7 +723,6 @@ function xmlEscape(value) {
     "'": '&apos;'
   }[ch]));
 }
-
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -771,7 +955,12 @@ export default {
 
     if (path === '/robots.txt' && request.method === 'GET') {
       return new Response(
-        `User-agent: *\nAllow: /\nDisallow: /admin.html\nDisallow: /api/\nSitemap: ${url.origin}/sitemap.xml\n`,
+        `User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /api/
+Sitemap: ${url.origin}/sitemap.xml
+`,
         {
           headers: {
             'Content-Type': 'text/plain; charset=utf-8'
@@ -838,80 +1027,74 @@ export default {
       }
     }
 
-    // GAME PAGE ROUTING
+    // NEW GAME URL SYSTEM
+    // New canonical format: /game/game-name
+    // Old ID-based URLs redirect to the new URL.
 
-    // Accept both the new clean URL and the previous -download URL.
-    // Previous URLs are permanently redirected to the clean canonical URL.
+    const gameRouteMatch = path.match(/^\/game\/([a-z0-9-]+)\/?$/i);
 
-    const oldIdMatch = path.match(
-      /^\/game\/(\d+)-([a-z0-9-]+)-download\/?$/i
-    );
-
-    const idMatch = oldIdMatch || path.match(
-      /^\/game\/(\d+)-([a-z0-9-]+)\/?$/i
-    );
-
-    const oldSlugMatch = path.match(
-      /^\/game\/([a-z0-9-]+)\/?$/i
-    );
-
-    if (
-      (idMatch || oldSlugMatch) &&
-      request.method === 'GET'
-    ) {
+    if (gameRouteMatch && request.method === 'GET') {
       try {
-        let game;
+        const { results = [] } = await env.DB.prepare(
+          `SELECT id, name, family, category, version,
+           image, description, download_url,
+           sign_up_bonus, min_withdrawal, created_at, updated_at
+           FROM games ORDER BY id DESC`
+        ).all();
 
-        if (idMatch) {
-          const { results = [] } = await env.DB.prepare(
-            `SELECT id, name, family, category, version,
-             image, description, download_url,
-             sign_up_bonus, min_withdrawal
-             FROM games`
-          ).all();
+        const requestedPart = gameRouteMatch[1].toLowerCase();
 
+        // OLD URL: /game/24-jeet-spin
+        // OLD URL: /game/24-jeet-spin-download
+        const legacyIdMatch = requestedPart.match(
+          /^(\d+)-(.+?)(?:-download)?$/i
+        );
+
+        let game = null;
+
+        if (legacyIdMatch) {
           game = results.find(
-            item => Number(item.id) === Number(idMatch[1])
+            item => Number(item.id) === Number(legacyIdMatch[1])
           );
 
-          if (!game) {
-            return new Response('Game not found', { status: 404 });
-          }
-
-          const correctPath = gamePath(game);
-
-          if (path !== correctPath) {
+          if (game) {
             return Response.redirect(
-              new URL(correctPath, url.origin).toString(),
+              new URL(gamePath(game), url.origin).toString(),
               301
             );
           }
+        }
 
-        } else {
-          const requestedSlug = oldSlugMatch[1].toLowerCase();
-          const nameSlug = requestedSlug.replace(/-download$/, '');
+        // OLD NAME-ONLY URL SUPPORT
+        // Example: /game/jeet-spin-download
 
-          const { results } = await env.DB.prepare(
-            `SELECT id, name FROM games`
-          ).all();
+        const cleanRequestedSlug = requestedPart.replace(/-download$/, '');
 
-          const matches = results.filter(item =>
-            makeSlug(item.name) === nameSlug
+        const matches = results.filter(
+          item => makeSlug(item.name) === cleanRequestedSlug
+        );
+
+        if (matches.length !== 1) {
+          return new Response(
+            matches.length > 1
+              ? 'Duplicate game slug. Please rename one game in Admin Panel.'
+              : 'Game not found',
+            { status: 404 }
           );
+        }
 
-          if (matches.length !== 1) {
-            return new Response('Game not found', { status: 404 });
-          }
+        game = matches[0];
 
-          game = matches[0];
+        const canonicalPath = gamePath(game);
 
+        if (path !== canonicalPath) {
           return Response.redirect(
-            new URL(gamePath(game), url.origin).toString(),
+            new URL(canonicalPath, url.origin).toString(),
             301
           );
         }
 
-        const html = gameHtml(game, url);
+        const html = gameHtml(game, url, results);
 
         return new Response(html, {
           headers: {
