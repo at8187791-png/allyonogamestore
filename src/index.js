@@ -264,6 +264,7 @@ function shortText(value, max = 260) {
 }
 
 function gameHtml(game, url, allGames = []) {
+function gameHtml(game, url, allGames = []) {
   const name = esc(game.name);
   const family = esc(game.family || 'Game');
   const category = esc(game.category || 'Online Game');
@@ -272,11 +273,12 @@ function gameHtml(game, url, allGames = []) {
   const canonical = url.origin + gamePath(game);
 
   const description = String(game.description || '').trim() ||
-    `${game.name} is listed in the ${game.family || 'Game'} games collection on ${SITE_NAME}. Find game information, category details and the available download link on this page.`;
+    `${game.name} is listed in the ${game.family || 'Game'} games collection on ${SITE_NAME}. Explore game information and download details.`;
 
   const title = `${game.name} Download | ${game.family || 'Game'} Game | ${SITE_NAME}`;
+
   const metaDescription =
-    `Explore ${game.name} ${game.family || 'Game'} game download, ${game.category || 'Online Game'} details and game information at ${SITE_NAME}.`
+    `Explore ${game.name} ${game.family || 'Game'} download, ${game.category || 'Online Game'} details at ${SITE_NAME}.`
       .slice(0, 158);
 
   const relatedGames = allGames
@@ -298,15 +300,136 @@ function gameHtml(game, url, allGames = []) {
       </div>
     </section>
   ` : '';
-        <div class="telegram">
-        <h3>Join Our Telegram Channel</h3>
-        <p>Get game information and updates.</p>
-        <a href="${TELEGRAM_URL}" target="_blank" rel="noopener noreferrer">Join Telegram</a>
-      </div>
-    </article>
-  </main>
 
-  ${footer(url.origin)}
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: title,
+    description: metaDescription,
+    url: canonical
+  };
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(metaDescription)}">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="${esc(canonical)}">
+
+  <script type="application/ld+json">
+    ${JSON.stringify(schema)}
+  </script>
+
+  ${pageStyle()}
+</head>
+
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <a href="/" class="brand">🎮 ${SITE_NAME}</a>
+
+    <nav class="nav">
+      <a href="/">Home</a>
+      <a href="/all-yono-games.html">All Games</a>
+      <a href="${TELEGRAM_URL}" target="_blank" rel="noopener noreferrer">Telegram</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <article class="game-card">
+
+    <div class="app-header">
+      ${image
+        ? `<img class="app-logo" src="${esc(image)}" alt="${name} game logo">`
+        : `<div class="app-logo">🎮</div>`}
+
+      <div class="app-title">
+        <h1>${name}</h1>
+        <p class="app-category">${family} Games · ${category}</p>
+        <span class="app-badge">Game Details</span>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+
+      <div class="stat">
+        <strong>${esc(game.version || 'Not provided')}</strong>
+        <span>Version</span>
+      </div>
+
+      <div class="stat">
+        <strong>${category}</strong>
+        <span>Category</span>
+      </div>
+
+      ${game.sign_up_bonus ? `
+        <div class="stat bonus">
+          <strong>${esc(game.sign_up_bonus)}</strong>
+          <span>Signup Bonus</span>
+        </div>
+      ` : ''}
+
+      ${game.min_withdrawal ? `
+        <div class="stat withdrawal">
+          <strong>${esc(game.min_withdrawal)}</strong>
+          <span>Minimum Withdrawal</span>
+        </div>
+      ` : ''}
+
+    </div>
+
+    ${download ? `
+      <a class="download"
+         href="${esc(download)}"
+         target="_blank"
+         rel="nofollow noopener noreferrer">
+        ⬇ Download ${name}
+      </a>
+      <p class="download-note">Check the app details before downloading.</p>
+    ` : `
+      <div class="notice">Download link is currently not available.</div>
+    `}
+
+    <section class="section">
+      <h2>About This Game</h2>
+      <p class="description">${esc(description)}</p>
+    </section>
+
+    <section class="section">
+      <h2>Game Information</h2>
+      <p class="description">
+        Game Name: ${name}<br>
+        Game Type: ${family}<br>
+        Category: ${category}<br>
+        Version: ${esc(game.version || 'Not provided')}
+      </p>
+    </section>
+
+    <div class="notice">
+      डाउनलोड करने से पहले गेम के नियम और शर्तें जरूर पढ़ें।
+      पैसे लगाने से पहले जोखिम समझें।
+    </div>
+
+    ${relatedHtml}
+
+    <div class="telegram">
+      <h3>Join Our Telegram Channel</h3>
+      <p>Get game information and updates.</p>
+      <a href="${TELEGRAM_URL}"
+         target="_blank"
+         rel="noopener noreferrer">Join Telegram</a>
+    </div>
+
+  </article>
+</main>
+
+${footer(url.origin)}
+
 </body>
 </html>`;
 }
