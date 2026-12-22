@@ -282,9 +282,10 @@ function gameHtml(game, url, allGames = []) {
 
   const title = `${game.name} Download | ${game.family || 'Game'} Game | ${SITE_NAME}`;
 
-  const metaDescription =
-    `Explore ${game.name} ${game.family || 'Game'} download, ${game.category || 'Online Game'} details at ${SITE_NAME}.`
-      .slice(0, 158);
+  const metaDescription = shortText(
+  description.replace(/#{1,6}\s*/g, '').replace(/\s+/g, ' ').trim(),
+  155
+);
 
   const relatedGames = allGames
     .filter(item => Number(item.id) !== Number(game.id))
