@@ -324,6 +324,20 @@ function gameHtml(game, url, allGames = []) {
   <meta name="description" content="${esc(metaDescription)}">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="${esc(canonical)}">
+  <meta property="og:type" content="website">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(metaDescription)}">
+<meta property="og:url" content="${esc(canonical)}">
+
+${image ? `
+<meta property="og:image" content="${esc(image)}">
+<meta property="og:image:alt" content="${name} Game Logo">
+` : ''}
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(metaDescription)}">
+${image ? `<meta name="twitter:image" content="${esc(image)}">` : ''}
 
   <script type="application/ld+json">
     ${JSON.stringify(schema)}
