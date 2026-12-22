@@ -114,17 +114,12 @@ Image URLs must be publicly accessible http/https links.
 </div>
 
 <div class="field">
-
 <label for="family">Game Family *</label>
-
 <select id="family" required>
-
 <option value="">Select Family</option>
 <option value="Yono">Yono</option>
 <option value="Diwa">Diwa</option>
-
 </select>
-
 </div>
 
 <div class="field">
@@ -140,6 +135,16 @@ Image URLs must be publicly accessible http/https links.
 <div class="field">
 <label for="image">Image URL</label>
 <input id="image" type="url" placeholder="https://...">
+</div>
+
+<div class="field">
+<label for="screenshot1">Screenshot 1 URL</label>
+<input id="screenshot1" type="url" placeholder="https://...">
+</div>
+
+<div class="field">
+<label for="screenshot2">Screenshot 2 URL</label>
+<input id="screenshot2" type="url" placeholder="https://...">
 </div>
 
 <div class="field">
@@ -233,7 +238,6 @@ Cancel edit
 <a href="/">Back to website</a>
 
 </footer>
-
 <script>
 
 const $ = id => document.getElementById(id);
@@ -382,6 +386,10 @@ version:$('version').value,
 
 image:$('image').value,
 
+screenshot1:$('screenshot1').value,
+
+screenshot2:$('screenshot2').value,
+
 sign_up_bonus:$('bonus').value,
 
 min_withdrawal:$('withdrawal').value,
@@ -505,6 +513,10 @@ $('category').value=g.category;
 $('version').value=g.version||'';
 
 $('image').value=g.image||'';
+
+$('screenshot1').value=g.screenshot1||'';
+
+$('screenshot2').value=g.screenshot2||'';
 
 $('bonus').value=g.sign_up_bonus||'';
 
