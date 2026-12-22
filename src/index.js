@@ -217,6 +217,8 @@ function pageStyle() {
     .download-note { text-align:center; color:#7a867d; font-size:12px; margin:0 0 8px; }
     .section { margin-top:27px; }
     .section h2 { color:#166534; font-size:20px; border-left:4px solid #22a34a; padding-left:12px; margin:0 0 12px; }
+    .screenshots-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .screenshots-grid img { display:block; width:100%; max-height:520px; object-fit:contain; border:1px solid #e5eee7; border-radius:12px; background:#f8faf8; }
     .description { color:#526057; font-size:15px; line-height:1.8; white-space:pre-line; overflow-wrap:anywhere; }
     .notice { background:#fff9e9; border:1px solid #f1e4bd; border-radius:12px; padding:13px; margin-top:22px; color:#68572e; font-size:13px; }
     .related-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
@@ -249,6 +251,7 @@ function pageStyle() {
     }
   </style>`;
 }
+
 function shortText(value, max = 260) {
   const clean = String(value || '').replace(/\s+/g, ' ').trim();
 
@@ -269,6 +272,9 @@ function gameHtml(game, url, allGames = []) {
   const category = esc(game.category || 'Online Game');
   const image = safeLink(game.image);
   const download = safeLink(game.download_url);
+  const screenshots = [game.screenshot1, game.screenshot2]
+    .map(safeLink)
+    .filter(Boolean);
   const canonical = url.origin + gamePath(game);
 
   const description = String(game.description || '').trim() ||
@@ -399,6 +405,17 @@ function gameHtml(game, url, allGames = []) {
       <p class="description">${esc(description)}</p>
     </section>
 
+    ${screenshots.length ? `
+      <section class="section">
+        <h2>Game Screenshots</h2>
+        <div class="screenshots-grid">
+          ${screenshots.map((src, index) => `
+            <img src="${esc(src)}" alt="${name} screenshot ${index + 1}" loading="lazy">
+          `).join('')}
+        </div>
+      </section>
+    ` : ''}
+
     <section class="section">
       <h2>Game Information</h2>
       <p class="description">
@@ -432,6 +449,7 @@ ${footer(url.origin)}
 </body>
 </html>`;
 }
+
 function xmlEscape(value) {
   return String(value ?? '').replace(/[&<>"']/g, ch => ({
     '&': '&amp;',
@@ -451,7 +469,7 @@ export default {
       try {
         const { results } = await env.DB.prepare(
           `SELECT id, name, family, category, version,
-          image, description, download_url,
+          image, screenshot1, screenshot2, description, download_url,
           sign_up_bonus, min_withdrawal, created_at
           FROM games ORDER BY id DESC`
         ).all();
@@ -546,7 +564,9 @@ export default {
 
         if (
           !validWebUrl(game.download_url) ||
-          (game.image && !validWebUrl(game.image))
+          (game.image && !validWebUrl(game.image)) ||
+          (game.screenshot1 && !validWebUrl(game.screenshot1)) ||
+          (game.screenshot2 && !validWebUrl(game.screenshot2))
         ) {
           return json({
             error: 'Image and download links must be valid http or https URLs.'
@@ -558,16 +578,18 @@ export default {
 
           const result = await env.DB.prepare(
             `INSERT INTO games
-            (name, family, category, version, image,
+            (name, family, category, version, image, screenshot1, screenshot2,
             description, download_url, sign_up_bonus,
             min_withdrawal, created_at, updated_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
           ).bind(
             game.name.trim(),
             game.family.trim(),
             game.category.trim(),
             (game.version || '').trim(),
             (game.image || '').trim(),
+            (game.screenshot1 || '').trim(),
+            (game.screenshot2 || '').trim(),
             game.description.trim(),
             game.download_url.trim(),
             (game.sign_up_bonus || '').trim(),
@@ -615,7 +637,9 @@ export default {
 
         if (
           !validWebUrl(game.download_url) ||
-          (game.image && !validWebUrl(game.image))
+          (game.image && !validWebUrl(game.image)) ||
+          (game.screenshot1 && !validWebUrl(game.screenshot1)) ||
+          (game.screenshot2 && !validWebUrl(game.screenshot2))
         ) {
           return json({
             error: 'Image and download links must be valid http or https URLs.'
@@ -626,7 +650,7 @@ export default {
           await env.DB.prepare(
             `UPDATE games SET
             name=?, family=?, category=?, version=?,
-            image=?, description=?, download_url=?,
+            image=?, screenshot1=?, screenshot2=?, description=?, download_url=?,
             sign_up_bonus=?, min_withdrawal=?, updated_at=?
             WHERE id=?`
           ).bind(
@@ -635,6 +659,8 @@ export default {
             game.category.trim(),
             (game.version || '').trim(),
             (game.image || '').trim(),
+            (game.screenshot1 || '').trim(),
+            (game.screenshot2 || '').trim(),
             game.description.trim(),
             game.download_url.trim(),
             (game.sign_up_bonus || '').trim(),
@@ -746,7 +772,7 @@ Sitemap: ${url.origin}/sitemap.xml
       try {
         const { results = [] } = await env.DB.prepare(
           `SELECT id, name, family, category, version,
-          image, description, download_url,
+          image, screenshot1, screenshot2, description, download_url,
           sign_up_bonus, min_withdrawal, created_at, updated_at
           FROM games ORDER BY id DESC`
         ).all();
@@ -817,4 +843,3 @@ Sitemap: ${url.origin}/sitemap.xml
     return env.ASSETS.fetch(request);
   }
 };
-  
