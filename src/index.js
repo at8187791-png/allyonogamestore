@@ -143,7 +143,6 @@ function safeLink(value) {
   }
 }
 
-// NEW URL: /game/game-name
 function gamePath(game) {
   return `/game/${makeSlug(game.name)}`;
 }
@@ -278,8 +277,7 @@ function pageStyle() {
       margin: 20px auto;
       border-radius: 12px;
     }
-
-    .info-grid {
+        .info-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
@@ -320,7 +318,9 @@ function pageStyle() {
       margin: 22px 0;
     }
 
-    .download:hover { background: #11632e; }
+    .download:hover {
+      background: #11632e;
+    }
 
     .telegram {
       text-align: center;
@@ -356,9 +356,13 @@ function pageStyle() {
       gap: 25px;
     }
 
-    .footer h3 { color: #fff; }
+    .footer h3 {
+      color: #fff;
+    }
 
-    .footer p { color: #d9e9de; }
+    .footer p {
+      color: #d9e9de;
+    }
 
     .footer a {
       display: block;
@@ -382,14 +386,26 @@ function pageStyle() {
         flex-direction: column;
       }
 
-      .nav a { margin: 0 12px 0 0; }
-      .container { padding: 13px; }
-      .info-grid { grid-template-columns: 1fr 1fr; }
-      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .nav a {
+        margin: 0 12px 0 0;
+      }
+
+      .container {
+        padding: 13px;
+      }
+
+      .info-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
     }
 
     @media(max-width:380px) {
-      .info-grid, .footer-grid {
+      .info-grid,
+      .footer-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -432,29 +448,24 @@ function gameHtml(game, url, allGames = []) {
   const relatedGames = allGames
     .filter(item => Number(item.id) !== Number(game.id))
     .slice(0, 10);
-
-  const relatedHtml = relatedGames.length ? `
-    <section class="related-section" aria-labelledby="related-title">
-      <h2 id="related-title">More ${esc(family)} Games</h2>
-
-      <p class="related-intro">
-        Explore more game downloads and information from our
-        ${esc(family)} and Diwa games collection.
-      </p>
-
-      <div class="related-grid">
-        ${relatedGames.map(item => {
-          const itemImage = safeLink(item.image);
-
-          return `<a class="related-item" href="${esc(gamePath(item))}">
-            ${itemImage
-              ? `<img src="${esc(itemImage)}" alt="${esc(item.name)} game logo" loading="lazy">`
-              : '<span class="related-placeholder">🎮</span>'}
-            <span>${esc(item.name)}</span>
-          </a>`;
-        }).join('')}
+    const relatedHtml = relatedGames.length ? `
+    <section class="related">
+      <h2>More ${esc(family)} Games</h2>
+      <div class="info-grid">
+        ${relatedGames.map(item => `
+          <a href="${gamePath(item)}" class="info-box">
+            ${safeLink(item.image)
+              ? `<img src="${safeLink(item.image)}"
+                   alt="${esc(item.name)}"
+                   width="60" height="60"
+                   style="object-fit:contain">`
+              : '🎮'}
+            <strong>${esc(item.name)}</strong>
+          </a>
+        `).join('')}
       </div>
-    </section>` : '';
+    </section>
+  ` : '';
 
   const schema = {
     '@context': 'https://schema.org',
@@ -466,161 +477,35 @@ function gameHtml(game, url, allGames = []) {
       '@type': 'WebSite',
       name: SITE_NAME,
       url: url.origin
-    },
-    about: {
-      '@type': 'Thing',
-      name: `${game.name} ${family} Game`
     }
   };
 
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>${esc(title)}</title>
-
-<meta name="description" content="${esc(metaDescription)}">
-<meta name="robots" content="index,follow,max-image-preview:large">
-
-<link rel="canonical" href="${esc(canonical)}">
-
-<meta property="og:type" content="website">
-<meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(metaDescription)}">
-<meta property="og:url" content="${esc(canonical)}">
-
-${image ? `<meta property="og:image" content="${esc(image)}">` : ''}
-
-<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>
-
-${pageStyle()}
-
-<style>
-.article-copy {
-  font-size: 15px;
-  color: #405348;
-}
-
-.article-copy p { margin: 10px 0; }
-
-.hindi-info {
-  background: #f1faf3;
-  border: 1px solid #d5ecd9;
-  border-radius: 10px;
-  padding: 13px 15px;
-  margin: 18px 0;
-}
-
-.hindi-info h2 {
-  margin: 0 0 8px;
-  font-size: 19px;
-}
-
-.hindi-info p {
-  margin: 0;
-  font-size: 15px;
-}
-
-.related-section { margin-top: 28px; }
-
-.related-intro {
-  font-size: 14px;
-  color: #607267;
-}
-
-.related-grid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.related-item {
-  min-width: 0;
-  background: #f5fbf6;
-  border: 1px solid #dceee1;
-  border-radius: 10px;
-  padding: 9px 5px;
-  text-align: center;
-  text-decoration: none;
-  color: #245337;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1.35;
-  overflow-wrap: anywhere;
-}
-
-.related-item img {
-  display: block;
-  width: 48px;
-  height: 48px;
-  object-fit: contain;
-  margin: 0 auto 6px;
-  border-radius: 8px;
-}
-
-.related-placeholder {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  margin: 0 auto 6px;
-  font-size: 25px;
-}
-
-.breadcrumb {
-  font-size: 13px;
-  color: #68796e;
-  margin: 0 0 12px;
-}
-
-.breadcrumb a { text-decoration: none; }
-
-.article-keywords {
-  font-size: 12px;
-  color: #718078;
-  margin-top: 12px;
-}
-
-@media(max-width:650px) {
-  .related-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-  }
-
-  .related-item {
-    font-size: 11px;
-    padding: 8px 4px;
-  }
-
-  .related-item img,
-  .related-placeholder {
-    width: 42px;
-    height: 42px;
-  }
-}
-
-@media(max-width:360px) {
-  .related-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(metaDescription)}">
+  <link rel="canonical" href="${esc(canonical)}">
+  <meta name="robots" content="index,follow">
+  <script type="application/ld+json">
+    ${JSON.stringify(schema)}
+  </script>
+  ${pageStyle()}
 </head>
 <body>
 
 <header class="header">
   <div class="header-inner">
-    <a class="brand" href="/">
-      <img src="/allyono-logo.svg" alt="${SITE_NAME}">
-      <span>${SITE_NAME}</span>
+    <a href="/" class="brand">
+      🎮 ${SITE_NAME}
     </a>
 
     <nav class="nav">
       <a href="/">Home</a>
       <a href="/all-yono-games.html">All Games</a>
-      <a href="${TELEGRAM_URL}" target="_blank" rel="noopener">Telegram</a>
+      <a href="${TELEGRAM_URL}">Telegram</a>
     </nav>
   </div>
 </header>
@@ -628,27 +513,16 @@ ${pageStyle()}
 <main class="container">
   <article class="game-card">
 
-    <p class="breadcrumb">
-      <a href="/">Home</a> ›
-      <a href="/all-yono-games.html">All Games</a> › ${name}
-    </p>
-
     <h1>${name} Download</h1>
 
     ${image
-      ? `<img class="game-image" src="${esc(image)}" alt="${name} ${esc(family)} game logo" loading="eager">`
+      ? `<img class="game-image"
+          src="${esc(image)}"
+          alt="${name} game logo"
+          loading="eager">`
       : ''}
 
-    <div class="article-copy">
-      <p>
-        ${esc(englishDescription)}
-        Find ${name} ${esc(family)} game download information,
-        ${esc(category)} details and related Yono and Diwa games
-        on ${SITE_NAME}.
-      </p>
-    </div>
-
-    <h2>${name} Game Details</h2>
+    <p>${esc(englishDescription)}</p>
 
     <div class="info-grid">
 
@@ -663,47 +537,49 @@ ${pageStyle()}
       </div>
 
       ${game.sign_up_bonus ? `
-      <div class="info-box bonus">
-        <strong>Signup Bonus</strong>
-        ${esc(game.sign_up_bonus)}
-      </div>` : ''}
+        <div class="info-box bonus">
+          <strong>Signup Bonus</strong>
+          ${esc(game.sign_up_bonus)}
+        </div>
+      ` : ''}
 
       ${game.min_withdrawal ? `
-      <div class="info-box withdrawal">
-        <strong>Minimum Withdrawal</strong>
-        ${esc(game.min_withdrawal)}
-      </div>` : ''}
+        <div class="info-box withdrawal">
+          <strong>Minimum Withdrawal</strong>
+          ${esc(game.min_withdrawal)}
+        </div>
+      ` : ''}
 
     </div>
 
     ${download
-      ? `<a class="download" href="${esc(download)}" target="_blank" rel="nofollow noopener noreferrer">⬇ Download ${name}</a>`
+      ? `<a class="download"
+           href="${esc(download)}"
+           target="_blank"
+           rel="nofollow noopener noreferrer">
+           ⬇ Download ${name}
+         </a>`
       : '<p>Download link is currently not available.</p>'}
 
-    <section class="hindi-info">
-      <h2>${name} के बारे में जानकारी</h2>
-      <p>
-        ${name} ${esc(family)} गेम की जानकारी, कैटेगरी और
-        डाउनलोड लिंक इस पेज पर दिए गए हैं। डाउनलोड करने से
-        पहले गेम की शर्तें और नियम जरूर पढ़ें।
-      </p>
-    </section>
+    <h2>Game Information</h2>
+    <p>${esc(englishDescription)}</p>
+
+    <p>
+      डाउनलोड करने से पहले गेम की शर्तें और नियम जरूर पढ़ें।
+      किसी भी गेम में पैसे लगाने से पहले जोखिम समझें।
+    </p>
 
     ${relatedHtml}
 
     <div class="telegram">
-      <p>Join our Telegram channel for game information and updates.</p>
-      <a href="${TELEGRAM_URL}" target="_blank" rel="noopener noreferrer">
-        Join Telegram Channel
+      <h3>Join Our Telegram Channel</h3>
+      <p>Get game information and updates.</p>
+      <a href="${TELEGRAM_URL}"
+         target="_blank"
+         rel="noopener noreferrer">
+         Join Telegram
       </a>
     </div>
-
-    <p><a href="/">← Explore All Games</a></p>
-
-    <p class="article-keywords">
-      ${esc(game.name)} download · ${esc(family)} games ·
-      ${esc(category)} · Yono games · Diwa games
-    </p>
 
   </article>
 </main>
@@ -729,7 +605,6 @@ export default {
     const path = url.pathname;
 
     // PUBLIC GAMES API
-
     if (path === '/api/games' && request.method === 'GET') {
       try {
         const { results } = await env.DB.prepare(
@@ -746,7 +621,6 @@ export default {
     }
 
     // ADMIN LOGIN
-
     if (path === '/api/admin/login' && request.method === 'POST') {
       if (!sameOrigin(request, url)) {
         return json({ error: 'Invalid origin' }, 403);
@@ -782,7 +656,6 @@ export default {
     }
 
     // ADMIN ROUTES
-
     if (path.startsWith('/api/admin/')) {
       if (!sameOrigin(request, url)) {
         return json({ error: 'Invalid origin' }, 403);
@@ -804,7 +677,6 @@ export default {
       }
 
       // ADD GAME
-
       if (path === '/api/admin/games' && request.method === 'POST') {
         let game;
 
@@ -871,8 +743,7 @@ export default {
         }
       }
 
-      // EDIT AND DELETE
-
+      // EDIT GAME
       const match = path.match(/^\/api\/admin\/games\/(\d+)$/);
 
       if (match && request.method === 'PUT') {
@@ -936,6 +807,7 @@ export default {
         }
       }
 
+      // DELETE GAME
       if (match && request.method === 'DELETE') {
         try {
           await env.DB.prepare(
@@ -952,7 +824,6 @@ export default {
     }
 
     // ROBOTS.TXT
-
     if (path === '/robots.txt' && request.method === 'GET') {
       return new Response(
         `User-agent: *
@@ -970,12 +841,11 @@ Sitemap: ${url.origin}/sitemap.xml
     }
 
     // DYNAMIC SITEMAP
-
     if (path === '/sitemap.xml' && request.method === 'GET') {
       try {
         const { results } = await env.DB.prepare(
           `SELECT id, name, created_at, updated_at
-           FROM games ORDER BY id DESC`
+          FROM games ORDER BY id DESC`
         ).all();
 
         const staticPaths = [
@@ -997,9 +867,10 @@ Sitemap: ${url.origin}/sitemap.xml
             game.updated_at || game.created_at
           );
 
-          const lastmod = Number.isFinite(timestamp) && timestamp > 0
-            ? `<lastmod>${new Date(timestamp * 1000).toISOString()}</lastmod>`
-            : '';
+          const lastmod =
+            Number.isFinite(timestamp) && timestamp > 0
+              ? `<lastmod>${new Date(timestamp * 1000).toISOString()}</lastmod>`
+              : '';
 
           return `
             <url>
@@ -1011,8 +882,8 @@ Sitemap: ${url.origin}/sitemap.xml
 
         const xml = `<?xml version="1.0" encoding="UTF-8"?>
         <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-        ${staticUrls}
-        ${gameUrls}
+          ${staticUrls}
+          ${gameUrls}
         </urlset>`;
 
         return new Response(xml, {
@@ -1021,31 +892,25 @@ Sitemap: ${url.origin}/sitemap.xml
             'Cache-Control': 'public, max-age=300'
           }
         });
-
       } catch {
         return new Response('Sitemap error', { status: 500 });
       }
     }
 
-    // NEW GAME URL SYSTEM
-    // New canonical format: /game/game-name
-    // Old ID-based URLs redirect to the new URL.
-
+    // GAME PAGES
     const gameRouteMatch = path.match(/^\/game\/([a-z0-9-]+)\/?$/i);
 
     if (gameRouteMatch && request.method === 'GET') {
       try {
         const { results = [] } = await env.DB.prepare(
           `SELECT id, name, family, category, version,
-           image, description, download_url,
-           sign_up_bonus, min_withdrawal, created_at, updated_at
-           FROM games ORDER BY id DESC`
+          image, description, download_url,
+          sign_up_bonus, min_withdrawal, created_at, updated_at
+          FROM games ORDER BY id DESC`
         ).all();
 
         const requestedPart = gameRouteMatch[1].toLowerCase();
 
-        // OLD URL: /game/24-jeet-spin
-        // OLD URL: /game/24-jeet-spin-download
         const legacyIdMatch = requestedPart.match(
           /^(\d+)-(.+?)(?:-download)?$/i
         );
@@ -1064,9 +929,6 @@ Sitemap: ${url.origin}/sitemap.xml
             );
           }
         }
-
-        // OLD NAME-ONLY URL SUPPORT
-        // Example: /game/jeet-spin-download
 
         const cleanRequestedSlug = requestedPart.replace(/-download$/, '');
 
@@ -1102,7 +964,6 @@ Sitemap: ${url.origin}/sitemap.xml
             'Cache-Control': 'public, max-age=300'
           }
         });
-
       } catch {
         return new Response('Unable to load game page', {
           status: 500
@@ -1111,7 +972,6 @@ Sitemap: ${url.origin}/sitemap.xml
     }
 
     // OTHER WEBSITE FILES
-
     return env.ASSETS.fetch(request);
   }
 };
