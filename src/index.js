@@ -264,7 +264,6 @@ function shortText(value, max = 260) {
 }
 
 function gameHtml(game, url, allGames = []) {
-function gameHtml(game, url, allGames = []) {
   const name = esc(game.name);
   const family = esc(game.family || 'Game');
   const category = esc(game.category || 'Online Game');
