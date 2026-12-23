@@ -863,7 +863,7 @@ function gameHtml(game, url, allGames = []) {
     <div>
       <h1 class="game-title">${name}</h1>
       <div class="game-subtitle">${family} Games · ${category}</div>
-      <p class="game-tagline">${esc(gameSummary)}</p>
+      <p class="game-tagline">${esc(game.seo_title || (name + ' APK Download – Online Rummy Game for Android'))}</p>
     </div>
   </section>
 
