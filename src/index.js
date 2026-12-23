@@ -487,6 +487,95 @@ a {
     padding: 13px;
   }
 }
+/* Dark section headings */
+.section-title {
+  color: #173b2b !important;
+  font-weight: 800;
+}/* Footer design */
+.footer {
+  background: #15251c;
+  color: #ffffff;
+  padding: 28px 16px;
+  margin-top: 30px;
+}
+
+.footer-grid {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.footer h3 {
+  color: #ffffff;
+}
+
+.footer p,
+.footer a {
+  color: #dce8df;
+}
+
+.footer a {
+  display: block;
+  margin: 8px 0;
+}
+
+.copyright {
+  text-align: center;
+  border-top: 1px solid #47604e;
+  padding-top: 15px;
+  margin-top: 20px;
+}
+
+@media (max-width: 650px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+/* About This Game Article Design */
+.article-content {
+  font-size: 15px;
+  line-height: 1.85;
+  color: #34423a;
+  overflow-wrap: anywhere;
+}
+
+.article-content h2 {
+  font-size: 20px;
+  color: #087b45;
+  margin: 22px 0 10px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #e3f2e9;
+}
+
+.article-content h3 {
+  font-size: 17px;
+  color: #176b42;
+  margin: 18px 0 8px;
+}
+
+.article-content p {
+  margin: 0 0 15px;
+}
+
+.article-content ul {
+  padding-left: 22px;
+  margin: 8px 0 16px;
+}
+
+.article-content li {
+  margin-bottom: 8px;
+}
+
+.article-content strong {
+  color: #087b45;
+}
+
+.article-content h2:first-child {
+  margin-top: 5px;
+}
+
 </style>
 `;
 }
@@ -749,9 +838,9 @@ function gameHtml(game, url, allGames = []) {
 
   ${relatedHtml}
 
-  ${informationHtml}
+${informationHtml}
 
-  ${screenshotHtml}
+${screenshotHtml}
 
   <section class="content-section">
     <h2 class="section-title">About This Game</h2>
