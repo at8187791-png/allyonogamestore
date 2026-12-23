@@ -504,16 +504,17 @@ function shortText(value, max = 260) {
   return (lastSpace > 150 ? cut.slice(0, lastSpace) : cut)
     .replace(/[.,;:!?-]+$/, '') + '...';
 }
-
 function gameHtml(game, url, allGames = []) {
   const name = esc(game.name);
   const family = esc(game.family || 'Game');
   const category = esc(game.category || 'Online Game');
   const image = safeLink(game.image);
   const download = safeLink(game.download_url);
+
   const screenshots = [game.screenshot1, game.screenshot2]
     .map(safeLink)
     .filter(Boolean);
+
   const canonical = url.origin + gamePath(game);
 
   const description = String(game.description || '').trim() ||
@@ -533,11 +534,11 @@ function gameHtml(game, url, allGames = []) {
     .slice(0, 8);
 
   const relatedHtml = relatedGames.length ? `
-    <section class="section">
-      <h2>More Games</h2>
-      <div class="related-grid">
+    <section class="content-section">
+      <h2 class="section-title">More Games</h2>
+      <div class="more-games-grid">
         ${relatedGames.map(item => `
-          <a href="${gamePath(item)}" class="related-item">
+          <a href="${gamePath(item)}" class="more-game-card">
             ${safeLink(item.image)
               ? `<img src="${esc(safeLink(item.image))}" alt="${esc(item.name)}" loading="lazy">`
               : '<span style="font-size:30px">🎮</span>'}
@@ -548,12 +549,110 @@ function gameHtml(game, url, allGames = []) {
     </section>
   ` : '';
 
+  // Convert article headings and paragraphs safely.
+  function formatArticle(value) {
+    const lines = String(value || '').split(/\r?\n/);
+    let output = '';
+    let paragraph = [];
+    let listItems = [];
+
+    function closeParagraph() {
+      if (paragraph.length) {
+        output += `<p>${paragraph.map(esc).join('<br>')}</p>`;
+        paragraph = [];
+      }
+    }
+
+    function closeList() {
+      if (listItems.length) {
+        output += `<ul>${listItems.map(item => `<li>${esc(item)}</li>`).join('')}</ul>`;
+        listItems = [];
+      }
+    }
+
+    for (const rawLine of lines) {
+      const line = rawLine.trim();
+
+      if (!line) {
+        closeParagraph();
+        closeList();
+        continue;
+      }
+
+      if (line.startsWith('### ')) {
+        closeParagraph();
+        closeList();
+        output += `<h3>${esc(line.slice(4))}</h3>`;
+      } else if (line.startsWith('## ')) {
+        closeParagraph();
+        closeList();
+        output += `<h2>${esc(line.slice(3))}</h2>`;
+      } else if (/^[-*]\s+/.test(line)) {
+        closeParagraph();
+        listItems.push(line.replace(/^[-*]\s+/, ''));
+      } else {
+        closeList();
+        paragraph.push(line);
+      }
+    }
+
+    closeParagraph();
+    closeList();
+
+    return output || '<p>Game information is currently being updated.</p>';
+  }
+
+  const articleHtml = formatArticle(description);
+
+  const informationHtml = `
+    <section class="content-section">
+      <h2 class="section-title">Game Information</h2>
+      <div class="game-information">
+        <div class="info-row">
+          <span>Game Name</span>
+          <span>${name}</span>
+        </div>
+        <div class="info-row">
+          <span>Game Type</span>
+          <span>${family}</span>
+        </div>
+        <div class="info-row">
+          <span>Category</span>
+          <span>${category}</span>
+        </div>
+        <div class="info-row">
+          <span>Version</span>
+          <span>${esc(game.version || 'Not provided')}</span>
+        </div>
+      </div>
+    </section>
+  `;
+
+  const screenshotHtml = screenshots.length ? `
+    <section class="content-section">
+      <h2 class="section-title">Game Screenshots</h2>
+      <div class="screenshot-gallery">
+        ${screenshots.map((src, index) => `
+          <img
+            src="${esc(src)}"
+            alt="${name} screenshot ${index + 1}"
+            loading="lazy">
+        `).join('')}
+      </div>
+    </section>
+  ` : '';
+
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
     name: title,
     description: metaDescription,
-    url: canonical
+    url: canonical,
+    isPartOf: {
+      '@type': 'WebSite',
+      name: SITE_NAME,
+      url: url.origin
+    }
   };
 
   return `<!DOCTYPE html>
@@ -561,143 +660,124 @@ function gameHtml(game, url, allGames = []) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(metaDescription)}">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="${esc(canonical)}">
+
   <meta property="og:type" content="website">
-<meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(metaDescription)}">
-<meta property="og:url" content="${esc(canonical)}">
+  <meta property="og:title" content="${esc(title)}">
+  <meta property="og:description" content="${esc(metaDescription)}">
+  <meta property="og:url" content="${esc(canonical)}">
+  ${image ? `<meta property="og:image" content="${esc(image)}">` : ''}
 
-${image ? `
-<meta property="og:image" content="${esc(image)}">
-<meta property="og:image:alt" content="${name} Game Logo">
-` : ''}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${esc(title)}">
+  <meta name="twitter:description" content="${esc(metaDescription)}">
 
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${esc(title)}">
-<meta name="twitter:description" content="${esc(metaDescription)}">
-${image ? `<meta name="twitter:image" content="${esc(image)}">` : ''}
-
-  <script type="application/ld+json">
-    ${JSON.stringify(schema)}
-  </script>
+  <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>
 
   ${pageStyle()}
 </head>
 
 <body>
 
-<header class="header">
-  <div class="header-inner">
-    <a href="/" class="brand">🎮 ${SITE_NAME}</a>
-
-    <nav class="nav">
-      <a href="/">Home</a>
-      <a href="/all-yono-games.html">All Games</a>
+<header class="site-header">
+  <div class="container">
+    <a href="/" style="color:white;font-weight:bold;font-size:19px;">
+      🎮 ${SITE_NAME}
+    </a>
+    <nav style="margin-top:8px;">
+      <a href="/">Home</a> |
+      <a href="/all-yono-games.html">All Games</a> |
       <a href="${TELEGRAM_URL}" target="_blank" rel="noopener noreferrer">Telegram</a>
     </nav>
   </div>
 </header>
 
 <main class="container">
-  <article class="game-card">
 
-    <div class="app-header">
-      ${image
-        ? `<img class="app-logo" src="${esc(image)}" alt="${name} game logo">`
-        : `<div class="app-logo">🎮</div>`}
+  <section class="game-hero">
+    ${image
+      ? `<img class="game-logo" src="${esc(image)}" alt="${name}" loading="eager">`
+      : '<div class="game-logo" style="display:grid;place-items:center;font-size:35px;">🎮</div>'}
 
-      <div class="app-title">
-        <h1>${name}</h1>
-        <p class="app-category">${family} Games · ${category}</p>
-        <span class="app-badge">Game Details</span>
-      </div>
+    <div>
+      <h1 class="game-title">${name}</h1>
+      <div class="game-subtitle">${family} Games · ${category}</div>
+    </div>
+  </section>
+
+  <div class="game-stats">
+    <div class="stat-card">
+      <strong>${esc(game.version || 'Not provided')}</strong>
+      <span>Version</span>
     </div>
 
-    <div class="stats-grid">
-
-      <div class="stat">
-        <strong>${esc(game.version || 'Not provided')}</strong>
-        <span>Version</span>
-      </div>
-
-      <div class="stat">
-        <strong>${category}</strong>
-        <span>Category</span>
-      </div>
-
-      ${game.sign_up_bonus ? `
-        <div class="stat bonus">
-          <strong>${esc(game.sign_up_bonus)}</strong>
-          <span>Signup Bonus</span>
-        </div>
-      ` : ''}
-
-      ${game.min_withdrawal ? `
-        <div class="stat withdrawal">
-          <strong>${esc(game.min_withdrawal)}</strong>
-          <span>Minimum Withdrawal</span>
-        </div>
-      ` : ''}
-
+    <div class="stat-card">
+      <strong>${category}</strong>
+      <span>Category</span>
     </div>
 
-    ${download ? `
-      <a class="download"
-         href="${esc(download)}"
-         target="_blank"
-         rel="nofollow noopener noreferrer">
-        ⬇ Download ${name}
-      </a>
-      <p class="download-note">Check the app details before downloading.</p>
-    ` : `
-      <div class="notice">Download link is currently not available.</div>
-    `}
+    <div class="stat-card">
+      <strong>${esc(game.sign_up_bonus || 'Not provided')}</strong>
+      <span>Signup Bonus</span>
+    </div>
 
-    <section class="section">
-      <h2>About This Game</h2>
-      <p class="description">${esc(description)}</p>
-    </section>
+    <div class="stat-card">
+      <strong>${esc(game.min_withdrawal || 'Not provided')}</strong>
+      <span>Minimum Withdrawal</span>
+    </div>
+  </div>
 
-    ${screenshots.length ? `
-      <section class="section">
-        <h2>Game Screenshots</h2>
-        <div class="screenshots-grid">
-          ${screenshots.map((src, index) => `
-            <img src="${esc(src)}" alt="${name} screenshot ${index + 1}" loading="lazy">
-          `).join('')}
-        </div>
-      </section>
-    ` : ''}
+  ${download ? `
+    <a class="download-button"
+       href="${esc(download)}"
+       target="_blank"
+       rel="nofollow noopener noreferrer">
+       ⬇ Download ${name}
+    </a>
+    <p style="text-align:center;font-size:12px;color:#68756e;">
+      Please review the app details and terms before downloading.
+    </p>
+  ` : `
+    <div class="content-section">
+      Download link is currently not available.
+    </div>
+  `}
 
-    <section class="section">
-      <h2>Game Information</h2>
-      <p class="description">
-        Game Name: ${name}<br>
-        Game Type: ${family}<br>
-        Category: ${category}<br>
-        Version: ${esc(game.version || 'Not provided')}
-      </p>
-    </section>
+  ${relatedHtml}
 
-    <div class="notice">
+  ${informationHtml}
+
+  ${screenshotHtml}
+
+  <section class="content-section">
+    <h2 class="section-title">About This Game</h2>
+    <div class="article-content">
+      ${articleHtml}
+    </div>
+  </section>
+
+  <div class="telegram-box">
+    <h3>Join Our Telegram Channel</h3>
+    <p>Get game information and updates.</p>
+    <a class="telegram-button"
+       href="${TELEGRAM_URL}"
+       target="_blank"
+       rel="noopener noreferrer">
+       Join Telegram
+    </a>
+  </div>
+
+  <section class="content-section">
+    <p style="font-size:13px;color:#68756e;">
       डाउनलोड करने से पहले गेम के नियम और शर्तें जरूर पढ़ें।
-      पैसे लगाने से पहले जोखिम समझें।
-    </div>
+      किसी भी गेम में पैसे लगाने से पहले जोखिम समझें।
+    </p>
+  </section>
 
-    ${relatedHtml}
-
-    <div class="telegram">
-      <h3>Join Our Telegram Channel</h3>
-      <p>Get game information and updates.</p>
-      <a href="${TELEGRAM_URL}"
-         target="_blank"
-         rel="noopener noreferrer">Join Telegram</a>
-    </div>
-
-  </article>
 </main>
 
 ${footer(url.origin)}
