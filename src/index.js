@@ -611,7 +611,6 @@ a {
 </style>
 `;
 }
-
 function shortText(value, max = 260) {
   const clean = String(value || '').replace(/\s+/g, ' ').trim();
 
@@ -795,7 +794,6 @@ function gameHtml(game, url, allGames = []) {
   ${pageStyle()}
 </head>
 <body>
-
 <header class="site-header">
   <a href="/" style="display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:bold;">
   <img src="https://allyonogamestore4u.com/allyono-logo.svg"
@@ -1016,7 +1014,6 @@ ${footer(url.origin)}
 </body>
 </html>`;
 }
-
 function xmlEscape(value) {
   return String(value ?? '').replace(/[&<>"']/g, ch => ({
     '&': '&amp;',
@@ -1706,7 +1703,7 @@ Sitemap: ${url.origin}/sitemap.xml
             'Cache-Control': 'public, max-age=300'
           }
         });
-              } catch {
+                  } catch {
         return new Response('Unable to load game page', {
           status: 500
         });
@@ -1718,4 +1715,3 @@ Sitemap: ${url.origin}/sitemap.xml
   }
 };
 
-   
