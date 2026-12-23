@@ -258,30 +258,73 @@ a {
 .game-stats {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 9px;
-  margin: 12px 0;
+  gap: 8px;
+  margin: 10px 0;
 }
 
 .stat-card {
   background: #fff;
   border: 1px solid #e8eee9;
-  border-radius: 11px;
-  padding: 10px 12px;
-  min-height: 66px;
+  border-radius: 10px;
+  padding: 9px 11px;
+  min-height: 59px;
 }
 
 .stat-card strong {
   display: block;
-  font-size: 15px;
+  font-size: 14px;
   color: #087b45;
-  line-height: 1.4;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 
 .stat-card span {
   display: block;
   color: #68756e;
-  font-size: 11px;
+  font-size: 10px;
   margin-top: 3px;
+}
+
+.game-tagline {
+  color: #68756e;
+  font-size: 12px;
+  line-height: 1.55;
+  margin: 5px 0 0;
+}
+
+.notice-box {
+  background: #fffaf0;
+  border: 1px solid #f0dfb6;
+  border-left: 4px solid #b7791f;
+  border-radius: 10px;
+  padding: 14px;
+  color: #55452b;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.notice-box h2 {
+  color: #8a4b12;
+  font-size: 16px;
+  margin: 0 0 7px;
+}
+
+.faq-item {
+  border-bottom: 1px solid #e9eee9;
+  padding: 11px 0;
+}
+
+.faq-item:last-child { border-bottom: 0; }
+.faq-item summary {
+  cursor: pointer;
+  color: #26352c;
+  font-size: 13px;
+  font-weight: 700;
+}
+.faq-item p {
+  color: #68756e;
+  font-size: 12px;
+  margin: 8px 0 0;
 }
 
 .download-button {
@@ -462,7 +505,7 @@ a {
 
 @media (min-width: 700px) {
   .game-stats {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .more-games-grid {
@@ -650,6 +693,15 @@ function gameHtml(game, url, allGames = []) {
       155
     );
 
+  // Show only values supplied by the game record; do not invent statistics.
+  const apkSize = String(game.apk_size || 'Not provided');
+  const downloadCount = game.downloads !== undefined && game.downloads !== null && String(game.downloads).trim() !== ''
+    ? String(game.downloads)
+    : 'Not tracked';
+  const supportPlatform = String(game.support_platform || game.category || 'Android');
+  const paymentMethod = String(game.payment_method || 'Please check in the app');
+  const gameSummary = shortText(description.replace(/#{1,6}\s*/g, '').replace(/\s+/g, ' ').trim(), 145);
+
   const relatedGames = allGames
     .filter(item => Number(item.id) !== Number(game.id))
     .slice(0, 8);
@@ -670,7 +722,6 @@ function gameHtml(game, url, allGames = []) {
     </section>
   ` : '';
 
-  // Convert article headings and paragraphs safely.
   function formatArticle(value) {
     const lines = String(value || '').split(/\r?\n/);
     let output = '';
@@ -729,23 +780,17 @@ function gameHtml(game, url, allGames = []) {
     <section class="content-section">
       <h2 class="section-title">Game Information</h2>
       <div class="game-information">
-        <div class="info-row">
-          <span>Game Name</span>
-          <span>${name}</span>
-        </div>
-        <div class="info-row">
-          <span>Game Type</span>
-          <span>${family}</span>
-        </div>
-        <div class="info-row">
-          <span>Category</span>
-          <span>${category}</span>
-        </div>
-        <div class="info-row">
-          <span>Version</span>
-          <span>${esc(game.version || 'Not provided')}</span>
-        </div>
+        <div class="info-row"><span>Game Name</span><span>${name}</span></div>
+        <div class="info-row"><span>Game Type</span><span>${family}</span></div>
+        <div class="info-row"><span>Category</span><span>${category}</span></div>
+        <div class="info-row"><span>Version</span><span>${esc(game.version || 'Not provided')}</span></div>
+        <div class="info-row"><span>Signup Bonus</span><span>${esc(game.sign_up_bonus || 'Not provided')}</span></div>
+        <div class="info-row"><span>Minimum Withdrawal</span><span>${esc(game.min_withdrawal || 'Not provided')}</span></div>
+        <div class="info-row"><span>APK Size</span><span>${esc(apkSize)}</span></div>
+        <div class="info-row"><span>Support Platform</span><span>${esc(supportPlatform)}</span></div>
+        <div class="info-row"><span>Payment Method</span><span>${esc(paymentMethod)}</span></div>
       </div>
+      <p style="font-size:11px;color:#68756e;margin:10px 0 0;">APK size and payment options depend on the app publisher and may change.</p>
     </section>
   `;
 
@@ -794,6 +839,7 @@ function gameHtml(game, url, allGames = []) {
   ${pageStyle()}
 </head>
 <body>
+
 <header class="site-header">
   <a href="/" style="display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:bold;">
   <img src="https://allyonogamestore4u.com/allyono-logo.svg"
@@ -817,29 +863,17 @@ function gameHtml(game, url, allGames = []) {
     <div>
       <h1 class="game-title">${name}</h1>
       <div class="game-subtitle">${family} Games · ${category}</div>
+      <p class="game-tagline">${esc(gameSummary)}</p>
     </div>
   </section>
 
   <div class="game-stats">
-    <div class="stat-card">
-      <strong>${esc(game.version || 'Not provided')}</strong>
-      <span>Version</span>
-    </div>
-
-    <div class="stat-card">
-      <strong>${category}</strong>
-      <span>Category</span>
-    </div>
-
-    <div class="stat-card">
-      <strong>${esc(game.sign_up_bonus || 'Not provided')}</strong>
-      <span>Signup Bonus</span>
-    </div>
-
-    <div class="stat-card">
-      <strong>${esc(game.min_withdrawal || 'Not provided')}</strong>
-      <span>Minimum Withdrawal</span>
-    </div>
+    <div class="stat-card"><strong>${esc(game.version || 'Not provided')}</strong><span>Version</span></div>
+    <div class="stat-card"><strong>${category}</strong><span>Category</span></div>
+    <div class="stat-card"><strong>${esc(game.sign_up_bonus || 'Not provided')}</strong><span>Signup Bonus</span></div>
+    <div class="stat-card"><strong>${esc(game.min_withdrawal || 'Not provided')}</strong><span>Minimum Withdrawal</span></div>
+    <div class="stat-card"><strong>${esc(apkSize)}</strong><span>APK Size</span></div>
+    <div class="stat-card"><strong>${esc(downloadCount)}</strong><span>Downloads</span></div>
   </div>
 
   ${download ? `
@@ -860,8 +894,6 @@ function gameHtml(game, url, allGames = []) {
 
   ${informationHtml}
 
-  ${relatedHtml}
-
   ${screenshotHtml}
 
   <section class="content-section">
@@ -869,6 +901,24 @@ function gameHtml(game, url, allGames = []) {
     <div class="article-content">
       ${articleHtml}
     </div>
+  </section>
+
+  <section class="content-section">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <details class="faq-item"><summary>What is ${name}?</summary><p>${name} is listed as a ${family} game on ${SITE_NAME}. Check the app publisher and details before installing.</p></details>
+    <details class="faq-item"><summary>Which platform does this game support?</summary><p>Listed platform: ${esc(supportPlatform)}. Confirm compatibility with your device before downloading.</p></details>
+    <details class="faq-item"><summary>How can I check the bonus and withdrawal rules?</summary><p>Review the current offer, eligibility, payment and withdrawal terms inside the official app. Offers can change.</p></details>
+    <details class="faq-item"><summary>Is the game safe and legal to use?</summary><p>We do not operate or verify third-party apps. Check the publisher, app permissions and the laws that apply in your state before using any app.</p></details>
+  </section>
+
+  ${relatedHtml}
+
+  <section class="content-section notice-box">
+    <h2>⚠ Important Notice</h2>
+    <p><strong>English:</strong> ${SITE_NAME} is an informational listing website. We do not develop, own or operate the third-party apps listed here, and we do not handle deposits, withdrawals or player funds. App offers and payment methods are provided by the respective operators and may change. Download and use apps at your own risk. Never invest money you cannot afford to lose.</p>
+    <p><strong>Hindi:</strong> यह वेबसाइट केवल गेम और ऐप की जानकारी देती है। हम यहाँ दिए गए किसी भी थर्ड-पार्टी ऐप को नहीं बनाते या चलाते हैं और न ही किसी खिलाड़ी का पैसा, जमा या निकासी संभालते हैं। बोनस, भुगतान और निकासी के नियम ऐप के अनुसार बदल सकते हैं। ऐप डाउनलोड करने से पहले उसकी शर्तें, सुरक्षा और अपने राज्य के लागू कानून जाँच लें। पैसे का जोखिम हो सकता है—समझदारी से निर्णय लें।</p>
+    <p>Read our full <a href="/disclaimer.html" style="color:#087b45;font-weight:700;text-decoration:underline;">Disclaimer</a> before proceeding.</p>
+    <p style="font-size:11px;margin-bottom:0;">Download figures are shown only when supplied in the game record; otherwise they are marked as not tracked.</p>
   </section>
 
   <section class="content-section" id="ratings-reviews">
@@ -1703,7 +1753,8 @@ Sitemap: ${url.origin}/sitemap.xml
             'Cache-Control': 'public, max-age=300'
           }
         });
-                  } catch {
+
+              } catch {
         return new Response('Unable to load game page', {
           status: 500
         });
@@ -1714,4 +1765,4 @@ Sitemap: ${url.origin}/sitemap.xml
     return env.ASSETS.fetch(request);
   }
 };
-
+    
