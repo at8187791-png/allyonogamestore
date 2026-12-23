@@ -4,18 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Admin Login | Allyono Game Store</title>
+<title>Admin Panel | Allyono Game Store</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="/style.css">
 
 <style>
-.admin-wrap{max-width:850px;margin:28px auto;padding:0 16px}
+.admin-wrap{max-width:900px;margin:28px auto;padding:0 16px}
 .panel{background:#fff;border-radius:14px;padding:20px;margin:16px 0;box-shadow:0 2px 12px #0001}
 .panel h2{margin-top:0}
 .field{margin:12px 0}
 .field label{display:block;font-weight:bold;margin-bottom:6px}
-.field input,.field textarea,.field select{width:100%;padding:12px;border:1px solid #cbd5d1;border-radius:8px;font:inherit}
-.field textarea{min-height:280px;resize:vertical;line-height:1.7}
+.field input,.field textarea,.field select{
+width:100%;padding:12px;border:1px solid #cbd5d1;
+border-radius:8px;font:inherit
+}
+.field textarea{min-height:220px;resize:vertical;line-height:1.7}
 .actions{display:flex;gap:10px;flex-wrap:wrap}
 .secondary{background:#36584c}
 .danger{background:#a52d2d}
@@ -25,27 +28,32 @@
 .hidden{display:none!important}
 button{cursor:pointer}
 header h1{margin-top:0}
-
 .description-help{
-background:#f0fdf4;
-border:1px solid #bbf7d0;
-border-left:4px solid #16a34a;
-padding:13px;
-border-radius:8px;
-margin:10px 0;
-font-size:14px;
-line-height:1.7;
+background:#f0fdf4;border:1px solid #bbf7d0;
+border-left:4px solid #16a34a;padding:13px;
+border-radius:8px;margin:10px 0;font-size:14px;line-height:1.7
 }
-
-.char-count{
-text-align:right;
-font-size:13px;
-color:#53675f;
-margin-top:6px;
+.char-count{text-align:right;font-size:13px;color:#53675f;margin-top:6px}
+.seo-panel{border:2px solid #b8e5c6}
+.seo-label{color:#166534;font-weight:bold}
+.seo-preview{
+background:#fff;border:1px solid #ddd;border-radius:10px;
+padding:15px;margin:12px 0;overflow-wrap:anywhere
 }
-
+.seo-preview-title{color:#1a0dab;font-size:19px;margin-bottom:5px}
+.seo-preview-url{color:#188038;font-size:13px;margin-bottom:5px}
+.seo-preview-description{color:#4d5156;font-size:14px}
+.score-box{
+padding:15px;border-radius:10px;background:#f0fdf4;
+border:1px solid #bbf7d0;margin:12px 0
+}
+.score-number{font-size:30px;font-weight:bold;color:#15803d}
+.seo-check{padding:7px 0;border-bottom:1px solid #e5eee7;font-size:14px}
+.good{color:#15803d}
+.bad{color:#b45309}
+.help-text{font-size:13px;color:#65736b;margin-top:5px}
 @media(max-width:600px){
-.field textarea{min-height:240px}
+.field textarea{min-height:190px}
 .panel{padding:15px}
 }
 </style>
@@ -64,7 +72,9 @@ margin-top:6px;
 
 <h2>Admin Login</h2>
 
-<p class="muted">This page is private. Sign in with the admin password configured in Cloudflare.</p>
+<p class="muted">
+This page is private. Sign in with the admin password configured in Cloudflare.
+</p>
 
 <form id="loginForm">
 
@@ -86,11 +96,8 @@ margin-top:6px;
 <div class="panel">
 
 <div class="actions" style="justify-content:space-between;align-items:center">
-
 <h2>Manage Games</h2>
-
 <button id="logout" class="secondary" type="button">Log out</button>
-
 </div>
 
 <p class="muted">
@@ -99,6 +106,8 @@ Image URLs must be publicly accessible http/https links.
 </p>
 
 </div>
+
+<!-- ADD / EDIT GAME -->
 
 <section class="panel">
 
@@ -149,12 +158,12 @@ Image URLs must be publicly accessible http/https links.
 
 <div class="field">
 <label for="bonus">Sign Up Bonus</label>
-<input id="bonus" maxlength="100" placeholder="e.g. ₹500 (only if verified)">
+<input id="bonus" maxlength="100" placeholder="Only if verified">
 </div>
 
 <div class="field">
 <label for="withdrawal">Minimum Withdrawal</label>
-<input id="withdrawal" maxlength="100" placeholder="e.g. ₹100 (only if verified)">
+<input id="withdrawal" maxlength="100" placeholder="Only if verified">
 </div>
 
 <div class="field">
@@ -162,22 +171,16 @@ Image URLs must be publicly accessible http/https links.
 <label for="description">Article Description *</label>
 
 <div class="description-help">
-
 <strong>SEO Article Writing Guide</strong><br>
-
-• Main heading के लिए सामान्य पहला Paragraph लिखें।<br>
-• H2 Heading के लिए <strong>## Heading Name</strong> लिखें।<br>
-• H3 Heading के लिए <strong>### Heading Name</strong> लिखें।<br>
-• हर Paragraph नई लाइन से शुरू करें।<br>
-• अधिकतम 20,000 Characters लिख सकते हैं।
-
+• Main heading ke liye pehla paragraph likhen.<br>
+• H2 Heading ke liye ## Heading Name likhen.<br>
+• H3 Heading ke liye ### Heading Name likhen.<br>
+• Har paragraph nayi line se shuru karein.<br>
+• Maximum 20,000 characters.
 </div>
 
-<textarea
-id="description"
-required
-maxlength="20000"
-placeholder="Write your SEO article here...
+<textarea id="description" required maxlength="20000"
+placeholder="Write your game article here...
 
 ## About Game
 
@@ -189,8 +192,7 @@ Write your paragraph here.
 
 ### Important Information
 
-Write your paragraph here."
-></textarea>
+Write your paragraph here."></textarea>
 
 <div class="char-count">
 <span id="charCount">0</span> / 20,000 Characters
@@ -204,42 +206,111 @@ Write your paragraph here."
 </div>
 
 <div class="actions">
-
 <button type="submit">Save Game</button>
-
-<button id="cancelEdit" class="secondary hidden" type="button">
-Cancel edit
-</button>
-
+<button id="cancelEdit" class="secondary hidden" type="button">Cancel edit</button>
 </div>
 
 <p id="formMessage" role="status"></p>
 
 </form>
-
 </section>
+
+<!-- SEO MASTER TOOL -->
+
+<section class="panel seo-panel" id="seoPanel">
+
+<h2>🚀 SEO Master Tool</h2>
+
+<p class="muted">
+Select a game and manage its individual Google SEO settings.
+</p>
+
+<div class="field">
+<label for="seoGame">Select Game</label>
+<select id="seoGame">
+<option value="">Loading games...</option>
+</select>
+</div>
+
+<div id="seoEditor" class="hidden">
+
+<div class="field">
+<label for="seoTitle">SEO Title</label>
+<input id="seoTitle" maxlength="200"
+placeholder="Example: KKK Rummy Download - Latest Game">
+<p class="help-text"><span id="titleCount">0</span> characters. Aim for around 50–60 characters.</p>
+</div>
+
+<div class="field">
+<label for="metaDescription">Meta Description</label>
+<textarea id="metaDescription" maxlength="320"
+placeholder="Write a clear and unique description of this game..."></textarea>
+<p class="help-text"><span id="metaCount">0</span> characters. Aim for around 140–160 characters.</p>
+</div>
+
+<div class="field">
+<label for="focusKeyword">Focus Keyword</label>
+<input id="focusKeyword" maxlength="120"
+placeholder="Example: KKK Rummy Download">
+</div>
+
+<div class="field">
+<label for="relatedKeywords">Related Keywords</label>
+<textarea id="relatedKeywords" maxlength="1000"
+placeholder="KKK Rummy APK, KKK Rummy Game, KKK Rummy Login"></textarea>
+<p class="help-text">Separate keywords with commas.</p>
+</div>
+
+<h3>Google Search Preview</h3>
+
+<div class="seo-preview">
+<div class="seo-preview-url" id="previewUrl">
+allyonogamestore4u.com/game/
+</div>
+<div class="seo-preview-title" id="previewTitle">
+Your SEO title will appear here
+</div>
+<div class="seo-preview-description" id="previewDescription">
+Your meta description will appear here.
+</div>
+</div>
+
+<div class="score-box">
+<div>On-page SEO Score</div>
+<div class="score-number"><span id="seoScore">0</span>/100</div>
+<div id="scoreMessage" class="muted">
+Fill in the SEO details to calculate your score.
+</div>
+</div>
+
+<h3>SEO Improvement Checklist</h3>
+<div id="seoChecklist"></div>
+
+<div class="actions">
+<button id="saveSeo" type="button">💾 Save SEO</button>
+<button id="clearSeo" type="button" class="secondary">Clear Fields</button>
+</div>
+
+<p id="seoMessage" role="status"></p>
+
+</div>
+</section>
+
+<!-- EXISTING GAMES -->
 
 <section class="panel">
-
 <h2>Existing Games</h2>
-
 <div id="gameList">Loading...</div>
-
 </section>
 
 </section>
-
 </main>
 
 <footer>
-
 <p>© 2026 All Yono Game Store. Admin area.</p>
-
 <a href="/">Back to website</a>
-
 </footer>
 <script>
-
 const $ = id => document.getElementById(id);
 
 let games = [];
@@ -253,318 +324,407 @@ const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({
 }[c]));
 
 async function api(path, options={}) {
+  const response = await fetch(path,{
+    ...options,
+    headers:{
+      'Content-Type':'application/json',
+      ...(options.headers||{})
+    }
+  });
 
-const response = await fetch(path,{
-...options,
-headers:{
-'Content-Type':'application/json',
-...(options.headers||{})
-}
-});
+  const data=await response.json().catch(()=>({
+    error:'Unexpected server response'
+  }));
 
-const data=await response.json().catch(()=>({
-error:'Unexpected server response'
-}));
+  if(!response.ok) throw new Error(data.error||'Request failed');
 
-if(!response.ok) throw new Error(data.error||'Request failed');
-
-return data;
-
+  return data;
 }
 
 function showDashboard(){
-
-$('loginPanel').classList.add('hidden');
-
-$('dashboard').classList.remove('hidden');
-
-loadGames();
-
+  $('loginPanel').classList.add('hidden');
+  $('dashboard').classList.remove('hidden');
+  loadGames();
 }
 
 async function checkLogin(){
-
-try{
-
-await api('/api/admin/me');
-
-showDashboard();
-
-}catch{}
-
+  try{
+    await api('/api/admin/me');
+    showDashboard();
+  }catch{}
 }
 
 $('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();
 
-e.preventDefault();
+  $('loginMessage').textContent='Signing in...';
 
-$('loginMessage').textContent='Signing in...';
+  try{
+    await api('/api/admin/login',{
+      method:'POST',
+      body:JSON.stringify({
+        password:$('password').value
+      })
+    });
 
-try{
+    $('password').value='';
+    $('loginMessage').textContent='';
+    showDashboard();
 
-await api('/api/admin/login',{
-method:'POST',
-body:JSON.stringify({
-password:$('password').value
-})
-});
-
-$('password').value='';
-
-$('loginMessage').textContent='';
-
-showDashboard();
-
-}catch(err){
-
-$('loginMessage').textContent=err.message;
-
-}
-
+  }catch(err){
+    $('loginMessage').textContent=err.message;
+  }
 });
 
 $('logout').addEventListener('click',async()=>{
-
-try{
-
-await api('/api/admin/logout',{
-method:'POST',
-body:'{}'
-});
-
-}finally{
-
-$('dashboard').classList.add('hidden');
-
-$('loginPanel').classList.remove('hidden');
-
-}
-
+  try{
+    await api('/api/admin/logout',{
+      method:'POST',
+      body:'{}'
+    });
+  }finally{
+    $('dashboard').classList.add('hidden');
+    $('loginPanel').classList.remove('hidden');
+  }
 });
 
 function resetForm(){
-
-$('gameForm').reset();
-
-$('gameId').value='';
-
-$('formTitle').textContent='Add a Game';
-
-$('cancelEdit').classList.add('hidden');
-
-$('charCount').textContent='0';
-
+  $('gameForm').reset();
+  $('gameId').value='';
+  $('formTitle').textContent='Add a Game';
+  $('cancelEdit').classList.add('hidden');
+  $('charCount').textContent='0';
 }
 
 $('cancelEdit').addEventListener('click',resetForm);
 
-// CHARACTER COUNTER
-
 $('description').addEventListener('input',()=>{
-
-$('charCount').textContent=$('description').value.length;
-
+  $('charCount').textContent=$('description').value.length;
 });
 
 // SAVE GAME
 
 $('gameForm').addEventListener('submit',async e=>{
+  e.preventDefault();
 
-e.preventDefault();
+  const id=$('gameId').value;
 
-const id=$('gameId').value;
+  const game={
+    name:$('name').value,
+    family:$('family').value,
+    category:$('category').value,
+    version:$('version').value,
+    image:$('image').value,
+    screenshot1:$('screenshot1').value,
+    screenshot2:$('screenshot2').value,
+    sign_up_bonus:$('bonus').value,
+    min_withdrawal:$('withdrawal').value,
+    description:$('description').value,
+    download_url:$('download').value
+  };
 
-const game={
+  $('formMessage').textContent='Saving...';
 
-name:$('name').value,
+  try{
+    await api(id?`/api/admin/games/${id}`:'/api/admin/games',{
+      method:id?'PUT':'POST',
+      body:JSON.stringify(game)
+    });
 
-family:$('family').value,
+    $('formMessage').textContent='Saved successfully.';
+    resetForm();
+    await loadGames();
 
-category:$('category').value,
-
-version:$('version').value,
-
-image:$('image').value,
-
-screenshot1:$('screenshot1').value,
-
-screenshot2:$('screenshot2').value,
-
-sign_up_bonus:$('bonus').value,
-
-min_withdrawal:$('withdrawal').value,
-
-description:$('description').value,
-
-download_url:$('download').value
-
-};
-
-$('formMessage').textContent='Saving...';
-
-try{
-
-await api(id?`/api/admin/games/${id}`:'/api/admin/games',{
-
-method:id?'PUT':'POST',
-
-body:JSON.stringify(game)
-
-});
-
-$('formMessage').textContent='Saved successfully.';
-
-resetForm();
-
-await loadGames();
-
-}catch(err){
-
-$('formMessage').textContent=err.message;
-
-}
-
+  }catch(err){
+    $('formMessage').textContent=err.message;
+  }
 });
 
 // LOAD GAMES
 
 async function loadGames(){
-
-try{
-
-games=await api('/api/games');
-
-renderGames();
-
-}catch(err){
-
-$('gameList').textContent=err.message;
-
-}
-
+  try{
+    games=await api('/api/games');
+    renderGames();
+    populateSeoGames();
+  }catch(err){
+    $('gameList').textContent=err.message;
+    $('seoGame').innerHTML='<option value="">Unable to load games</option>';
+  }
 }
 
 // DISPLAY GAMES
 
 function renderGames(){
+  if(!games.length){
+    $('gameList').textContent='No games added yet.';
+    return;
+  }
 
-if(!games.length){
-
-$('gameList').textContent='No games added yet.';
-
-return;
-
-}
-
-$('gameList').innerHTML=games.map(g=>`
-
-<article class="game-row">
-
-<strong>${esc(g.name)}</strong>
-
-<p class="muted">
-
-${esc(g.family||'')} ·
-${esc(g.category)} ·
-${esc(g.version||'No version')}
-
-</p>
-
-<div class="actions">
-
-<button type="button" data-edit="${g.id}" class="secondary">
-Edit
-</button>
-
-<button type="button" data-delete="${g.id}" class="danger">
-Delete
-</button>
-
-</div>
-
-</article>
-
-`).join('');
-
+  $('gameList').innerHTML=games.map(g=>`
+    <article class="game-row">
+      <strong>${esc(g.name)}</strong>
+      <p class="muted">
+        ${esc(g.family||'')} ·
+        ${esc(g.category)} ·
+        ${esc(g.version||'No version')}
+      </p>
+      <div class="actions">
+        <button type="button" data-edit="${g.id}" class="secondary">Edit</button>
+        <button type="button" data-delete="${g.id}" class="danger">Delete</button>
+      </div>
+    </article>
+  `).join('');
 }
 
 // EDIT AND DELETE
 
 $('gameList').addEventListener('click',async e=>{
+  const edit=e.target.dataset.edit;
+  const del=e.target.dataset.delete;
 
-const edit=e.target.dataset.edit;
+  if(edit){
+    const g=games.find(x=>String(x.id)===edit);
+    if(!g)return;
 
-const del=e.target.dataset.delete;
+    $('gameId').value=g.id;
+    $('name').value=g.name;
+    $('family').value=g.family||'';
+    $('category').value=g.category;
+    $('version').value=g.version||'';
+    $('image').value=g.image||'';
+    $('screenshot1').value=g.screenshot1||'';
+    $('screenshot2').value=g.screenshot2||'';
+    $('bonus').value=g.sign_up_bonus||'';
+    $('withdrawal').value=g.min_withdrawal||'';
+    $('description').value=g.description;
+    $('charCount').textContent=$('description').value.length;
+    $('download').value=g.download_url;
 
-if(edit){
+    $('formTitle').textContent='Edit Game';
+    $('cancelEdit').classList.remove('hidden');
 
-const g=games.find(x=>String(x.id)===edit);
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
 
-if(!g)return;
+  if(del){
+    const g=games.find(x=>String(x.id)===del);
 
-$('gameId').value=g.id;
+    if(!g||!confirm(`Delete ${g.name}? This cannot be undone.`))return;
 
-$('name').value=g.name;
+    try{
+      await api(`/api/admin/games/${del}`,{
+        method:'DELETE'
+      });
 
-$('family').value=g.family||'';
+      await loadGames();
 
-$('category').value=g.category;
-
-$('version').value=g.version||'';
-
-$('image').value=g.image||'';
-
-$('screenshot1').value=g.screenshot1||'';
-
-$('screenshot2').value=g.screenshot2||'';
-
-$('bonus').value=g.sign_up_bonus||'';
-
-$('withdrawal').value=g.min_withdrawal||'';
-
-$('description').value=g.description;
-
-$('charCount').textContent=$('description').value.length;
-
-$('download').value=g.download_url;
-
-$('formTitle').textContent='Edit Game';
-
-$('cancelEdit').classList.remove('hidden');
-
-window.scrollTo({
-top:0,
-behavior:'smooth'
+    }catch(err){
+      alert(err.message);
+    }
+  }
 });
 
+// =================================
+// SEO MASTER TOOL
+// =================================
+
+function populateSeoGames(){
+  const selected=$('seoGame').value;
+
+  $('seoGame').innerHTML=
+    '<option value="">Select a game</option>'+
+    games.map(g=>`
+      <option value="${g.id}">${esc(g.name)}</option>
+    `).join('');
+
+  if(games.some(g=>String(g.id)===selected)){
+    $('seoGame').value=selected;
+  }
 }
 
-if(del){
+$('seoGame').addEventListener('change',async()=>{
+  const id=$('seoGame').value;
 
-const g=games.find(x=>String(x.id)===del);
+  $('seoMessage').textContent='';
+  $('seoEditor').classList.add('hidden');
 
-if(!g||!confirm(`Delete ${g.name}? This cannot be undone.`))return;
+  if(!id)return;
 
-try{
+  $('seoMessage').textContent='Loading SEO details...';
 
-await api(`/api/admin/games/${del}`,{
-method:'DELETE'
+  try{
+    const seo=await api(
+      `/api/admin/seo?game_id=${encodeURIComponent(id)}`
+    );
+
+    $('seoTitle').value=seo.seo_title||'';
+    $('metaDescription').value=seo.meta_description||'';
+    $('focusKeyword').value=seo.focus_keyword||'';
+    $('relatedKeywords').value=seo.related_keywords||'';
+
+    $('seoEditor').classList.remove('hidden');
+    $('seoMessage').textContent='SEO details loaded.';
+
+    updateSeoPreview();
+
+  }catch(err){
+    $('seoMessage').textContent=err.message;
+  }
 });
 
-await loadGames();
+// GOOGLE PREVIEW
 
-}catch(err){
+function updateSeoPreview(){
+  const id=$('seoGame').value;
+  const game=games.find(g=>String(g.id)===id);
 
-alert(err.message);
+  if(!game)return;
 
+  const title=$('seoTitle').value.trim()||
+    `${game.name} Download | ${game.family||'Game'} Game | Allyono Game Store 4U`;
+
+  const description=$('metaDescription').value.trim()||
+    'Explore game information and download details.';
+
+  $('previewTitle').textContent=title;
+  $('previewDescription').textContent=description;
+  $('previewUrl').textContent=
+    'allyonogamestore4u.com/game/'+
+    game.name.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+
+  $('titleCount').textContent=$('seoTitle').value.length;
+  $('metaCount').textContent=$('metaDescription').value.length;
+
+  calculateSeoScore();
 }
 
+['seoTitle','metaDescription','focusKeyword','relatedKeywords'].forEach(id=>{
+  $(id).addEventListener('input',updateSeoPreview);
+});
+
+// SEO SCORE
+
+function calculateSeoScore(){
+  const title=$('seoTitle').value.trim();
+  const description=$('metaDescription').value.trim();
+  const keyword=$('focusKeyword').value.trim();
+  const related=$('relatedKeywords').value.trim();
+
+  let score=0;
+  const checks=[];
+
+  function check(condition,points,good,bad){
+    if(condition){
+      score+=points;
+      checks.push(`<div class="seo-check good">✓ ${good}</div>`);
+    }else{
+      checks.push(`<div class="seo-check bad">! ${bad}</div>`);
+    }
+  }
+
+  check(
+    title.length>=30&&title.length<=60,
+    20,
+    'SEO Title length looks good.',
+    'SEO Title: Aim for 30–60 characters.'
+  );
+
+  check(
+    description.length>=120&&description.length<=160,
+    20,
+    'Meta Description length looks good.',
+    'Meta Description: Aim for 120–160 characters.'
+  );
+
+  check(
+    keyword.length>=3,
+    15,
+    'Focus Keyword added.',
+    'Add a Focus Keyword.'
+  );
+
+  check(
+    keyword&&title.toLowerCase().includes(keyword.toLowerCase()),
+    15,
+    'Focus Keyword appears in title.',
+    'Include the Focus Keyword naturally in the title.'
+  );
+
+  check(
+    keyword&&description.toLowerCase().includes(keyword.toLowerCase()),
+    15,
+    'Focus Keyword appears in description.',
+    'Include the Focus Keyword naturally in description.'
+  );
+
+  check(
+    related.split(',').filter(x=>x.trim()).length>=2,
+    15,
+    'Related Keywords added.',
+    'Add at least 2 related keywords.'
+  );
+
+  $('seoScore').textContent=score;
+  $('seoChecklist').innerHTML=checks.join('');
+
+  $('scoreMessage').textContent=
+    score>=80?'Good basic SEO setup.':
+    score>=50?'Some improvements are still needed.':
+    'Complete the SEO fields to improve this score.';
 }
 
+// SAVE SEO
+
+$('saveSeo').addEventListener('click',async()=>{
+  const id=$('seoGame').value;
+
+  if(!id){
+    $('seoMessage').textContent='Please select a game first.';
+    return;
+  }
+
+  const data={
+    game_id:Number(id),
+    seo_title:$('seoTitle').value,
+    meta_description:$('metaDescription').value,
+    focus_keyword:$('focusKeyword').value,
+    related_keywords:$('relatedKeywords').value
+  };
+
+  $('seoMessage').textContent='Saving SEO details...';
+
+  try{
+    await api('/api/admin/seo',{
+      method:'POST',
+      body:JSON.stringify(data)
+    });
+
+    $('seoMessage').textContent=
+      '✓ SEO details saved successfully!';
+
+  }catch(err){
+    $('seoMessage').textContent=err.message;
+  }
+});
+
+// CLEAR SEO FIELDS
+
+$('clearSeo').addEventListener('click',()=>{
+  if(!confirm('Clear all SEO fields for this game?'))return;
+
+  $('seoTitle').value='';
+  $('metaDescription').value='';
+  $('focusKeyword').value='';
+  $('relatedKeywords').value='';
+
+  updateSeoPreview();
+
+  $('seoMessage').textContent=
+    'Fields cleared. Click Save SEO to save the changes.';
 });
 
 checkLogin();
-
 </script>
 
 </body>
