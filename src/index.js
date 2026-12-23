@@ -403,8 +403,9 @@ a {
 }
 
 .article-content h3 {
-  color: #263d30;
+  color: #087b45;
   font-size: 17px;
+  font-weight: 800;
   margin: 18px 0 7px;
 }
 
@@ -477,8 +478,7 @@ a {
   .game-title {
     font-size: 19px;
   }
-
-  .game-logo {
+    .game-logo {
     width: 68px;
     height: 68px;
   }
@@ -487,14 +487,17 @@ a {
     padding: 13px;
   }
 }
+
 /* Dark section headings */
 .section-title {
-  color: #173b2b !important;
+  color: #087b45 !important;
   font-weight: 800;
-}/* Footer design */
+}
+
+/* Footer design */
 .footer {
-  background: #15251c;
-  color: #ffffff;
+  background: #123d2a;
+  color: #eaf5ee;
   padding: 28px 16px;
   margin-top: 30px;
 }
@@ -513,7 +516,7 @@ a {
 
 .footer p,
 .footer a {
-  color: #dce8df;
+  color: #eaf5ee;
 }
 
 .footer a {
@@ -528,52 +531,81 @@ a {
   margin-top: 20px;
 }
 
+/* Reviews */
+.review-summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.review-stars {
+  color: #e5a400;
+  letter-spacing: 2px;
+  font-size: 20px;
+}
+
+.review-form {
+  display: grid;
+  gap: 10px;
+}
+
+.review-form input,
+.review-form textarea,
+.review-form select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d5e2da;
+  border-radius: 9px;
+  font: inherit;
+}
+
+.review-form button {
+  border: 0;
+  border-radius: 9px;
+  padding: 12px 18px;
+  background: #087b45;
+  color: #fff;
+  font-weight: 700;
+}
+
+.review-item {
+  border-top: 1px solid #e6eee9;
+  padding: 13px 0;
+}
+
+.review-item strong {
+  color: #173b2b;
+}
+
+/* Categories */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.category-card {
+  display: block;
+  background: #eff8f2;
+  border: 1px solid #d8ecdf;
+  border-radius: 10px;
+  padding: 13px;
+  color: #087b45;
+  font-weight: 700;
+}
+
+@media (min-width: 650px) {
+  .category-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 650px) {
   .footer-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-}
-/* About This Game Article Design */
-.article-content {
-  font-size: 15px;
-  line-height: 1.85;
-  color: #34423a;
-  overflow-wrap: anywhere;
-}
-
-.article-content h2 {
-  font-size: 20px;
-  color: #087b45;
-  margin: 22px 0 10px;
-  padding-bottom: 8px;
-  border-bottom: 2px solid #e3f2e9;
-}
-
-.article-content h3 {
-  font-size: 17px;
-  color: #176b42;
-  margin: 18px 0 8px;
-}
-
-.article-content p {
-  margin: 0 0 15px;
-}
-
-.article-content ul {
-  padding-left: 22px;
-  margin: 8px 0 16px;
-}
-
-.article-content li {
-  margin-bottom: 8px;
-}
-
-.article-content strong {
-  color: #087b45;
-}
-
-.article-content h2:first-child {
-  margin-top: 5px;
 }
 
 </style>
@@ -593,6 +625,7 @@ function shortText(value, max = 260) {
   return (lastSpace > 150 ? cut.slice(0, lastSpace) : cut)
     .replace(/[.,;:!?-]+$/, '') + '...';
 }
+
 function gameHtml(game, url, allGames = []) {
   const name = esc(game.name);
   const family = esc(game.family || 'Game');
@@ -749,49 +782,35 @@ function gameHtml(game, url, allGames = []) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(metaDescription)}">
-  <meta name="robots" content="index,follow">
   <link rel="canonical" href="${esc(canonical)}">
-
-  <meta property="og:type" content="website">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(metaDescription)}">
+  <meta property="og:type" content="website">
   <meta property="og:url" content="${esc(canonical)}">
   ${image ? `<meta property="og:image" content="${esc(image)}">` : ''}
-
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="${esc(title)}">
-  <meta name="twitter:description" content="${esc(metaDescription)}">
-
-  <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>
-
+  <script type="application/ld+json">${JSON.stringify(schema)}</script>
   ${pageStyle()}
 </head>
-
 <body>
 
 <header class="site-header">
-  <div class="container">
-    <a href="/" style="color:white;font-weight:bold;font-size:19px;">
-      🎮 ${SITE_NAME}
-    </a>
-    <nav style="margin-top:8px;">
-      <a href="/">Home</a> |
-      <a href="/all-yono-games.html">All Games</a> |
-      <a href="${TELEGRAM_URL}" target="_blank" rel="noopener noreferrer">Telegram</a>
-    </nav>
-  </div>
+  <strong>🎮 ${SITE_NAME}</strong>
+  <nav>
+    <a href="/">Home</a> |
+    <a href="/all-yono-games.html">All Games</a> |
+    <a href="${TELEGRAM_URL}" target="_blank">Telegram</a>
+  </nav>
 </header>
 
 <main class="container">
 
   <section class="game-hero">
     ${image
-      ? `<img class="game-logo" src="${esc(image)}" alt="${name}" loading="eager">`
-      : '<div class="game-logo" style="display:grid;place-items:center;font-size:35px;">🎮</div>'}
-
+      ? `<img class="game-logo" src="${esc(image)}" alt="${name}">`
+      : '<div class="game-logo">🎮</div>'}
     <div>
       <h1 class="game-title">${name}</h1>
       <div class="game-subtitle">${family} Games · ${category}</div>
@@ -836,11 +855,11 @@ function gameHtml(game, url, allGames = []) {
     </div>
   `}
 
+  ${informationHtml}
+
   ${relatedHtml}
 
-${informationHtml}
-
-${screenshotHtml}
+  ${screenshotHtml}
 
   <section class="content-section">
     <h2 class="section-title">About This Game</h2>
@@ -848,6 +867,124 @@ ${screenshotHtml}
       ${articleHtml}
     </div>
   </section>
+
+  <section class="content-section" id="ratings-reviews">
+    <h2 class="section-title">Ratings &amp; Reviews</h2>
+    <div class="review-summary">
+      <strong id="review-average">No ratings yet</strong>
+      <span class="review-stars" id="review-stars">☆☆☆☆☆</span>
+      <span id="review-count">0 reviews</span>
+    </div>
+
+    <form class="review-form" id="review-form">
+      <input name="reviewer_name" maxlength="50" placeholder="Your name" required>
+      <select name="rating" required aria-label="Choose a star rating">
+        <option value="">Select rating</option>
+        <option value="5">5 - Excellent</option>
+        <option value="4">4 - Very good</option>
+        <option value="3">3 - Good</option>
+        <option value="2">2 - Fair</option>
+        <option value="1">1 - Poor</option>
+      </select>
+      <textarea name="review_text" rows="4" maxlength="800" placeholder="Write your review" required></textarea>
+      <button type="submit">Submit Review</button>
+      <p id="review-message" aria-live="polite"></p>
+    </form>
+
+    <div id="review-list"><p>Loading reviews...</p></div>
+  </section>
+
+  <section class="content-section">
+    <h2 class="section-title">Game Categories</h2>
+    <div class="category-grid">
+      <a class="category-card" href="/category/yono-games">Yono Games</a>
+      <a class="category-card" href="/category/diwa-games">Diwa Games</a>
+      <a class="category-card" href="/category/highest-reward-games">Highest Reward Games</a>
+      <a class="category-card" href="/category/highest-bonus-games">Highest Bonus Games</a>
+    </div>
+  </section>
+
+  <script>
+  (() => {
+    const gameId = ${Number(game.id)};
+    const form = document.getElementById('review-form');
+    const message = document.getElementById('review-message');
+    const list = document.getElementById('review-list');
+    const stars = value => '★'.repeat(Math.round(value)) + '☆'.repeat(5 - Math.round(value));
+
+    async function loadReviews() {
+      try {
+        const response = await fetch('/api/reviews?game_id=' + gameId);
+        const data = await response.json();
+
+        if (!response.ok) throw new Error(data.error || 'Could not load reviews');
+
+        document.getElementById('review-average').textContent =
+          data.count ? data.average.toFixed(1) + ' / 5' : 'No ratings yet';
+
+        document.getElementById('review-stars').textContent =
+          data.count ? stars(data.average) : '☆☆☆☆☆';
+
+        document.getElementById('review-count').textContent =
+          data.count + (data.count === 1 ? ' review' : ' reviews');
+
+        list.replaceChildren();
+
+        if (!data.reviews.length) {
+          list.textContent = 'Be the first to review this game.';
+          return;
+        }
+
+        data.reviews.forEach(review => {
+          const item = document.createElement('div');
+          item.className = 'review-item';
+
+          const heading = document.createElement('strong');
+          heading.textContent = review.reviewer_name + ' · ' + stars(review.rating);
+
+          const body = document.createElement('p');
+          body.textContent = review.review_text;
+
+          const date = document.createElement('small');
+          date.textContent = new Date(review.created_at * 1000).toLocaleDateString();
+
+          item.append(heading, body, date);
+          list.append(item);
+        });
+      } catch (error) {
+        list.textContent = error.message;
+      }
+    }
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      message.textContent = 'Submitting...';
+
+      const values = Object.fromEntries(new FormData(form).entries());
+      values.game_id = gameId;
+
+      try {
+        const response = await fetch('/api/reviews', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(values)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) throw new Error(data.error || 'Could not submit review');
+
+        form.reset();
+        message.textContent = 'Thank you! Your review has been submitted.';
+        await loadReviews();
+      } catch (error) {
+        message.textContent = error.message;
+      }
+    });
+
+    loadReviews();
+  })();
+  </script>
 
   <div class="telegram-box">
     <h3>Join Our Telegram Channel</h3>
@@ -884,6 +1021,7 @@ function xmlEscape(value) {
     "'": '&apos;'
   }[ch]));
 }
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -902,6 +1040,118 @@ export default {
         return json(results);
       } catch {
         return json({ error: 'Unable to load games.' }, 500);
+      }
+    }
+
+    // PUBLIC GAME REVIEWS
+    if (path === '/api/reviews' && request.method === 'GET') {
+      const gameId = Number(url.searchParams.get('game_id'));
+
+      if (!Number.isSafeInteger(gameId) || gameId < 1) {
+        return json({ error: 'Invalid game ID' }, 400);
+      }
+
+      try {
+        const { results = [] } = await env.DB.prepare(
+          `SELECT reviewer_name, rating, review_text, created_at
+           FROM game_reviews
+           WHERE game_id = ?
+           ORDER BY created_at DESC
+           LIMIT 100`
+        ).bind(gameId).all();
+
+        const count = results.length;
+        const average = count
+          ? results.reduce((sum, item) => sum + Number(item.rating), 0) / count
+          : 0;
+
+        return json({ count, average, reviews: results });
+      } catch {
+        return json({ error: 'Unable to load reviews.' }, 500);
+      }
+    }
+
+    if (path === '/api/reviews' && request.method === 'POST') {
+      if (!sameOrigin(request, url)) {
+        return json({ error: 'Invalid origin' }, 403);
+      }
+
+      let body;
+
+      try {
+        body = await request.json();
+      } catch {
+        return json({ error: 'Invalid request' }, 400);
+      }
+
+      const gameId = Number(body.game_id);
+      const reviewerName = String(body.reviewer_name || '').trim();
+      const reviewText = String(body.review_text || '').trim();
+      const rating = Number(body.rating);
+
+      if (
+        !Number.isSafeInteger(gameId) ||
+        gameId < 1 ||
+        reviewerName.length < 2 ||
+        reviewerName.length > 50 ||
+        reviewText.length < 5 ||
+        reviewText.length > 800 ||
+        !Number.isInteger(rating) ||
+        rating < 1 ||
+        rating > 5
+      ) {
+        return json({
+          error: 'Enter a name, choose 1–5 stars, and write a review of 5–800 characters.'
+        }, 400);
+      }
+
+      try {
+        const game = await env.DB.prepare(
+          'SELECT id FROM games WHERE id = ?'
+        ).bind(gameId).first();
+
+        if (!game) {
+          return json({ error: 'Game not found.' }, 404);
+        }
+
+        const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+        const agent = request.headers.get('User-Agent') || '';
+
+        const bytes = await crypto.subtle.digest(
+          'SHA-256',
+          new TextEncoder().encode(ip + '|' + agent)
+        );
+
+        const reviewerKey = Array.from(new Uint8Array(bytes))
+          .map(byte => byte.toString(16).padStart(2, '0'))
+          .join('');
+
+        await env.DB.prepare(
+          `INSERT INTO game_reviews
+          (game_id, reviewer_name, rating, review_text, reviewer_key)
+          VALUES (?, ?, ?, ?, ?)`
+        ).bind(
+          gameId,
+          reviewerName,
+          rating,
+          reviewText,
+          reviewerKey
+        ).run();
+
+        return json({ ok: true }, 201);
+
+      } catch (error) {
+        if (
+          String(error && error.message || '')
+            .toLowerCase()
+            .includes('unique')
+        ) {
+          return json({
+            error: 'A review from this device/network has already been submitted for this game.'
+          }, 409);
+        }
+
+        return json({ error: 'Could not save your review.' }, 500);
       }
     }
 
@@ -1226,7 +1476,11 @@ Sitemap: ${url.origin}/sitemap.xml
           '/all-yono-games.html',
           '/contact.html',
           '/copyright.html',
-          '/privacy.html'
+          '/privacy.html',
+          '/category/yono-games',
+          '/category/diwa-games',
+          '/category/highest-reward-games',
+          '/category/highest-bonus-games'
         ];
 
         const staticUrls = staticPaths.map(item => `
@@ -1267,6 +1521,112 @@ Sitemap: ${url.origin}/sitemap.xml
         });
       } catch {
         return new Response('Sitemap error', { status: 500 });
+      }
+    }
+
+    // GAME CATEGORY PAGES
+    const categoryMatch = path.match(
+      /^\/category\/(yono-games|diwa-games|highest-reward-games|highest-bonus-games)\/?$/
+    );
+
+    if (categoryMatch && request.method === 'GET') {
+      try {
+        const { results = [] } = await env.DB.prepare(
+          `SELECT id, name, family, category, image, sign_up_bonus, description
+           FROM games ORDER BY id DESC`
+        ).all();
+
+        const slug = categoryMatch[1];
+
+        const amount = value => {
+          const nums = String(value || '').match(/\d+(?:\.\d+)?/g) || [];
+          return nums.length ? Math.max(...nums.map(Number)) : 0;
+        };
+
+        let heading = '';
+        let games = results;
+
+        if (slug === 'yono-games') {
+          heading = 'Yono Games';
+          games = results.filter(g =>
+            String(g.family).toLowerCase() === 'yono'
+          );
+        }
+
+        if (slug === 'diwa-games') {
+          heading = 'Diwa Games';
+          games = results.filter(g =>
+            String(g.family).toLowerCase() === 'diwa'
+          );
+        }
+
+        if (slug === 'highest-bonus-games') {
+          heading = 'Highest Bonus Games';
+          games = results
+            .filter(g => amount(g.sign_up_bonus) > 0)
+            .sort((a, b) => amount(b.sign_up_bonus) - amount(a.sign_up_bonus));
+        }
+
+        if (slug === 'highest-reward-games') {
+          heading = 'Highest Reward Games';
+          games = results.filter(g =>
+            /reward/i.test(String(g.description || ''))
+          );
+        }
+
+        const cards = games.map(g => `
+          <a class="more-game-card" href="${gamePath(g)}">
+            ${safeLink(g.image)
+              ? `<img src="${esc(safeLink(g.image))}" alt="${esc(g.name)}" loading="lazy">`
+              : '🎮'}
+            <strong>${esc(g.name)}</strong>
+            <span>${esc(g.sign_up_bonus || '')}</span>
+          </a>
+        `).join('');
+
+        const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${heading} | ${SITE_NAME}</title>
+  <meta name="description" content="Browse ${heading} with game details and download information.">
+  <link rel="canonical" href="${url.origin}${path}">
+  ${pageStyle()}
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="/" style="color:white;font-weight:bold">🎮 ${SITE_NAME}</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="content-section">
+      <h1 class="section-title">${heading}</h1>
+      <div class="more-games-grid">
+        ${cards || '<p>No games are currently listed in this category.</p>'}
+      </div>
+    </section>
+
+    <div class="telegram-box">
+      <a class="telegram-button" href="${TELEGRAM_URL}">Join Telegram</a>
+    </div>
+  </main>
+
+  ${footer(url.origin)}
+</body>
+</html>`;
+
+        return new Response(html, {
+          headers: {
+            'Content-Type': 'text/html; charset=utf-8',
+            'Cache-Control': 'public, max-age=300'
+          }
+        });
+
+      } catch {
+        return new Response('Unable to load category', { status: 500 });
       }
     }
 
@@ -1341,7 +1701,7 @@ Sitemap: ${url.origin}/sitemap.xml
             'Cache-Control': 'public, max-age=300'
           }
         });
-      } catch {
+              } catch {
         return new Response('Unable to load game page', {
           status: 500
         });
@@ -1352,3 +1712,5 @@ Sitemap: ${url.origin}/sitemap.xml
     return env.ASSETS.fetch(request);
   }
 };
+
+   
