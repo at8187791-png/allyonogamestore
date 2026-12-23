@@ -797,7 +797,12 @@ function gameHtml(game, url, allGames = []) {
 <body>
 
 <header class="site-header">
-  <strong>🎮 ${SITE_NAME}</strong>
+  <a href="/" style="display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:bold;">
+  <img src="https://allyonogamestore4u.com/allyono-logo.svg"
+       alt="Allyono Game Store 4U Logo"
+       style="width:42px;height:42px;object-fit:contain;">
+  <span>${SITE_NAME}</span>
+</a>
   <nav>
     <a href="/">Home</a> |
     <a href="/all-yono-games.html">All Games</a> |
