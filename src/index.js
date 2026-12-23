@@ -1383,8 +1383,8 @@ export default {
             `INSERT INTO games
             (name, family, category, version, image, screenshot1, screenshot2,
             description, download_url, sign_up_bonus,
-            min_withdrawal, created_at, updated_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+            min_withdrawal, apk_size, created_at, updated_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
           ).bind(
             game.name.trim(),
             game.family.trim(),
@@ -1397,6 +1397,7 @@ export default {
             game.download_url.trim(),
             (game.sign_up_bonus || '').trim(),
             (game.min_withdrawal || '').trim(),
+            (game.apk_size || '').trim(),
             now,
             now
           ).run();
@@ -1454,7 +1455,7 @@ export default {
             `UPDATE games SET
             name=?, family=?, category=?, version=?,
             image=?, screenshot1=?, screenshot2=?, description=?, download_url=?,
-            sign_up_bonus=?, min_withdrawal=?, updated_at=?
+            sign_up_bonus=?, min_withdrawal=?, apk_size=?, updated_at=?
             WHERE id=?`
           ).bind(
             game.name.trim(),
@@ -1468,7 +1469,8 @@ export default {
             game.download_url.trim(),
             (game.sign_up_bonus || '').trim(),
             (game.min_withdrawal || '').trim(),
-            Math.floor(Date.now() / 1000),
+(game.apk_size || '').trim(),
+Math.floor(Date.now() / 1000),
             Number(match[1])
           ).run();
 
