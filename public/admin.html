@@ -165,7 +165,10 @@ Image URLs must be publicly accessible http/https links.
 <label for="withdrawal">Minimum Withdrawal</label>
 <input id="withdrawal" maxlength="100" placeholder="Only if verified">
 </div>
-
+<div class="field">
+  <label for="apkSize">APK Size</label>
+  <input id="apkSize" maxlength="30" placeholder="Example: 25 MB">
+</div>
 <div class="field">
 
 <label for="description">Article Description *</label>
@@ -419,7 +422,8 @@ $('gameForm').addEventListener('submit',async e=>{
     screenshot2:$('screenshot2').value,
     sign_up_bonus:$('bonus').value,
     min_withdrawal:$('withdrawal').value,
-    description:$('description').value,
+apk_size:$('apkSize').value,
+description:$('description').value,
     download_url:$('download').value
   };
 
@@ -497,6 +501,7 @@ $('gameList').addEventListener('click',async e=>{
     $('screenshot2').value=g.screenshot2||'';
     $('bonus').value=g.sign_up_bonus||'';
     $('withdrawal').value=g.min_withdrawal||'';
+    $('apkSize').value=g.apk_size||'';
     $('description').value=g.description;
     $('charCount').textContent=$('description').value.length;
     $('download').value=g.download_url;
