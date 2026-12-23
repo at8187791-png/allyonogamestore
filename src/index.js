@@ -280,12 +280,14 @@ function gameHtml(game, url, allGames = []) {
   const description = String(game.description || '').trim() ||
     `${game.name} is listed in the ${game.family || 'Game'} games collection on ${SITE_NAME}. Explore game information and download details.`;
 
-  const title = `${game.name} Download | ${game.family || 'Game'} Game | ${SITE_NAME}`;
+  const title = String(game.seo_title || '').trim() ||
+    `${game.name} Download | ${game.family || 'Game'} Game | ${SITE_NAME}`;
 
-  const metaDescription = shortText(
-  description.replace(/#{1,6}\s*/g, '').replace(/\s+/g, ' ').trim(),
-  155
-);
+  const metaDescription = String(game.meta_description || '').trim() ||
+    shortText(
+      description.replace(/#{1,6}\s*/g, '').replace(/\s+/g, ' ').trim(),
+      155
+    );
 
   const relatedGames = allGames
     .filter(item => Number(item.id) !== Number(game.id))
@@ -551,6 +553,82 @@ export default {
         });
       }
 
+      // SEO MASTER TOOL - GET SEO DATA
+      if (path === '/api/admin/seo' && request.method === 'GET') {
+        const gameId = Number(url.searchParams.get('game_id'));
+
+        if (!gameId) {
+          return json({ error: 'Invalid game ID' }, 400);
+        }
+
+        try {
+          const seo = await env.DB.prepare(
+            'SELECT * FROM game_seo WHERE game_id = ?'
+          ).bind(gameId).first();
+
+          return json(seo || {
+            game_id: gameId,
+            seo_title: '',
+            meta_description: '',
+            focus_keyword: '',
+            related_keywords: ''
+          });
+        } catch {
+          return json({ error: 'Unable to load SEO data' }, 500);
+        }
+      }
+
+      // SEO MASTER TOOL - SAVE SEO DATA
+      if (path === '/api/admin/seo' && request.method === 'POST') {
+        let body;
+
+        try {
+          body = await request.json();
+        } catch {
+          return json({ error: 'Invalid request' }, 400);
+        }
+
+        const gameId = Number(body.game_id);
+
+        if (!gameId) {
+          return json({ error: 'Invalid game ID' }, 400);
+        }
+
+        try {
+          const game = await env.DB.prepare(
+            'SELECT id FROM games WHERE id = ?'
+          ).bind(gameId).first();
+
+          if (!game) {
+            return json({ error: 'Game not found' }, 404);
+          }
+
+          await env.DB.prepare(`
+            INSERT INTO game_seo
+            (game_id, seo_title, meta_description,
+             focus_keyword, related_keywords, updated_at)
+            VALUES (?, ?, ?, ?, ?, ?)
+            ON CONFLICT(game_id) DO UPDATE SET
+              seo_title = excluded.seo_title,
+              meta_description = excluded.meta_description,
+              focus_keyword = excluded.focus_keyword,
+              related_keywords = excluded.related_keywords,
+              updated_at = excluded.updated_at
+          `).bind(
+            gameId,
+            String(body.seo_title || '').trim(),
+            String(body.meta_description || '').trim(),
+            String(body.focus_keyword || '').trim(),
+            String(body.related_keywords || '').trim(),
+            Math.floor(Date.now() / 1000)
+          ).run();
+
+          return json({ ok: true });
+        } catch {
+          return json({ error: 'Unable to save SEO data' }, 500);
+        }
+      }
+
       // ADD GAME
       if (path === '/api/admin/games' && request.method === 'POST') {
         let game;
@@ -694,6 +772,10 @@ export default {
       if (match && request.method === 'DELETE') {
         try {
           await env.DB.prepare(
+            'DELETE FROM game_seo WHERE game_id=?'
+          ).bind(Number(match[1])).run();
+
+          await env.DB.prepare(
             'DELETE FROM games WHERE id=?'
           ).bind(Number(match[1])).run();
 
@@ -786,10 +868,14 @@ Sitemap: ${url.origin}/sitemap.xml
     if (gameRouteMatch && request.method === 'GET') {
       try {
         const { results = [] } = await env.DB.prepare(
-          `SELECT id, name, family, category, version,
-          image, screenshot1, screenshot2, description, download_url,
-          sign_up_bonus, min_withdrawal, created_at, updated_at
-          FROM games ORDER BY id DESC`
+          `SELECT games.*,
+          game_seo.seo_title,
+          game_seo.meta_description,
+          game_seo.focus_keyword,
+          game_seo.related_keywords
+          FROM games
+          LEFT JOIN game_seo ON games.id = game_seo.game_id
+          ORDER BY games.id DESC`
         ).all();
 
         const requestedPart = gameRouteMatch[1].toLowerCase();
