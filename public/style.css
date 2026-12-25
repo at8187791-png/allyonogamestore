@@ -106,3 +106,38 @@ main{padding:15px 14px 38px}
 .telegram-section{padding:17px;align-items:flex-start;flex-direction:column}
 .footer-links{gap:12px}
 }
+.seo-game-list{
+  margin:30px 0;
+  padding:22px 16px;
+  background:#fff;
+  border:1px solid #dcebe1;
+  border-radius:14px;
+}
+
+.seo-game-list h2{
+  color:#087443;
+  font-size:22px;
+  margin:0 0 10px;
+}
+
+.seo-game-list p{
+  color:#526b5a;
+  font-size:13px;
+  line-height:1.6;
+}
+
+.seo-game-list .seo-game-names{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:15px;
+}
+
+.seo-game-list .seo-game-names span{
+  color:#087443;
+  background:#e9f8ee;
+  border:1px solid #b9dfc5;
+  border-radius:20px;
+  padding:7px 11px;
+  font-size:12px;
+}
