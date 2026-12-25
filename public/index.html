@@ -47,12 +47,12 @@
 
 <div>
 
-<span class="eyebrow">YOUR GAME DISCOVERY HUB</span>
+<span class="eyebrow">ALL YONO DIWA GAME STORE</span>
 
-<h1>Find your next <em>favourite game</em></h1>
-
-<p>Browse the collection, explore game information and find available download options.</p>
-
+<h1>Download All New & Old Yono Games and Diwa Games</h1>
+<p class="seo-description">
+Download All Yono Games and Diwa Games from here. Explore New and Old Yono Games, Rummy Games, Latest Game Apps and Download Links in One Place.
+</p>
 <form class="search-wrap" id="search-form">
 
 <span aria-hidden="true">⌕</span>
@@ -64,8 +64,9 @@ placeholder="Search games..."
 aria-label="Search games">
 
 <button type="submit">Search</button>
-
 </form>
+
+<div id="seo-game-names" class="seo-game-names"></div>
 
 </div>
 
@@ -338,7 +339,18 @@ View details <span>→</span>
 
 }
 
+function renderSeoGameNames() {
+  const box = document.getElementById('seo-game-names');
+  if (!box) return;
 
+  box.innerHTML = '';
+
+  allGames.forEach(game => {
+    const span = document.createElement('span');
+    span.textContent = game.name;
+    box.appendChild(span);
+  });
+}
 async function load() {
 
 try {
@@ -354,7 +366,7 @@ const data = await r.json();
 if (!Array.isArray(data)) throw Error('Data');
 
 allGames = data;
-
+renderSeoGameNames();
 render();
 
 } catch(e) {
