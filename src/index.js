@@ -209,13 +209,86 @@ a {
 }
 
 .site-header {
-  background: #087b45;
-  color: #fff;
-  padding: 14px 16px;
+  background: #ffffff;
+  color: #25352c;
+  padding: 14px 25px;
+  border-bottom: 1px solid #e8eeee;
 }
 
 .site-header a {
+  color: #25352c;
+  text-decoration: none;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.brand img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+
+.brand b {
+  display: block;
+  font-size: 15px;
+  letter-spacing: 2px;
+  color: #68756e;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.main-nav a:last-child {
+  background: #087b45;
   color: #fff;
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    padding: 12px;
+  }
+
+  .brand {
+    font-size: 17px;
+  }
+
+  .brand img {
+    width: 48px;
+    height: 48px;
+  }
+
+  .brand b {
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+
+  .main-nav {
+    gap: 10px;
+    font-size: 12px;
+  }
+
+  .main-nav a:last-child {
+    padding: 10px;
+  }
 }
 
 .container {
@@ -841,17 +914,26 @@ function gameHtml(game, url, allGames = []) {
 <body>
 
 <header class="site-header">
-  <a href="/" style="display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:bold;">
-  <img src="https://allyonogamestore4u.com/allyono-logo.svg"
-       alt="Allyono Game Store 4U Logo"
-       style="width:42px;height:42px;object-fit:contain;">
-  <span>${SITE_NAME}</span>
-</a>
-  <nav>
-    <a href="/">Home</a> |
-    <a href="/all-yono-games.html">All Games</a> |
-    <a href="${TELEGRAM_URL}" target="_blank">Telegram</a>
-  </nav>
+  <div class="topbar">
+    <a href="/" class="brand">
+      <img
+        src="/allyono-logo.svg"
+        alt="Allyono Game Store 4U Logo"
+      >
+      <span>
+        Allyono
+        <b>GAME STORE 4U</b>
+      </span>
+    </a>
+
+    <nav class="main-nav">
+      <a href="/">Home</a>
+      <a href="/all-yono-games.html">All Games</a>
+      <a href="${TELEGRAM_URL}" target="_blank" rel="noopener">
+        Telegram ↗
+      </a>
+    </nav>
+  </div>
 </header>
 
 <main class="container">
