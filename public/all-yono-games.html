@@ -4,90 +4,268 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>All Yono Games – Yono & Diwa Games Information</title>
-  <meta name="description" content="Explore information about Yono Games and Diwa Games. Find game names, categories, features and updates in one place.">
+  <title>All Yono Games &amp; Diwa Games List | Allyono Game Store 4U</title>
+  <meta name="description" content="Explore the available Yono Games and Diwa Games list. Find new and previously listed games, compare app details, and visit individual game pages for download information.">
   <meta name="robots" content="index,follow">
-
+  <link rel="canonical" href="https://allyonogamestore4u.com/all-yono-games.html">
   <link rel="stylesheet" href="/style.css">
+
+  <style>
+    .directory-wrap { max-width: 1120px; margin: 0 auto; padding: 28px 18px 48px; }
+    .directory-hero { padding: 28px 22px; border-radius: 18px; background: #eaf7ef; margin-bottom: 26px; }
+    .directory-hero h1 { margin: 0 0 12px; color: #064b32; line-height: 1.2; }
+    .directory-hero p { margin: 0; line-height: 1.65; }
+    .directory-search { width: 100%; max-width: 560px; padding: 13px 15px; border: 1px solid #b8cfc2; border-radius: 10px; font: inherit; margin-top: 20px; background: #fff; color: #183b2d; }
+    .directory-section { margin: 30px 0; }
+    .directory-section h2 { color: #064b32; margin-bottom: 8px; }
+    .directory-intro { line-height: 1.6; margin: 0 0 16px; }
+    .directory-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .directory-card { display: flex; gap: 12px; align-items: center; padding: 14px; border: 1px solid #dce8e0; border-radius: 13px; background: #fff; color: inherit; text-decoration: none; min-width: 0; }
+    .directory-card:hover { border-color: #07804f; box-shadow: 0 3px 12px rgba(0,0,0,.07); }
+    .directory-card img { width: 58px; height: 58px; border-radius: 11px; object-fit: cover; flex: 0 0 58px; }
+    .directory-placeholder { width: 58px; height: 58px; border-radius: 11px; background: #e8f5ed; display: grid; place-items: center; font-size: 25px; flex: 0 0 58px; }
+    .directory-card strong { display: block; color: #064b32; overflow-wrap: anywhere; }
+    .directory-card small { display: block; margin-top: 5px; color: #52665b; line-height: 1.4; }
+    .directory-status { padding: 13px 15px; border-radius: 10px; background: #f2f6f3; color: #42574b; }
+    .directory-faq { padding: 17px 0; border-bottom: 1px solid #e0e8e2; }
+    .directory-faq h3 { margin: 0 0 7px; color: #064b32; }
+    .directory-faq p { margin: 0; line-height: 1.6; }
+    .directory-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+    .directory-links a { color: #067346; font-weight: 600; }
+    @media (max-width: 600px) {
+      .directory-wrap { padding: 20px 14px 36px; }
+      .directory-hero { padding: 22px 16px; }
+      .directory-grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
 
 <header class="site-header">
   <div class="topbar">
     <a class="brand" href="/">
-      <img src="/allyono-logo.svg" alt="Allyono Game Store" width="46" height="46">
-      <span class="brand-name">ALLYONO GAME STORE</span>
+      <img src="/allyono-logo.svg" alt="Allyono Game Store 4U" width="46" height="46">
+      <span class="brand-name">ALLYONO GAME STORE 4U</span>
     </a>
-    <nav class="main-nav">
+    <nav class="main-nav" aria-label="Main navigation">
       <a href="/">Home</a>
-      <a href="/all-yono-games.html">All Yono Games</a>
+      <a href="/all-yono-games.html" aria-current="page">All Yono Games</a>
       <a href="/#games-section">All Games</a>
     </nav>
   </div>
 </header>
 
-<main class="games-section">
+<main class="directory-wrap">
+  <section class="directory-hero">
+    <h1>All Yono Games &amp; Diwa Games List</h1>
+    <p>
+      Explore the Yono Games and Diwa Games currently listed on Allyono Game Store 4U.
+      Browse game names, categories and available app details, or open an individual game
+      page to check its latest information and download option. The list is updated as
+      games are added or changed on our website.
+    </p>
+    <label for="gameSearch"><strong>Search Yono and Diwa games</strong></label><br>
+    <input class="directory-search" id="gameSearch" type="search"
+      placeholder="Type a game name, e.g. Yono or Diwa..." autocomplete="off">
+  </section>
 
-  <h1>All Yono Games &amp; Diwa Games</h1>
+  <section class="directory-section" aria-labelledby="yono-heading">
+    <h2 id="yono-heading">All Yono Games</h2>
+    <p class="directory-intro">
+      Browse the Yono games available in our directory. Select a game to read its
+      individual page for details such as category, version, bonus information and
+      download availability.
+    </p>
+    <div id="yonoGames" class="directory-grid" aria-live="polite">
+      <p class="directory-status">Loading Yono games...</p>
+    </div>
+  </section>
 
-  <p>
-    Welcome to Allyono Game Store. Explore our information directory
-    covering Yono Games, Diwa Games, new game names, old game names,
-    categories and available game details.
-  </p>
+  <section class="directory-section" aria-labelledby="diwa-heading">
+    <h2 id="diwa-heading">All Diwa Games</h2>
+    <p class="directory-intro">
+      Find Diwa games listed on our website. Open a game page to review the information
+      currently provided for that app and check whether a download link is available.
+    </p>
+    <div id="diwaGames" class="directory-grid" aria-live="polite">
+      <p class="directory-status">Loading Diwa games...</p>
+    </div>
+  </section>
 
-  <h2>Yono Games Information</h2>
-  <p>
-    Find information about Yono Games, their names, categories and
-    features. Game availability and details may change over time.
-  </p>
+  <section class="directory-section" aria-labelledby="new-heading">
+    <h2 id="new-heading">Newly Added Yono &amp; Diwa Games</h2>
+    <p class="directory-intro">
+      This section shows recently added games from our directory. New listings may
+      include updated app names or details, so check each individual page before use.
+    </p>
+    <div id="newGames" class="directory-grid" aria-live="polite">
+      <p class="directory-status">Loading recently added games...</p>
+    </div>
+  </section>
 
-  <h2>Diwa Games Information</h2>
-  <p>
-    Explore information about Diwa Games and discover updates to
-    their names and categories.
-  </p>
+  <section class="directory-section" aria-labelledby="older-heading">
+    <h2 id="older-heading">Previously Added Yono &amp; Diwa Games</h2>
+    <p class="directory-intro">
+      Browse earlier listings that are still present in our game directory. A listing
+      does not guarantee that an app or its download link is still active; check its
+      individual page for the latest available information.
+    </p>
+    <div id="oldGames" class="directory-grid" aria-live="polite">
+      <p class="directory-status">Loading earlier listings...</p>
+    </div>
+  </section>
 
-  <h2>New Yono Games</h2>
-  <p>
-    This section covers information about newly reported Yono Games.
-    Details will be added after verification.
-  </p>
+  <section class="directory-section" aria-labelledby="about-heading">
+    <h2 id="about-heading">About Yono Games and Diwa Games</h2>
+    <p class="directory-intro">
+      Yono Games and Diwa Games are names used across different online game listings.
+      Individual apps can have different features, publishers, rules and availability.
+      Allyono Game Store 4U is an informational directory: we provide game descriptions
+      and links to individual listing pages, but we do not develop or operate the
+      third-party apps.
+    </p>
+    <p class="directory-intro">
+      Before downloading or using an app, review its publisher, permissions, terms,
+      payment and withdrawal conditions, and the laws that apply in your location.
+      Offers and app features can change without notice.
+    </p>
+    <div class="directory-links">
+      <a href="/category/yono-games">Yono Games Category</a>
+      <a href="/category/diwa-games">Diwa Games Category</a>
+      <a href="/#games-section">Browse All Games</a>
+    </div>
+  </section>
 
-  <h2>Old Yono Games</h2>
-  <p>
-    Explore information about previously known Yono Games and their
-    history.
-  </p>
-
-  <h2>Frequently Asked Questions</h2>
-
-  <h3>What are Yono Games?</h3>
-  <p>
-    Yono Games is a name used for a variety of online game titles.
-    Individual games may have different features and operators.
-  </p>
-
-  <h3>Does Allyono list every game?</h3>
-  <p>
-    We aim to expand our information directory over time.
-    Only verified information will be added.
-  </p>
-
-  <h3>Are all games available for download?</h3>
-  <p>
-    No. This website provides information, and availability depends
-    on the individual game's status and applicable rules.
-  </p>
-
+  <section class="directory-section" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Frequently Asked Questions</h2>
+    <div class="directory-faq">
+      <h3>Where can I find the Yono Games list?</h3>
+      <p>Use the All Yono Games section on this page. Select any listed game to open its individual details page.</p>
+    </div>
+    <div class="directory-faq">
+      <h3>Where can I find Diwa Games?</h3>
+      <p>Browse the All Diwa Games section above to see the Diwa games currently listed in our directory.</p>
+    </div>
+    <div class="directory-faq">
+      <h3>Can I download games from Allyono Game Store 4U?</h3>
+      <p>Individual game pages may provide a download link when one is available. Check the app details and publisher information before downloading.</p>
+    </div>
+    <div class="directory-faq">
+      <h3>Are all Yono and Diwa games listed here?</h3>
+      <p>No directory can guarantee that it contains every game. We display the Yono and Diwa games currently added to this website and update the list as our directory changes.</p>
+    </div>
+    <div class="directory-faq">
+      <h3>Why might a game or download link be unavailable?</h3>
+      <p>Availability can change if an app is updated, removed by its publisher, or its download link changes. Visit the individual game page for the latest information.</p>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer">
-  <p>© <span id="year"></span> Allyono Game Store. All rights reserved.</p>
+  <p>© <span id="year"></span> Allyono Game Store 4U. All rights reserved.</p>
 </footer>
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  const sections = {
+    yono: document.getElementById('yonoGames'),
+    diwa: document.getElementById('diwaGames'),
+    recent: document.getElementById('newGames'),
+    older: document.getElementById('oldGames')
+  };
+  let allGames = [];
+
+  function gameSlug(name) {
+    return String(name || '').toLowerCase().trim()
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'game';
+  }
+
+  function makeCard(game) {
+    const link = document.createElement('a');
+    link.className = 'directory-card';
+    link.href = '/game/' + gameSlug(game.name);
+
+    if (game.image && /^https?:\/\//i.test(game.image)) {
+      const img = document.createElement('img');
+      img.src = game.image;
+      img.alt = String(game.name || 'Game') + ' icon';
+      img.loading = 'lazy';
+      img.onerror = () => {
+        const placeholder = document.createElement('span');
+        placeholder.className = 'directory-placeholder';
+        placeholder.textContent = '🎮';
+        img.replaceWith(placeholder);
+      };
+      link.appendChild(img);
+    } else {
+      const placeholder = document.createElement('span');
+      placeholder.className = 'directory-placeholder';
+      placeholder.textContent = '🎮';
+      link.appendChild(placeholder);
+    }
+
+    const details = document.createElement('span');
+    const name = document.createElement('strong');
+    name.textContent = game.name || 'Game';
+    const meta = document.createElement('small');
+    const bits = [game.family, game.category, game.sign_up_bonus ? 'Bonus: ' + game.sign_up_bonus : '']
+      .filter(Boolean);
+    meta.textContent = bits.join(' · ') || 'View game details';
+    details.append(name, meta);
+    link.appendChild(details);
+    return link;
+  }
+
+  function renderList(container, games, emptyMessage) {
+    container.replaceChildren();
+    if (!games.length) {
+      const empty = document.createElement('p');
+      empty.className = 'directory-status';
+      empty.textContent = emptyMessage;
+      container.appendChild(empty);
+      return;
+    }
+    games.forEach(game => container.appendChild(makeCard(game)));
+  }
+
+  function applySearch() {
+    const term = document.getElementById('gameSearch').value.trim().toLowerCase();
+    const filtered = allGames.filter(game =>
+      [game.name, game.family, game.category].some(value =>
+        String(value || '').toLowerCase().includes(term)
+      )
+    );
+    const yono = filtered.filter(game => String(game.family || '').toLowerCase() === 'yono');
+    const diwa = filtered.filter(game => String(game.family || '').toLowerCase() === 'diwa');
+    const sorted = [...filtered].sort((a, b) =>
+      Number(b.created_at || 0) - Number(a.created_at || 0)
+    );
+    renderList(sections.yono, yono, term ? 'No matching Yono games found.' : 'No Yono games are currently listed.');
+    renderList(sections.diwa, diwa, term ? 'No matching Diwa games found.' : 'No Diwa games are currently listed.');
+    renderList(sections.recent, sorted.slice(0, 8), term ? 'No matching recently added games found.' : 'No recently added games are currently listed.');
+    renderList(sections.older, sorted.slice(8).reverse(), term ? 'No other matching games found.' : 'No earlier game listings are currently available.');
+  }
+
+  async function loadGames() {
+    try {
+      const response = await fetch('/api/games', { headers: { 'Accept': 'application/json' } });
+      if (!response.ok) throw new Error('Could not load game list');
+      const data = await response.json();
+      allGames = Array.isArray(data) ? data : [];
+      applySearch();
+    } catch (error) {
+      Object.values(sections).forEach(container => {
+        const message = document.createElement('p');
+        message.className = 'directory-status';
+        message.textContent = 'The game list could not be loaded right now. Please visit the homepage to browse available games.';
+        container.replaceChildren(message);
+      });
+    }
+  }
+
+  document.getElementById('gameSearch').addEventListener('input', applySearch);
+  loadGames();
 </script>
 
 </body>
