@@ -964,11 +964,10 @@ function gameHtml(game, url, allGames = []) {
 
   ${download ? `
     <a class="download-button"
-       href="${esc(download)}"
-       target="_blank"
-       rel="nofollow noopener noreferrer">
-       ⬇ Download ${name}
-    </a>
+   href="/download/${Number(game.id)}"
+   rel="nofollow">
+   ⬇ Download ${name}
+</a>
     <p style="text-align:center;font-size:12px;color:#68756e;">
       Please review the app details and terms before downloading.
     </p>
@@ -1171,7 +1170,7 @@ export default {
         const { results } = await env.DB.prepare(
           `SELECT id, name, family, category, version,
           image, screenshot1, screenshot2, description, download_url,
-          sign_up_bonus, min_withdrawal, created_at
+          sign_up_bonus, min_withdrawal, downloads, created_at
           FROM games ORDER BY id DESC`
         ).all();
 
@@ -1180,7 +1179,34 @@ export default {
         return json({ error: 'Unable to load games.' }, 500);
       }
     }
+// TRACK GAME DOWNLOADS
+const downloadRouteMatch = path.match(/^\/download\/(\d+)\/?$/);
 
+if (downloadRouteMatch && request.method === 'GET') {
+  const gameId = Number(downloadRouteMatch[1]);
+
+  if (!Number.isSafeInteger(gameId) || gameId < 1) {
+    return new Response('Invalid game', { status: 400 });
+  }
+
+  try {
+    const game = await env.DB.prepare(
+      'SELECT download_url FROM games WHERE id = ?'
+    ).bind(gameId).first();
+
+    if (!game || !validWebUrl(game.download_url)) {
+      return new Response('Download link is unavailable', { status: 404 });
+    }
+
+    await env.DB.prepare(
+      'UPDATE games SET downloads = COALESCE(downloads, 0) + 1 WHERE id = ?'
+    ).bind(gameId).run();
+
+    return Response.redirect(game.download_url, 302);
+  } catch {
+    return new Response('Unable to process download', { status: 500 });
+  }
+}
     // PUBLIC GAME REVIEWS
     if (path === '/api/reviews' && request.method === 'GET') {
       const gameId = Number(url.searchParams.get('game_id'));
