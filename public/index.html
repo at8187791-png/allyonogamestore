@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
-<title>Allyono Game Store 4U – Discover Games</title>
+<title>Yono Games &amp; Diwa Games Download | Allyono Game Store 4U</title>
 
 <meta name="description" content="Download All Yono Games & Diwa Games in One Place. Explore Latest Yono Rummy, Diwa Games, New Game Apps, Login Details, Bonuses and Download Links at Allyono Game Store 4U.">
 
@@ -13,9 +13,13 @@
 <link rel="canonical" href="https://allyonogamestore4u.com/">
 
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Allyono Game Store 4U">
 <meta property="og:title" content="Allyono Game Store 4U">
 <meta property="og:description" content="Download All Yono Games & Diwa Games in One Place. Explore Latest Yono Rummy, Diwa Games, New Game Apps, Login Details, Bonuses and Download Links at Allyono Game Store 4U.">
 <meta property="og:url" content="https://allyonogamestore4u.com/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Yono Games &amp; Diwa Games Download | Allyono Game Store 4U">
+<meta name="twitter:description" content="Explore new and old Yono Games, Diwa Games and Rummy apps. Find game details, login information, offers and available download links at Allyono Game Store 4U.">
 
 <link rel="icon" href="/allyono-logo.svg">
 <link rel="stylesheet" href="/style.css">
@@ -28,7 +32,7 @@
 <div class="topbar">
 
 <a class="brand" href="/">
-<img src="/allyono-logo.svg" alt="">
+<img src="/allyono-logo.svg" alt="Allyono Game Store 4U logo">
 <span>Allyono <b>Game Store 4U</b></span>
 </a>
 
@@ -145,7 +149,7 @@ Join Telegram ↗
 <div class="footer-inner">
 
 <a class="brand footer-brand" href="/">
-<img src="/allyono-logo.svg" alt="">
+<img src="/allyono-logo.svg" alt="Allyono Game Store 4U logo">
 <span>Allyono <b>Game Store 4U</b></span>
 </a>
 
@@ -348,9 +352,10 @@ function renderSeoGameNames() {
   box.innerHTML = '';
 
   allGames.forEach(game => {
-    const span = document.createElement('span');
-    span.textContent = game.name;
-    box.appendChild(span);
+    const link = document.createElement('a');
+    link.href = gamePage(game);
+    link.textContent = game.name;
+    box.appendChild(link);
   });
 }
 async function load() {
