@@ -921,6 +921,7 @@ function gameHtml(game, url, allGames = []) {
   <meta property="og:type" content="website">
   <meta property="og:url" content="${esc(canonical)}">
   ${image ? `<meta property="og:image" content="${esc(image)}">` : ''}
+  <meta property="og:site_name" content="Allyono Game Store 4U">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">${JSON.stringify(schema)}</script>
 
