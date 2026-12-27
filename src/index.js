@@ -895,7 +895,16 @@ function gameHtml(game, url, allGames = []) {
       '@type': 'WebSite',
       name: SITE_NAME,
       url: url.origin
-    }
+    },
+    mainEntity: {
+      '@type': 'SoftwareApplication',
+      name: game.name,
+      operatingSystem: 'Android',
+      applicationCategory: game.category || 'Game',
+      description: metaDescription,
+      image: image,
+      url: canonical
+}
   };
 
   return `<!DOCTYPE html>
