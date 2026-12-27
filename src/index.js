@@ -333,32 +333,33 @@ z-index: 9999;
 
 .game-stats {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
   margin: 10px 0;
 }
 
 .stat-card {
   background: #fff;
-  border: 1px solid #e8eee9;
-  border-radius: 10px;
-  padding: 9px 11px;
-  min-height: 59px;
+  border: 1px solid #e5eee9;
+  border-radius: 9px;
+  padding: 10px 3px;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
 
 .stat-card strong {
   display: block;
-  font-size: 14px;
+  font-size: 12px;
   color: #087b45;
-  line-height: 1.35;
+  line-height: 1.3;
   overflow-wrap: anywhere;
 }
 
 .stat-card span {
-  display: block;
-  color: #68756e;
-  font-size: 10px;
-  margin-top: 3px;
+  display: none;
 }
 
 .game-tagline {
@@ -953,13 +954,15 @@ function gameHtml(game, url, allGames = []) {
     </div>
   </section>
 
-  <div class="game-stats">
+    <div class="game-stats">
     <div class="stat-card"><strong>${esc(game.version || 'Not provided')}</strong><span>Version</span></div>
-    <div class="stat-card"><strong>${category}</strong><span>Category</span></div>
+    <div class="stat-card"><strong>🤖 Android</strong><span>Platform</span></div>
     <div class="stat-card"><strong>${esc(game.sign_up_bonus || 'Not provided')}</strong><span>Signup Bonus</span></div>
     <div class="stat-card"><strong>${esc(game.min_withdrawal || 'Not provided')}</strong><span>Minimum Withdrawal</span></div>
     <div class="stat-card"><strong>${esc(apkSize)}</strong><span>APK Size</span></div>
-    <div class="stat-card"><strong>${esc(downloadCount)}</strong><span>Downloads</span></div>
+    <div class="stat-card"><strong>⬇ ${esc(downloadCount)}</strong><span>Downloads</span></div>
+    <div class="stat-card"><strong>⭐ 4.5</strong><span>Rating</span></div>
+    <div class="stat-card"><strong>🔞 18+</strong><span>Age Rating</span></div>
   </div>
 
   ${download ? `
