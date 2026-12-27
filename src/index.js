@@ -957,8 +957,8 @@ function gameHtml(game, url, allGames = []) {
     <div class="game-stats">
     <div class="stat-card"><strong>${esc(game.version || 'Not provided')}</strong><span>Version</span></div>
     <div class="stat-card"><strong>🤖 Android</strong><span>Platform</span></div>
-    <div class="stat-card"><strong>${esc(game.sign_up_bonus || 'Not provided')}</strong><span>Signup Bonus</span></div>
-    <div class="stat-card"><strong>${esc(game.min_withdrawal || 'Not provided')}</strong><span>Minimum Withdrawal</span></div>
+    <div class="stat-card"><strong>🎁 ${esc(game.sign_up_bonus || 'Not provided')}</strong><span>Signup Bonus</span></div>
+    <div class="stat-card"><strong>💰 ${esc(game.min_withdrawal || 'Not provided')}</strong><span>Minimum Withdrawal</span></div>
     <div class="stat-card"><strong>${esc(apkSize)}</strong><span>APK Size</span></div>
     <div class="stat-card"><strong>⬇ ${esc(downloadCount)}</strong><span>Downloads</span></div>
     <div class="stat-card"><strong>⭐ 4.5</strong><span>Rating</span></div>
@@ -979,7 +979,12 @@ function gameHtml(game, url, allGames = []) {
       Download link is currently not available.
     </div>
   `}
-
+<div style="display:flex;justify-content:center;gap:25px;margin:10px 0;">
+<button onclick="navigator.share({title:document.title,url:location.href})"
+style="border:0;background:none;color:#0088cc;font-size:14px;">🔗 Share</button>
+<a href="${TELEGRAM_URL}" target="_blank"
+style="color:#0088cc;text-decoration:none;font-size:14px;">✈ Join Telegram</a>
+</div>
   ${informationHtml}
 
   ${screenshotHtml}
