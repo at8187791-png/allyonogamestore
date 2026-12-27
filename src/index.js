@@ -986,7 +986,30 @@ style="border:0;background:none;color:#0088cc;font-size:14px;">🔗 Share</butto
 style="color:#0088cc;text-decoration:none;font-size:14px;">✈ Join Telegram</a>
 </div>
   ${informationHtml}
-
+<section class="content-section">
+  <h2 class="section-title">🛡️ Data Safety</h2>
+  <div class="game-information">
+    <div class="info-row">
+      <span>🔐 Data Collection</span>
+      <span>Not Verified</span>
+    </div>
+    <div class="info-row">
+      <span>🤝 Data Sharing</span>
+      <span>Not Disclosed</span>
+    </div>
+    <div class="info-row">
+      <span>📱 App Permissions</span>
+      <span>Check on Device</span>
+    </div>
+    <div class="info-row">
+      <span>🗑️ Data Deletion</span>
+      <span>Contact App Publisher</span>
+    </div>
+  </div>
+  <p style="font-size:11px;color:#68756e;margin-top:10px;">
+    Data practices have not been independently verified by Allyono Game Store 4U.
+  </p>
+</section>
   ${screenshotHtml}
 
   <section class="content-section">
