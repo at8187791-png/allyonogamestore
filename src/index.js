@@ -994,35 +994,42 @@ style="color:#0088cc;text-decoration:none;font-size:14px;">✈ Join Telegram</a>
   </section>
 
   ${screenshotHtml}
-
+  
 <section class="content-section">
-  <h2 class="section-title">🛡️ Data Safety</h2>
+  <h2 class="section-title">🛡️ App Privacy & Safety Information</h2>
   <div class="game-information">
     <div class="info-row">
-      <span>🎮 Game Collection</span>
-      <span>${family}</span>
+      <span>🎮 Platform</span>
+      <span>${family} Games</span>
+    </div>
+    <div class="info-row">
+      <span>🏢 Developer</span>
+      <span>Third-party Publisher</span>
     </div>
     <div class="info-row">
       <span>🔐 Data Collection</span>
-      <span>Not Verified</span>
+      <span>Check Privacy Policy</span>
     </div>
     <div class="info-row">
       <span>🤝 Data Sharing</span>
-      <span>Not Disclosed</span>
+      <span>Not Independently Verified</span>
     </div>
     <div class="info-row">
       <span>📱 App Permissions</span>
-      <span>Check on Device</span>
+      <span>Review Before Installation</span>
     </div>
     <div class="info-row">
       <span>🗑️ Data Deletion</span>
-      <span>Contact Publisher</span>
+      <span>Contact App Publisher</span>
     </div>
   </div>
   <p style="font-size:11px;color:#68756e;margin-top:10px;">
-    Data practices have not been independently verified.
+    Allyono Game Store 4U is an independent informational website.
+    We do not develop or operate these applications. Privacy and
+    data practices are managed by their respective app publishers.
   </p>
 </section>
+
   <section class="content-section">
     <h2 class="section-title">Frequently Asked Questions</h2>
     <details class="faq-item"><summary>What is ${name}?</summary><p>${name} is listed as a ${family} game on ${SITE_NAME}. Check the app publisher and details before installing.</p></details>
