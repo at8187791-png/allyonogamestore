@@ -1817,11 +1817,19 @@ Sitemap: ${url.origin}/sitemap.xml
   ${pageStyle()}
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <a href="/" style="color:white;font-weight:bold">🎮 ${SITE_NAME}</a>
-    </div>
-  </header>
+<header class="site-header">
+  <div class="topbar">
+    <a href="/" class="brand">
+      <img src="/allyono-logo.svg" alt="Allyono Game Store 4U Logo">
+      <span>Allyono <b>GAME STORE 4U</b></span>
+    </a>
+    <nav class="main-nav">
+      <a href="/">Home</a>
+      <a href="/all-yono-games.html">All Games</a>
+      <a href="${TELEGRAM_URL}" target="_blank">Telegram ↗</a>
+    </nav>
+  </div>
+</header>
 
   <main class="container">
     <section class="content-section">
