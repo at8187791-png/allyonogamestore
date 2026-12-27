@@ -995,9 +995,13 @@ style="color:#0088cc;text-decoration:none;font-size:14px;">✈ Join Telegram</a>
 
   ${screenshotHtml}
 
-  <section class="content-section">
+<section class="content-section">
   <h2 class="section-title">🛡️ Data Safety</h2>
   <div class="game-information">
+    <div class="info-row">
+      <span>🎮 Game Collection</span>
+      <span>${family}</span>
+    </div>
     <div class="info-row">
       <span>🔐 Data Collection</span>
       <span>Not Verified</span>
@@ -1012,11 +1016,11 @@ style="color:#0088cc;text-decoration:none;font-size:14px;">✈ Join Telegram</a>
     </div>
     <div class="info-row">
       <span>🗑️ Data Deletion</span>
-      <span>Contact App Publisher</span>
+      <span>Contact Publisher</span>
     </div>
   </div>
   <p style="font-size:11px;color:#68756e;margin-top:10px;">
-    Data practices have not been independently verified by Allyono Game Store 4U.
+    Data practices have not been independently verified.
   </p>
 </section>
   <section class="content-section">
