@@ -914,6 +914,17 @@ function gameHtml(game, url, allGames = []) {
   ${image ? `<meta property="og:image" content="${esc(image)}">` : ''}
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">${JSON.stringify(schema)}</script>
+
+  <script type="application/ld+json">${JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type":"ListItem","position":1,"name":"Home","item":"https://allyonogamestore4u.com/"},
+    {"@type":"ListItem","position":2,"name":family+" Games","item":"https://allyonogamestore4u.com/category/"+String(family).toLowerCase()+"-games"},
+    {"@type":"ListItem","position":3,"name":name,"item":canonical}
+  ]
+})}</script>
+
   ${pageStyle()}
 </head>
 <body>
