@@ -1759,6 +1759,7 @@ Sitemap: ${url.origin}/sitemap.xml
       }
     }
 
+    
     // GAME CATEGORY PAGES
     const categoryMatch = path.match(
       /^\/category\/(yono-games|diwa-games|highest-reward-games|highest-bonus-games)\/?$/
@@ -1951,7 +1952,33 @@ Sitemap: ${url.origin}/sitemap.xml
         });
       }
     }
+// HOMEPAGE SEO GAME LINKS
+if (path === '/' && request.method === 'GET') {
+  const assetResponse = await env.ASSETS.fetch(request);
 
+  if (!assetResponse.ok) return assetResponse;
+
+  try {
+    const { results = [] } = await env.DB.prepare(
+      'SELECT name FROM games ORDER BY id DESC'
+    ).all();
+
+    const links = results.map(game =>
+      `<a href="${gamePath(game)}">${esc(game.name)}</a>`
+    ).join('');
+
+    const html = (await assetResponse.text()).replace(
+      '<div id="seo-game-names" class="seo-game-names"></div>',
+      `<div id="seo-game-names" class="seo-game-names">${links}</div>`
+    );
+
+    return new Response(html, {
+      headers: assetResponse.headers
+    });
+  } catch {
+    return assetResponse;
+  }
+}
     // OTHER WEBSITE FILES
     return env.ASSETS.fetch(request);
   }
