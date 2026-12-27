@@ -955,7 +955,7 @@ function gameHtml(game, url, allGames = []) {
 <main class="container">
 <nav aria-label="Breadcrumb" style="font-size:13px;margin:0 0 15px;color:#68756e;">
   <a href="/" style="color:#008b55;text-decoration:none;">Home</a>
-  › ${family} Games › <span style="color:#333;">${name}</span>
+  <a href="${String(family).toLowerCase() === 'diwa' ? '/category/diwa-games' : '/category/yono-games'}" style="color:#68756e;text-decoration:none;">${family} Games</a> › <span style="color:#333;">${name}</span>
 </nav>
   <section class="game-hero">
     ${image
