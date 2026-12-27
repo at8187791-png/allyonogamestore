@@ -986,7 +986,16 @@ style="border:0;background:none;color:#0088cc;font-size:14px;">🔗 Share</butto
 style="color:#0088cc;text-decoration:none;font-size:14px;">✈ Join Telegram</a>
 </div>
   ${informationHtml}
-<section class="content-section">
+  <section class="content-section">
+    <h2 class="section-title">About This Game</h2>
+    <div class="article-content">
+      ${articleHtml}
+    </div>
+  </section>
+
+  ${screenshotHtml}
+
+  <section class="content-section">
   <h2 class="section-title">🛡️ Data Safety</h2>
   <div class="game-information">
     <div class="info-row">
@@ -1010,15 +1019,6 @@ style="color:#0088cc;text-decoration:none;font-size:14px;">✈ Join Telegram</a>
     Data practices have not been independently verified by Allyono Game Store 4U.
   </p>
 </section>
-  ${screenshotHtml}
-
-  <section class="content-section">
-    <h2 class="section-title">About This Game</h2>
-    <div class="article-content">
-      ${articleHtml}
-    </div>
-  </section>
-
   <section class="content-section">
     <h2 class="section-title">Frequently Asked Questions</h2>
     <details class="faq-item"><summary>What is ${name}?</summary><p>${name} is listed as a ${family} game on ${SITE_NAME}. Check the app publisher and details before installing.</p></details>
