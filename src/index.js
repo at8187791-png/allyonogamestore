@@ -1019,6 +1019,26 @@ style="color:#0088cc;text-decoration:none;font-size:14px;">✈ Join Telegram</a>
       ${articleHtml}
     </div>
   </section>
+<section class="content-section">
+<h2 class="section-title">Download & Registration Guide</h2>
+
+<h3>How to Download ${esc(name)} APK</h3>
+<p>1. Tap the Download button on this page.</p>
+<p>2. Download the APK from the available download page.</p>
+<p>3. Allow installation from this source if required.</p>
+<p>4. Open the APK and tap Install.</p>
+<p>5. Launch ${esc(name)} after installation.</p>
+
+<hr>
+
+<h3>How to Register on ${esc(name)}</h3>
+<p>1. Open the app and select Login/Register.</p>
+<p>2. Enter your mobile number and request OTP.</p>
+<p>3. Enter the OTP received on your mobile.</p>
+<p>4. Create your account password.</p>
+<p>5. Enter your real full name.</p>
+<p>6. Tap Save or Register to complete the process.</p>
+</section>
 
   ${screenshotHtml}
   
