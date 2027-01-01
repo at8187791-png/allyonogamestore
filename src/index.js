@@ -1020,7 +1020,7 @@ style="color:#0088cc;text-decoration:none;font-size:14px;">✈ Join Telegram</a>
     </div>
   </section>
 <section class="content-section">
-<h2 class="section-title">Download & Registration Guide</h2>
+<h2 class="section-title">${esc(name)} APK Download, Login & Registration Guide</h2>
 
 <h3>How to Download ${esc(name)} APK</h3>
 <p>1. Tap the Download button on this page.</p>
