@@ -1234,47 +1234,32 @@ style="color:#0088cc;text-decoration:none;font-size:14px;">✈ Join Telegram</a>
   <h2 class="section-title">Why Choose AllyonoGameStore4U?</h2>
 
   <p>
-    Welcome to AllyonoGameStore4U, your destination to explore
-    All Yono Games, All Diwa Games and New Game Apps in one place.
-    Find information about new and old Yono and Diwa games with
-    available APK download options.
+    Find All Yono Games, All Diwa Games and New Game Apps
+    in one place.
   </p>
 
   <p>
     Looking for New Yono Game Download or New Diwa Game Download?
-    Explore our latest game listings to find individual game
-    information, available versions, APK size, screenshots,
-    features and Android compatibility details.
+    Explore available game APK links on our website.
   </p>
 
   <p>
-    Our website brings different Yono Games and Diwa Games together
-    in organised categories. Visitors can browse the All Yono Games
-    List, All Diwa Games List and discover newly added games without
-    searching through multiple websites.
+    Get game information, screenshots, APK size, versions
+    and features on individual game pages.
   </p>
 
   <p>
-    Each individual game page provides useful information about
-    the listed application along with its available download link.
-    Where an official publisher download link is available, it is
-    provided for visitors to check the relevant app source.
+    Discover new and old Yono Games and Diwa Games.
+    Browse game listings and check available download options.
   </p>
 
   <p>
-    Whether you are searching for Yono Game APK, Diwa Game APK,
-    Latest Yono Games, Latest Diwa Games or a specific game name,
-    AllyonoGameStore4U helps you find relevant game information
-    and available download details in one place.
-  </p>
-
-  <p>
-    We are an independent informational website and do not develop
-    or operate the third-party applications listed here. Always
-    check the publisher, app permissions and applicable terms
-    before downloading or installing an application.
+    AllyonoGameStore4U is an independent information website.
+    We do not develop or operate third-party apps.
+    Check app details before installation.
   </p>
 </section>
+
 </main>
 
 ${footer(url.origin)}
