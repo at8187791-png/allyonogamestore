@@ -1234,26 +1234,45 @@ style="color:#0088cc;text-decoration:none;font-size:14px;">✈ Join Telegram</a>
   <h2 class="section-title">Why Choose AllyonoGameStore4U?</h2>
 
   <p>
-    AllyonoGameStore4U is an independent informational website
-    where you can explore Yono Games, Diwa Games and individual
-    game information in one place.
+    Welcome to AllyonoGameStore4U, your destination to explore
+    All Yono Games, All Diwa Games and New Game Apps in one place.
+    Find information about new and old Yono and Diwa games with
+    available APK download options.
   </p>
 
   <p>
-    We provide game details, available versions, APK information,
-    screenshots and other useful details to help visitors understand
-    each listed application.
+    Looking for New Yono Game Download or New Diwa Game Download?
+    Explore our latest game listings to find individual game
+    information, available versions, APK size, screenshots,
+    features and Android compatibility details.
   </p>
 
   <p>
-    Our website makes it easier to browse different game listings
-    and check the available information before installation.
+    Our website brings different Yono Games and Diwa Games together
+    in organised categories. Visitors can browse the All Yono Games
+    List, All Diwa Games List and discover newly added games without
+    searching through multiple websites.
   </p>
 
   <p>
-    We do not develop or operate third-party applications.
-    Always review the app publisher, permissions and applicable
-    terms before using an application.
+    Each individual game page provides useful information about
+    the listed application along with its available download link.
+    Where an official publisher download link is available, it is
+    provided for visitors to check the relevant app source.
+  </p>
+
+  <p>
+    Whether you are searching for Yono Game APK, Diwa Game APK,
+    Latest Yono Games, Latest Diwa Games or a specific game name,
+    AllyonoGameStore4U helps you find relevant game information
+    and available download details in one place.
+  </p>
+
+  <p>
+    We are an independent informational website and do not develop
+    or operate the third-party applications listed here. Always
+    check the publisher, app permissions and applicable terms
+    before downloading or installing an application.
   </p>
 </section>
 </main>
