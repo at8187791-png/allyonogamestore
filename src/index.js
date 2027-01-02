@@ -1040,32 +1040,6 @@ style="color:#0088cc;text-decoration:none;font-size:14px;">✈ Join Telegram</a>
 <p>6. Tap Save or Register to complete the process.</p>
 </section>
 
-<section class="content-section">
-  <h2 class="section-title">Why Choose AllyonoGameStore4U?</h2>
-
-  <p>
-    AllyonoGameStore4U is an independent informational website
-    where you can explore Yono Games, Diwa Games and individual
-    game information in one place.
-  </p>
-
-  <p>
-    We provide game details, available versions, APK information,
-    screenshots and other useful details to help visitors understand
-    each listed application.
-  </p>
-
-  <p>
-    Our website makes it easier to browse different game listings
-    and check the available information before installation.
-  </p>
-
-  <p>
-    We do not develop or operate third-party applications.
-    Always review the app publisher, permissions and applicable
-    terms before using an application.
-  </p>
-</section>
   ${screenshotHtml}
   
 <section class="content-section">
@@ -1256,7 +1230,32 @@ style="color:#0088cc;text-decoration:none;font-size:14px;">✈ Join Telegram</a>
       किसी भी गेम में पैसे लगाने से पहले जोखिम समझें।
     </p>
   </section>
+<section class="content-section">
+  <h2 class="section-title">Why Choose AllyonoGameStore4U?</h2>
 
+  <p>
+    AllyonoGameStore4U is an independent informational website
+    where you can explore Yono Games, Diwa Games and individual
+    game information in one place.
+  </p>
+
+  <p>
+    We provide game details, available versions, APK information,
+    screenshots and other useful details to help visitors understand
+    each listed application.
+  </p>
+
+  <p>
+    Our website makes it easier to browse different game listings
+    and check the available information before installation.
+  </p>
+
+  <p>
+    We do not develop or operate third-party applications.
+    Always review the app publisher, permissions and applicable
+    terms before using an application.
+  </p>
+</section>
 </main>
 
 ${footer(url.origin)}
