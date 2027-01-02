@@ -989,7 +989,7 @@ ${image ? `<meta name="twitter:image" content="${esc(image)}">` : ''}
     <div class="stat-card"><strong>${esc(apkSize)}</strong><span>APK Size</span></div>
     <div class="stat-card"><strong>⬇ ${esc(downloadCount)}</strong><span>Downloads</span></div>
     <div class="stat-card"><strong>⭐ 4.5</strong><span>Rating</span></div>
-    <div class="stat-card"><strong>🔞 18+</strong><span>Age Rating</span></div>
+    <div class="stat-card"><strong>🔞 13+</strong><span>Age Rating</span></div>
   </div>
 
   ${download ? `
@@ -1972,29 +1972,68 @@ Sitemap: ${url.origin}/sitemap.xml
         });
       }
     }
-// HOMEPAGE SEO GAME LINKS
+// HOMEPAGE DYNAMIC SEO KEYWORD SECTION
 if (path === '/' && request.method === 'GET') {
   const assetResponse = await env.ASSETS.fetch(request);
-
   if (!assetResponse.ok) return assetResponse;
 
   try {
     const { results = [] } = await env.DB.prepare(
-      'SELECT name FROM games ORDER BY id DESC'
+      'SELECT id, name, family FROM games ORDER BY id DESC'
     ).all();
 
-    const links = results.map(game =>
-      `<a href="${gamePath(game)}">${esc(game.name)}</a>`
-    ).join('');
-
-    const html = (await assetResponse.text()).replace(
-      '<div id="seo-game-names" class="seo-game-names"></div>',
-      `<div id="seo-game-names" class="seo-game-names">${links}</div>`
+    const yonoGames = results.filter(
+      game => String(game.family).toLowerCase() === 'yono'
     );
 
-    return new Response(html, {
+    const diwaGames = results.filter(
+      game => String(game.family).toLowerCase() === 'diwa'
+    );
+
+    const makeLinks = games => games.map(game =>
+      `<a href="${gamePath(game)}">${esc(game.name)}</a>`
+    ).join(' · ');
+
+    const seoSection = `
+      <section style="max-width:1100px;margin:25px auto;padding:20px;background:#f5fff5;border:1px solid #d8ecd8;border-radius:12px;">
+        <h2>Yono Games List & Diwa Games Information</h2>
+
+        <p>
+          Explore All Yono Games, New Yono Games, Yono Games APK
+          information and the latest available Yono game listings.
+        </p>
+
+        <p>
+          <strong>Yono Games:</strong><br>
+          ${makeLinks(yonoGames)}
+        </p>
+
+        <p>
+          <strong>Diwa Games:</strong><br>
+          ${makeLinks(diwaGames)}
+        </p>
+
+        <p>
+          Browse Yono Game information, All Yono Games List,
+          Diwa Games List and individual game details.
+        </p>
+
+        <a href="/category/yono-games">All Yono Games</a> |
+        <a href="/category/diwa-games">All Diwa Games</a>
+      </section>
+    `;
+
+    const html = await assetResponse.text();
+
+    const updatedHtml = html.replace(
+      '</body>',
+      `${seoSection}</body>`
+    );
+
+    return new Response(updatedHtml, {
       headers: assetResponse.headers
     });
+
   } catch {
     return assetResponse;
   }
