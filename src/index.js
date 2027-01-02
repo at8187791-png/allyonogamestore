@@ -2023,12 +2023,14 @@ if (path === '/' && request.method === 'GET') {
       </section>
     `;
 
+
+
     const html = await assetResponse.text();
 
-    const updatedHtml = html.replace(
-      '</body>',
-      `${seoSection}</body>`
-    );
+const updatedHtml = html.replace(
+  /<footer\b/i,
+  `${seoSection}<footer`
+);
 
     return new Response(updatedHtml, {
       headers: assetResponse.headers
