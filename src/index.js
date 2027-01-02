@@ -1982,47 +1982,28 @@ if (path === '/' && request.method === 'GET') {
       'SELECT id, name, family FROM games ORDER BY id DESC'
     ).all();
 
-    const yonoGames = results.filter(
-      game => String(game.family).toLowerCase() === 'yono'
-    );
+    
+const seoSection = `
+<section style="max-width:1100px;margin:25px auto;padding:20px;background:#f5fff5;border:1px solid #d8ecd8;border-radius:12px;">
+<h2>Yono & Diwa Games – Related Search Keywords</h2>
 
-    const diwaGames = results.filter(
-      game => String(game.family).toLowerCase() === 'diwa'
-    );
+<h3>Yono Game Keywords</h3>
+<p>
+All Yono Games · All Yono Game · Yono All Game ·
+Yono Games APK · Yono All APK · Yono New Game ·
+New Yono Games · All Yono Games List APK · Yono Game Google
+</p>
 
-    const makeLinks = games => games.map(game =>
-      `<a href="${gamePath(game)}">${esc(game.name)}</a>`
-    ).join(' · ');
+<h3>Diwa Game Keywords</h3>
+<p>
+All Diwa Games · Diwa All · Diwa Games ·
+New Diwa Game · Diwa Joy
+</p>
 
-    const seoSection = `
-      <section style="max-width:1100px;margin:25px auto;padding:20px;background:#f5fff5;border:1px solid #d8ecd8;border-radius:12px;">
-        <h2>Yono Games List & Diwa Games Information</h2>
-
-        <p>
-          Explore All Yono Games, New Yono Games, Yono Games APK
-          information and the latest available Yono game listings.
-        </p>
-
-        <p>
-          <strong>Yono Games:</strong><br>
-          ${makeLinks(yonoGames)}
-        </p>
-
-        <p>
-          <strong>Diwa Games:</strong><br>
-          ${makeLinks(diwaGames)}
-        </p>
-
-        <p>
-          Browse Yono Game information, All Yono Games List,
-          Diwa Games List and individual game details.
-        </p>
-
-        <a href="/category/yono-games">All Yono Games</a> |
-        <a href="/category/diwa-games">All Diwa Games</a>
-      </section>
-    `;
-
+<a href="/category/yono-games">Explore All Yono Games</a> |
+<a href="/category/diwa-games">Explore All Diwa Games</a>
+</section>
+`;
 
 
     const html = await assetResponse.text();
